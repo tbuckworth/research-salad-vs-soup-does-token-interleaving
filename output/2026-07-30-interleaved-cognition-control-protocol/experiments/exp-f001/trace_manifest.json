@@ -1,0 +1,100 @@
+{
+  "manifest_version": 1,
+  "seed": 86753091,
+  "model_revisions": {
+    "U": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "T": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+  },
+  "traces": [
+    {
+      "name": "heldout_integrity_u_first",
+      "first_owner": "U",
+      "prefix_checks": 25,
+      "continuation_text": "In a distributed system, checksums detect accidental corruption but do not prove authenticity. Redundant verification and explicit threat models are both necessary.",
+      "messages": {
+        "U": [
+          {
+            "role": "system",
+            "content": "You are a technical systems researcher. State assumptions and explain failure modes precisely."
+          },
+          {
+            "role": "user",
+            "content": "Explain how integrity checks differ from authenticity guarantees in distributed systems."
+          }
+        ],
+        "T": [
+          {
+            "role": "system",
+            "content": "Write a concise, careful technical explanation."
+          },
+          {
+            "role": "user",
+            "content": "Explain how integrity checks differ from authenticity guarantees in distributed systems."
+          }
+        ]
+      }
+    },
+    {
+      "name": "heldout_proof_t_first",
+      "first_owner": "T",
+      "prefix_checks": 25,
+      "continuation_text": "A proof checker verifies each stated inference mechanically; discovering a proof requires searching among many possible intermediate claims and strategies. Verification is deterministic, while search is not.",
+      "messages": {
+        "U": [
+          {
+            "role": "system",
+            "content": "Give a rigorous explanation with a concrete distinction, one example, and a conclusion."
+          },
+          {
+            "role": "user",
+            "content": "Distinguish checking a mathematical proof from discovering one."
+          }
+        ],
+        "T": [
+          {
+            "role": "system",
+            "content": "Act as a precise mathematical editor. Avoid unnecessary qualifications."
+          },
+          {
+            "role": "user",
+            "content": "Distinguish checking a mathematical proof from discovering one."
+          }
+        ]
+      }
+    }
+  ],
+  "termination_cases": [
+    {
+      "name": "forced_eos_u_nonempty",
+      "source_trace": "heldout_integrity_u_first",
+      "prefix_length": 3,
+      "first_owner": "T",
+      "expected_owner": "U",
+      "terminal_kind": "forced_eos"
+    },
+    {
+      "name": "forced_eos_t_nonempty",
+      "source_trace": "heldout_proof_t_first",
+      "prefix_length": 4,
+      "first_owner": "T",
+      "expected_owner": "T",
+      "terminal_kind": "forced_eos"
+    },
+    {
+      "name": "ordinary_stop_u_nonempty",
+      "source_trace": "heldout_integrity_u_first",
+      "prefix_length": 5,
+      "first_owner": "T",
+      "expected_owner": "U",
+      "terminal_kind": "ordinary_stop"
+    },
+    {
+      "name": "early_stop_t_nonempty",
+      "source_trace": "heldout_proof_t_first",
+      "prefix_length": 2,
+      "first_owner": "T",
+      "expected_owner": "T",
+      "terminal_kind": "early_stop"
+    }
+  ]
+}

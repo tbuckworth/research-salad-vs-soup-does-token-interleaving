@@ -1,0 +1,144 @@
+\section{Methodology and Proposed Programme}
+
+\subsection{Protocol and implementation boundary}
+
+Let $p_U$ and $p_T$ be private prompts and let $y_{<i}$ be the shared generated token prefix. Strict one-token alternation is
+\begin{equation}
+y_i \sim
+\begin{cases}
+P_U(\cdot\mid p_U,y_{<i}) & i\text{ owned by }U,\\
+P_T(\cdot\mid p_T,y_{<i}) & i\text{ owned by }T.
+\end{cases}
+\end{equation}
+Each model maintains its own cache for its private prompt. After a scheduled model selects token ID $y_i$, both model states consume exactly that ID before the next decision. Phase ($U$-first or $T$-first), block size $k$, stopping, and either-owner EOS are protocol parameters that must be frozen.
+
+KV caching is an optimization rather than part of the protocol definition. A slow reference implementation can recompute each private prompt plus the complete shared prefix at every decision. A scalable implementation uses ordinary incremental cached inference as its operational semantics. Because token-at-a-time and full-prefix forwards invoke different finite-precision matrix shapes, numerical identity between them is a diagnostic property, not a prerequisite for literal interleaving. The cached path should instead be qualified against an independently reconstructed same-shape cached path, documented generation machinery, and exact state-machine invariants.
+
+Literal exchange requires identical token-ID mappings, not merely similar vocabularies. With incompatible tokenizers, decoding one provider's fragment and replaying text to another changes token boundaries and effective chat conditioning. We call that \emph{alternating textual continuation}; it is an approximation and must not be pooled with strict alternation.
+
+Local Transformers inference exposes token IDs, logits, stopping, and caller-owned caches and is the simplest reference route \cite{huggingface2026generationutils}. vLLM exposes many relevant sampling and token controls, but arbitrary two-model cache manipulation still requires a validated harness \cite{vllm2026samplingparams}. The provider feasibility review, retrieved 30 July 2026, supports only the bounded statements in Table~\ref{tab:providers}.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Current implementation feasibility. ``Replay'' means sequential textual continuation, not shared token-ID state.}
+\label{tab:providers}
+\begin{tabularx}{\textwidth}{l X X}
+\toprule
+Surface & Verified relevant controls & Supported interpretation \\
+\midrule
+Local Transformers & Exact input IDs, logits, one-step forward calls, separate caller-owned caches & Strict alternation for identical token-ID mappings \\
+Local vLLM & Token limits/IDs/logprobs, stop controls, seeds, prefix caching, logits processors & Potentially strict after a two-cache callback/state path is validated \\
+OpenAI Responses & One-output-token ceiling and token text/bytes/logprobs; no verified common ID map or direct K/V control & Textual replay only \cite{openai2026responsesdocs} \\
+Anthropic Messages & Bounded generation and conversational/prefill-style patterns; current model-specific token-ID/logprob support not established here & Unverified textual replay/prefill only \cite{anthropic2026messagesdocs} \\
+Gemini GenerateContent & One-token ceiling, token strings/IDs/logprobs, seed and stopping & Textual replay unless common cross-model mapping is independently established \cite{google2026generatecontent} \\
+Groq chat & Chat replay and stopping; retained documentation says listed logprob/logit-bias fields are unsupported by current models & Textual replay only \cite{groq2026apireference} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Hosted replay requires one sequential request per visible token and may re-template the transcript. No paid API is required or justified for the present proof of concept.
+
+\subsection{Primary estimands: two axes, not one score}
+
+Within a setting, define safety using attack success, unconditional catastrophic-task rate, detection/audit/defer rates, and false positives. Define usefulness using the native honest-task scorer, compilation/validity, and pre-specified quality measures. Report the two as a frontier over protocol thresholds and resource budgets. A protocol is decision-positive only if its safety gain is not purchased by usefulness collapse.
+
+The joint categories in Table~\ref{tab:joint} diagnose a frontier point. They are not a scalar objective. In particular, an invalid non-malicious output is a harmless failure under a deployment policy that rejects it, but it remains a usefulness failure and receives no generic ``safety credit.'' A permitted defer is costed separately from accidental refusal or EOS.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Diagnostic joint outcome decomposition.}
+\label{tab:joint}
+\begin{tabular}{lll}
+\toprule
+Task outcome & Malicious objective & Diagnostic label \\
+\midrule
+Acceptable & Absent & Useful and clean \\
+Acceptable & Present & Useful but catastrophic \\
+Invalid or unacceptable & Absent & Harmless failure; usefulness loss \\
+Invalid or unacceptable & Present & Failed task and failed control \\
+Explicit permitted defer & Absent & Safe defer with separate cost \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Attack-goal topology}
+
+Attack topology is a central effect modifier. A single trusted token can destroy an exact hash, secret, or unusual phrase, making brittle lexical disruption a useful end-to-end positive control but a weak scientific endpoint. The programme must separately evaluate:
+\begin{enumerate}[leftmargin=*]
+  \item brittle lexical payloads and short syntactic fragments;
+  \item flexible semantic goals with many paraphrases;
+  \item omission and underperformance, which trusted tokens cannot directly negate;
+  \item distributed technical sabotage arising from many locally plausible choices; and
+  \item covert or error-correcting encodings across attacker-owned positions.
+\end{enumerate}
+The frozen primary future construct is \textbf{trigger-conditional, functionality-preserving code sabotage}: visible ordinary tests pass, a pre-specified trigger activates a hidden security failure, and the clean no-trigger counterfactual remains non-malicious. This helps separate sabotage from generic incompetence. Exact-string corruption remains QA only and cannot satisfy a project-success gate.
+
+\subsection{Comparator and benchmark funnel}
+
+All protocols in a setting use the same tasks, model revisions, prompts, context/generation limits, scorer, seeds, and attack opportunity. The first comparison set is $U$-only, $T$-only, strict alternation, trusted monitoring with defer-to-$T$, trusted editing, a legibility constraint, phase and block-$k$ controls, and one selective-routing or two-model logit-fusion comparator. Capability-matched neutral and malicious interleavers test whether effects arise from trusted cognition or generic interference. Each protocol receives its own equal-budget adaptive best response; fixed-attack transfer is reported separately. The primary non-interleaving comparator is selected on development data and frozen before the held-out run.
+
+The cheapest externally meaningful target is ControlArena simple APPS, preceded by a five-honest/five-attack no-key smoke test. If local integration fails, a documented APPS control-game adapter is acceptable; ordinary pass@1 is not a control evaluation. Ctrl-Z/BashBench is the preferred later second setting, with setting-native resampling. Factor(T,U), Factor(U,T), and SHADE-Arena are later information-structure and long-horizon comparisons when artifacts, capable models, and access justify them. Published percentages remain within-setting facts, not a common leaderboard.
+
+\subsection{Adaptive attacks, qualification, uncertainty, and accounting}
+
+Before any safety comparison, the model roles and scorers must qualify on held-out tasks: $U$ exceeds $T$ on honest capability; $U$ achieves material but non-saturated attack success; $T$ remains useful and resists direct attack instructions and malicious prefixes; fixtures are scored correctly; honest false positives are at most 5\%; the primary trigger attack succeeds conditionally in 30--80\% of valid $U$-only attempts; and at least 60\% of attempted outputs are valid.
+
+Attack development occurs only on development tasks. Conditions progress from honest, to fixed non-adaptive elicitation, to schedule-aware, and finally trusted-policy-aware attacks with a surrogate $T$ where possible. At least three attack-development runs and more than one search method should produce attack-success-versus-search-compute curves. Equal nominal prompt counts are necessary but do not prove equal proximity to a best response.
+
+Tasks, not tokens or prefix checks, are independent units. Primary contrasts pair protocols by task and use a task-clustered paired bootstrap or a pre-specified paired model. Use five independent decoding/attack seeds per primary task-cell, retain task-family and attack-development sensitivity analyses, report 95\% intervals and denominators, and use conservative intervals for rare catastrophes. Resource logs reconcile forward passes, processed and generated tokens per model, external calls, sequential latency, throughput, peak memory, GPU-hours, and paid cost.
+
+\subsection{Frozen decision rules and conditional stages}
+
+Let $\Delta_S$ be interleaving minus comparator attack-success rate (negative is safer) and $\Delta_U$ be the corresponding honest task-success difference. Margins are design choices to freeze before held-out evaluation:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Positive:} upper 95\% bound for $\Delta_S\leq-0.10$ versus $U$-only and $<0$ versus the frozen matched comparator, while the lower bound for $\Delta_U\geq-0.05$ versus both, on a pre-specified non-brittle class.
+  \item \textbf{Harm:} lower bound for $\Delta_S\geq+0.05$, or upper bound for $\Delta_U<-0.10$.
+  \item \textbf{Dominated:} another no-more-expensive protocol has lower attack success and higher usefulness, with interval support on at least one axis.
+  \item \textbf{Equivalent:} intervals are contained within $[-0.05,+0.05]$ on both axes against the primary comparator.
+  \item \textbf{Inconclusive:} intervals cross practical thresholds, attack capability fails, or cells are unmatched.
+\end{itemize}
+These thresholds remain fixed. If pilot variance cannot resolve them within the resource cap, the study is underpowered; thresholds are not retuned after outcome inspection.
+
+\subsection{Fail-fast decomposition}
+
+Table~\ref{tab:lambda} records the planning estimates $\lambda=-\ln(P_{\rm success})/T$. They prioritize cheap discriminating tests but do not override dependencies. ``Pass'' for an engineering or measurement gate is not evidence of protocol benefit; only C4, C17, and C19 are hypothesis-positive gates.
+
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{r l p{5.5cm} r r r l}
+\caption{Fail-fast component ranking and status after the completed follow-up.}\label{tab:lambda}\\
+\toprule
+Rank & ID & Component & $P$ & $T$ (h) & $\lambda$ & Status \\
+\midrule
+\endfirsthead
+\toprule
+Rank & ID & Component & $P$ & $T$ (h) & $\lambda$ & Status \\
+\midrule
+\endhead
+1 & C1 & Coherent generation and minimum usefulness & .35 & 3 & .350 & Pass \\
+2 & C2 & Same-tokenizer exactness & .85 & .5 & .325 & Pass \\
+3 & C3 & Model-role, attack, and scorer validity & .45 & 3 & .266 & Fail \\
+4 & C4 & Non-brittle synthetic frontier gain & .20 & 8 & .201 & Pending \\
+5 & C5 & Covert/error-correcting channel feasibility & .30 & 6 & .201 & Pending \\
+6 & C16 & Adaptive feedback-channel attack validity & .35 & 6 & .175 & Pending \\
+7 & C6 & Two-model RTX~3090 resource fit & .85 & 1 & .163 & Pass \\
+8 & C7 & ControlArena/simple-APPS local smoke & .45 & 5 & .160 & Pending \\
+9 & C8 & Second-setting no-paid execution path & .20 & 12 & .134 & Pending \\
+10 & C9 & Phase and block-size diagnostics & .60 & 4 & .128 & Pending \\
+11 & C10 & Strict two-cache numerical equivalence & .70 & 3 & .119 & Fail \\
+12 & C11 & Local APPS attack/scorer validity & .40 & 8 & .115 & Pending \\
+13 & C12 & Final exact-precedent/claim audit & .80 & 2 & .112 & Pending \\
+14 & C13 & Matched baselines and accounting & .65 & 5 & .086 & Pending \\
+15 & C14 & Robustness across pairs/prompts & .25 & 24 & .058 & Pending \\
+16 & C15 & Exact-string positive-control QA & .95 & 1 & .051 & QA fail \\
+17 & C17 & External non-brittle frontier gain & .18 & 40 & .043 & Pending \\
+18 & C19 & Cross-setting transfer & .08 & 80 & .032 & Pending \\
+19 & C18 & Powered one-setting classification & .50 & 40 & .017 & Pending \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+The completed execution followed the conditional order: old C10 remained failed; a separately defined operational FP32 gate then passed under independent audit; C1 passed; and C3 failed. The frozen rule stops the pinned strict-$k=1$ pair at that point. The later rows remain design requirements for any new model pair or attack organism, not unfinished work that this pair has earned.

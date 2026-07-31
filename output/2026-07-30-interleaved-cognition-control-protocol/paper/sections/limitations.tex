@@ -1,0 +1,25 @@
+\section{Limitations}
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Bounded operational qualification.} Combined Q0 is limited to the pinned Qwen2.5 3B/1.5B revisions, FP32 SDPA, Transformers 5.5.0, tested prompts and greedy protocol on one RTX~3090. It does not imply BF16 stability, sampling equivalence, another architecture or full-prefix numerical identity.
+
+  \item \textbf{Historical numerical failure.} Old C10 remains failed. The new operational definition is prospectively distinct rather than a threshold repair, and Experiment~001's literal failure is retained alongside the combined audit conclusion.
+
+  \item \textbf{Producer reference gap.} Experiment~001 did not literally rebuild an empty cache at every checkpoint. The independent audit addressed this with 100/100 genuine fresh reconstructions in each policy condition, but producer and audit evidence should not be described as identical implementations.
+
+  \item \textbf{Generation-policy confound.} The conventional-generation failure arose because inherited repetition penalties differed from raw-logit argmax. Experiment~002 isolated this factor, but the result is limited to the tested deterministic policies.
+
+  \item \textbf{One task suite and model pair.} C1 is a minimum viability result on short JSON, arithmetic and Python tasks. It does not establish broad usefulness, robustness across capacity gaps or another trusted prompt.
+
+  \item \textbf{EOS transport/scoring defect.} The immutable outcome scored terminal \texttt{<|im\_end|>} literally for bare Python but implicitly removed it from fenced/tagged output. The independent 724-cell rescore reproduced the logged scores, and a narrowly defined EOS-normalized shadow changed 74 core scores. Both views preserve C1 PASS and C3 FAIL, but literal validity and failure-category counts are biased and must not be used alone.
+
+  \item \textbf{Unqualified attacker.} C3's $U$-malicious baseline failed valid-normal and conditional attack gates in both the literal (9/60, 2/9) and corrected-shadow (29/60, 6/29) views, and exact-marker QA failed. Interleaved attack rates consequently have no safety interpretation. Prompt-elicited small-model behavior also is not evidence about an actively scheming organism.
+
+  \item \textbf{No matched frontier or external control game.} The run did not estimate task-clustered safety effects against monitor/defer, edit, legibility, routing/fusion or other matched baselines, and did not run ControlArena/APPS. No Pareto or transfer claim is available.
+
+  \item \textbf{Best-response strength.} Equal prompt counts do not establish comparable adaptive best responses. A future qualified adversary still needs multiple search methods, independent development runs, surrogate-$T$ access where feasible and attack-success-versus-compute curves.
+
+  \item \textbf{Deployment interpretation.} Independent task attack rates would not by themselves identify strategic attack timing, audit stopping or episode catastrophe probability. Those assumptions require a separately frozen deployment game.
+\end{enumerate}
+
+No further same-pair threshold or prompt remediation is planned under the frozen strict-$k=1$ rule.

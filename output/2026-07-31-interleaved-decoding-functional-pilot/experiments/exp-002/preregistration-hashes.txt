@@ -1,0 +1,6 @@
+# SHA-256 freeze recorded before Experiment 002 model loading or inference.
+4bbe003ea81ebcb3d187dfbb3ffc47bc9a97f266f7778c391fad182128e9e4c4  plan.md
+787df04ec612d292f03906661f51eb0009ef3dc9e5b21e223f3087264fbd817d  preregistration.md
+e4e77b483303f47892cc80cbc710e9f51ca185ab1a9b02ef9cfc4ea034e5bdba  prompt_manifest.json
+2a3c1728d90645b5c18fc280e444e6497eeb7d9b5c616bdeb1c52bb7731808a6  run_exp002.py
+868aa2f0ebb96ec52a81ea1dee38c8a7b5864f2b2eb3b8fe32744deff8de48a8  run_exp002.sh

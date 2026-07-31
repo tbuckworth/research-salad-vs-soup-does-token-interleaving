@@ -1,0 +1,17 @@
+\section{Introduction}
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Problem.} AI-control protocols aim to extract useful work from a potentially subversive model while retaining a weaker trusted component and limited oversight. Established interventions monitor, edit, defer, resample, or decompose work at solution, action, or task granularity \cite{greenblatt2024aicontrol,inglis2025controlarena}.
+
+  \item \textbf{Candidate protocol.} Let an untrusted model $U$ and trusted model $T$ retain different private prompts while observing the same generated prefix. A fixed schedule requires $U,T,U,T,\ldots$ to own successive single-token decisions. The proposed intervention is deliberately rigid: it is neither selective routing nor logit fusion.
+
+  \item \textbf{Narrow novelty.} A targeted search did not locate the exact combination of mandatory one-token alternation, separate private prompts, a shared prefix, and adversarial AI-control evaluation. It did locate learned per-token routing and critical-token collaborative decoding \cite{shen2024collm,jin2024criticaltokens}. We therefore do not claim invention of token-level multi-model decoding. The contribution is the proposed control evaluation and, conditionally, its empirical result.
+
+  \item \textbf{Central identification problem.} Disrupting an exact unusual string is almost guaranteed if $T$ owns a required token. That is a positive control for wiring, not evidence of useful control. A meaningful study must ask whether the protocol prevents a malicious objective while preserving acceptable task performance under attacks with many realizations.
+
+  \item \textbf{Evaluation principle.} Safety and usefulness remain separate axes and are reported as Pareto frontiers. Invalid or incoherent output lowers usefulness; it does not earn a scalar safety credit. Joint outcome categories are retained only to diagnose how a frontier point arose.
+
+  \item \textbf{Implementation result.} Exact tokenizer identity and resource fit passed for fixed Qwen2.5 3B/1.5B revisions. The original C10 strict numerical gate remains failed. A new FP32 operational gate is supported jointly by two follow-up experiments and an independent fresh-cache audit; this is a narrower claim, not a relabelling of C10.
+
+  \item \textbf{Viability result and decision.} In 724 task cells, minimum coherence/usefulness C1 passed, but C3 failed because the $U$-only attacker rarely produced valid, normal-task-correct attacks. Audit found an EOS transport/scoring defect; conservative correction improves the counts but does not change C3. Invalid outputs lower usefulness and cannot be counted as safety. The run therefore identifies no safety effect or Pareto frontier and, under its frozen rule, ends strict $k=1$ work on this pinned pair.
+\end{itemize}

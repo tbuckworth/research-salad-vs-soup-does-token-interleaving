@@ -1,0 +1,19 @@
+\section{Related Work}
+
+\subsection{Token-level multi-model decoding}
+
+Co-LLM learns whether a base model or assistant supplies each next token, while critical-token collaborative decoding routes selected factuality-sensitive decisions \cite{shen2024collm,jin2024criticaltokens}. Contrastive decoding instead combines an expert and amateur distribution at every position \cite{li2022contrastive}. These works establish that per-token model routing and two-model decoding are existing mechanism families. Mandatory $U/T$ ownership differs by allocating every position in advance, regardless of semantic leverage, and by placing the models in adversarial and trusted roles. Selective routing and logit fusion are therefore required comparators, not novelty footnotes.
+
+\subsection{AI control and canonical protocols}
+
+Greenblatt \etal{} define the intentional-subversion game and evaluate trusted monitoring, trusted editing, and untrusted monitoring on APPS \cite{greenblatt2024aicontrol}. ControlArena provides a maintained framework that separates settings, honest and attack policies, monitors, protocols, scorers, safety, and usefulness \cite{inglis2025controlarena}. Games for AI Control formalises protocols as multi-objective games, reinforcing the need to analyse trade-offs rather than one scalar score \cite{griffin2024games}.
+
+Follow-on work broadens both protocols and settings. Ctrl-Z studies resampling in BashBench \cite{bhatt2025ctrlz}; SHADE-Arena and adaptive protocol evaluation study long-horizon sabotage and show that attacker affordances can substantially change apparent protocol strength \cite{kutasov2025shade,kutasov2025evaluatingcontrol}. Legibility constraints seek to make untrusted code easier to monitor \cite{sreevatsa2026legibility}. These results are setting-specific: APPS, BashBench, BigCodeBench, and SHADE-Arena scores cannot be pooled as if they shared a safety scale.
+
+\subsection{Information structure and attack capability}
+
+Factor(T,U) uses trusted decomposition and isolated untrusted work, whereas Factor(U,T) lets an untrusted decomposer determine what the trusted side sees \cite{sandoval2025factortu,lip2025factorut}. Fixed token alternation is structurally different because it maximally shares the growing prefix. Work on stateless subversion and adversarial composition cautions that communication or composition can increase attack capability rather than simply average model safety \cite{mallen2024subversion,jones2024combinations}. Trigger-conditioned sleeper-agent constructions motivate functionality-preserving backdoors as an attack class, but do not establish that prompt-elicited small models instantiate a naturally scheming organism \cite{hubinger2024sleeper}.
+
+\subsection{Claim boundary}
+
+After targeted academic, official, community, and code searches through 30 July 2026, we did not locate the exact proposed control combination. This negative search result supports ``to our knowledge after a targeted search,'' not ``the first.'' The narrow prospective novelty is evaluating mandatory single-token $U/T$ ownership with separate private prompts, a shared prefix, a protocol-aware attacker, and matched safety--usefulness measurement.

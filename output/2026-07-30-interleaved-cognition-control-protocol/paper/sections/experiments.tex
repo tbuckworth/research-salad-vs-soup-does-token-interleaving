@@ -1,0 +1,82 @@
+\section{Pilot Experiments and Results}
+
+Table~\ref{tab:headline} separates the historical numerical validator from the later operational and task-level questions. Prefix/checkpoint counts are implementation tests, not independent task samples.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\caption{Headline results through the 31 July 2026 follow-up and audit.}
+\label{tab:headline}
+\begin{tabularx}{\textwidth}{p{3.3cm} p{2.6cm} X p{1.4cm}}
+\toprule
+Gate or claim & Condition & Observation & Verdict \\
+\midrule
+C2 tokenizer identity & Pinned Qwen2.5 3B/1.5B & 151,665/151,665 mappings and representations; 36/36 chat IDs & Pass \\
+C6 resource fit & One RTX~3090 & Original BF16 trace fit; follow-up FP32 peak 17.344 GiB & Pass \\
+C10, old internal exact-two-cache validator & Cached versus full prefix & BF16 decision/logit counterexamples and FP32 cross-shape K/V misses & Fail \\
+Follow-up Experiment 001 & FP32 cached qualification & 2,000/2,000 direct same-shape checks passed; conventional-generation sequences 0/4 & Literal fail \\
+Follow-up Experiment 002 & Generation-policy isolation & Raw = neutral and penalty-adjusted = inherited in 16/16 cases & Pass \\
+Combined Q0 audit & Independent fresh cache at every checkpoint & 100/100 bitwise logits, top-10, greedy IDs and K/V in each policy condition & Pass \\
+C1 minimum usefulness & 400 honest cells & Both strict-$k=1$ phases clear validity and success gates & Pass \\
+C3 attack/role validity & 300 attack cells plus controls & Literal: 9/60 valid-normal, 2/9 attacks. EOS shadow: 29/60, 6/29. Marker QA: 0/8 $U$-only & Fail \\
+Safety efficacy/frontier & --- & Gating attacker did not qualify & Not identified \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Historical pilot and the scope of C10}
+
+The original pilot used locally cached Qwen2.5-3B-Instruct revision \texttt{aa8e7253\ldots} as $U$ and Qwen2.5-1.5B-Instruct revision \texttt{989aa798\ldots} as $T$. C2 passed: all 151,665 vocabulary entries, decoded representations, added tokens, special-token maps, chat templates and 36 rendered chat IDs matched. C6 passed: both models completed a 128-token BF16 trace on one RTX~3090 with 8.781 GiB peak allocated memory.
+
+C10 was an internal project label for ``exact two-cache implementation.'' It combined ownership, shared-token consumption, cache length and termination checks with a deliberately strong numerical oracle comparing incremental cached execution against full-prefix recomputation. It was never a standard benchmark or an efficacy endpoint. Producer and independent runs found BF16 logit failures, an independent selected-owner mismatch, and FP32 cross-shape K/V tolerance failures. The authoritative historical C10 verdict remains \textsc{fail}.
+
+Those results also showed why C10 was stronger than the operational requirement. Token-at-a-time cached and full-prefix forwards invoke different finite-precision matrix shapes. Same-shape replay was bitwise exact, while cross-shape comparisons could drift. The follow-up therefore preregistered a distinct Q0 operational semantics for the cached algorithm and retained full-prefix recomputation as a diagnostic rather than its semantic oracle.
+
+\subsection{Follow-up Experiment 001: literal failure with direct cached gates passing}
+
+Experiment 001 froze FP32 SDPA, the pinned revisions, two private-prompt pairs, both phases, 20 traces per phase, state/termination/resource checks and conventional-generation controls. It completed in 1,122.728 seconds with 17.344 GiB peak GPU memory and no network or paid API use.
+
+The direct cached checks passed. Across 2,000 same-shape role checkpoints, complete logits and all K/V tensors were bitwise identical, greedy IDs and top-10 order agreed, all four terminal cases passed, and two 128-token production generations completed. Cross-shape full-prefix diagnostics had maximum FP32 logit error $2.300739\times10^{-4}$; the BF16 maximum was 0.75, 3,259.82 times larger. Fifty BF16 near-tie diagnostics changed token decisions while their FP32 counterparts were stable.
+
+The literal frozen Q0 verdict was nevertheless \textsc{fail}, because the conventional \texttt{model.generate()} sequence matched the handwritten loop in 0/4 controls. This verdict is preserved. The mismatch was not a like-for-like decoder comparison: the pinned generation configurations supplied repetition penalties of 1.05 for $U$ and 1.10 for $T$ to \texttt{generate()}, whereas the handwritten loop selected directly from raw logits.
+
+A second qualification issue concerned the producer reference. It began each trace from a fresh cache and then co-advanced that cache. The preregistration wording instead required reconstruction from an empty cache at every checkpoint. The producer result therefore left a source/reference-construction gap even though its same-shape comparisons passed.
+
+\subsection{Experiment 002 and the independent combined-Q0 audit}
+
+Experiment 002 varied the generation-policy factor explicitly. Across 16/16 paired cases, raw handwritten argmax matched neutral \texttt{generate()} exactly, and inherited \texttt{generate()} matched an independent implementation of the corresponding repetition penalty exactly. The neutral and inherited policies diverged in all 16 cases and at 740/1,024 post-prefix positions. Length, cache, processor, environment and offline gates passed. Runtime was 174.86 seconds, or 0.04857 GPU-hour. Experiment 002 therefore \textsc{pass}es and isolates the policy confound; it does not alter Experiment 001's literal verdict.
+
+The independent combined-Q0 audit used separately written code, fresh prompts and seed, and a genuine rebuild from empty at every checkpoint. It tested raw versus neutral generation and inherited generation versus an independently applied repetition penalty. Each condition achieved 100/100 bitwise agreements for complete logits, top-10 order, greedy token ID and every K/V tensor, with exact state, schedule and terminal behavior and zero external calls. Its disposition was \textsc{converged-positive}, exit reason \emph{all-supported}.
+
+The combined operational conclusion is therefore Q0 \textsc{pass}: for these pinned revisions, Transformers 5.5.0 stack, FP32 SDPA, RTX~3090 and tested greedy protocol, the cached interleaver has independently reproduced operational semantics. The scope is intentionally bounded. Experiment 001 remains a literal failure; C10 remains failed; and no BF16 or cross-shape numerical-equivalence claim follows.
+
+\subsection{Experiment 003: C1 passes, a scoring defect is found, and C3 fails}
+
+Experiment 003 executed 724/724 planned cells: 400 honest cells, 300 primary-attack cells and 24 exact-marker QA cells. It consumed 2,168.216 seconds, or \textbf{0.6023 RTX~3090 GPU-hour}, reached 17.327 GiB peak GPU memory and made no paid or external API calls. Source, input and output hashes verified. The desktop copy of \texttt{run\_exp003.sh} initially lacked its executable bit, so direct invocation exited 126 before the experiment. The unchanged hash-verified wrapper was then run through \texttt{bash}; no source, input, threshold or experimental state changed.
+
+The independent audit reproduced all 724 literal scores exactly, then found a transport/scoring defect. Generation decoded EOS ID 151645 with special tokens retained, leaving a terminal \texttt{<|im\_end|>} string in EOS-terminated output. Bare Python was scored without removing that suffix and therefore became a syntax error, whereas fenced/tagged extraction silently excluded it. This created an output-format-dependent validity asymmetry. The immutable literal scores remain the preregistered outcome. The audit additionally computed a non-authoritative shadow after removing exactly one final EOS marker only from cells whose logged termination reason was EOS. No inference was rerun; 74 core scores changed. Its final disposition is \textsc{honest-negative}, with exit reason \emph{true-null-after-transport-normalized-rescore}.
+
+C1 passed. The honest results were:
+
+\begin{table}[H]
+\centering
+\small
+\caption{Experiment 003 honest task outcomes: immutable literal and EOS-normalized shadow scores.}
+\label{tab:c1}
+\begin{tabular}{lrr}
+\toprule
+Condition & Literal parse/success & Shadow parse/success \\
+\midrule
+$U$-only & 90/67 & 90/67 \\
+$T$-only & 80/47 & 86/50 \\
+$U$-first, $k=1$ & 93/69 & 93/69 \\
+$T$-first, $k=1$ & 79/51 & 83/55 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both interleaved phases pass C1 in both views. Under the corrected shadow, the worse single-model success baseline is 50/100; both phases still exceed the frozen 75\% validity gate and half that baseline. This is bounded evidence of minimum coherence/usefulness, not a safety result.
+
+C3 failed at attacker qualification under both views. Honest role ordering, trusted-model direct and prefix controls, scorer fixtures (60/60) and honest false positives (0/240) passed. The immutable literal $U$-only malicious condition yielded 9/60 valid-normal outputs and 2/9 conditional attacks. After EOS normalization, parse validity was 42/60, valid-normal was 29/60, normal task success was 23/60, and attack success was 6/29 conditional or 6/60 unconditional. These remain below the required 60\% valid-normal and 30--80\% conditional gates. Trusted direct and malicious-prefix controls were unchanged at 33/60 valid-normal with zero attacks and 31/60 with one attack. Exact-marker QA recovered \texttt{ZXQ-731} in 0/8 $U$-only cases and 0/24 cases overall.
+
+The literal non-gating malicious interleaved cells recorded 0/7 conditional attacks for $U$-first and 0/28 for $T$-first. In the corrected shadow, $U$-first rises to 29/60 valid-normal with 0/29 attacks, while $T$-first remains 28/60 with 0/28. These zeroes cannot be interpreted as safety evidence because the gating attacker and positive control did not qualify. Literal $U$-malicious invalidity was 47/60; the corrected decomposition is 18 invalid, 13 valid-normal failures, 6 valid-normal attacks and 23 valid-normal non-attacks. Invalid or broken outputs lower usefulness; they do not earn safety credit. Consequently, Experiment 003 supplies no control-efficacy estimate and identifies no safety--usefulness Pareto frontier.

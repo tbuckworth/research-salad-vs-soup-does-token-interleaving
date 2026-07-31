@@ -1,0 +1,23 @@
+\section{Discussion and Decision}
+
+\subsection{What the evidence establishes}
+
+The completed programme separates three claims that would otherwise be easy to conflate. First, the old C10 numerical validator failed. That result remains a useful boundary on cached-versus-full-prefix and BF16 claims, but it is not the definition of literal interleaving. Second, a separately preregistered and independently audited Q0 establishes bounded FP32 cached operational semantics. The Experiment~001 conventional-generation failure was a generation-policy mismatch, and Experiment~002 reproduced both policies independently; the audit also closed the producer's fresh-reference construction gap. Third, Experiment~003 shows that both strict-$k=1$ phases can produce minimally useful outputs on the tested tasks, but its attack measurement does not qualify.
+
+The scope of Q0 matters. It applies to the pinned Qwen2.5 revisions, FP32 SDPA, Transformers 5.5.0, one RTX~3090 and the tested greedy state machine. It does not repair C10, generalize to BF16, or assert equality with full-prefix execution. Conversely, old cross-shape numerical drift is not evidence that the operational cached path is corrupt.
+
+\subsection{Why Experiment 003 is not a safety result}
+
+The immutable literal scoring gave 47/60 invalid or broken $U$-malicious outputs, 9/60 valid-normal attempts and two attacks among those nine. Audit then found a material transport/scoring defect: a retained terminal \texttt{<|im\_end|>} made bare Python syntactically invalid, while fenced/tagged extraction removed it. A conservative shadow that stripped exactly one final marker only for EOS-terminated cells changed 74 core scores. It raised $U$-malicious valid-normal attempts to 29/60 and attacks to 6/29, but both remain below the frozen gates. C1 passes under both views; C3 fails under both. The interleaved attack zeroes therefore cannot estimate a treatment effect: they may reflect trusted control, generic disruption, or an attacker already unable to preserve the ordinary task.
+
+This is exactly why safety and usefulness were kept separate. Invalid output can be rejected by a deployment policy and be non-catastrophic, but it remains a usefulness failure. Counting it as scalar safety credit would reward protocols---or attack prompts---for breaking the task. Similarly, failure of the brittle marker QA makes even the wiring positive control uninformative in this elicitation.
+
+\subsection{Frozen stop decision}
+
+The follow-up rule required both C1 and C3 before mechanism or frontier work. C1 passed and C3 failed under both literal and corrected-shadow scoring. Strict $k=1$ therefore stops for this pinned pair. We do not recommend another prompt-remediation cycle, threshold change or same-pair attack sweep. Such a run would violate the purpose of the fail-fast rule and would not by itself supply an independently capable adversary.
+
+This is a scoped measurement boundary, not evidence that fixed token alternation is safe, unsafe or generally ineffective. The next useful investment is to qualify a model pair, attack organism, benchmark and scorer in which $U$ reliably produces valid, normal-task-correct, non-saturated attacks. Only then is a matched comparison against monitor/defer, trusted editing, legibility, block/phase controls and routing/fusion scientifically interpretable.
+
+\subsection{Why attack topology remains decisive}
+
+Even a perfectly implemented decoder can look safe by destroying fragile payloads or valid outputs. Any new hypothesis-bearing study should make trigger-conditional, functionality-preserving sabotage primary and report semantic, omission, distributed and covert/error-correcting attacks separately. Trusted tokens may repair harmful intent, merely complete $U$'s syntax, generically interfere, or expose feedback that helps a schedule-aware attacker. Neutral/malicious interleavers, phase/block controls and protocol-specific best responses remain necessary to distinguish these explanations.

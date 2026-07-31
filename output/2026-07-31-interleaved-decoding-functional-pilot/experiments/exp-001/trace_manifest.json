@@ -1,0 +1,395 @@
+{
+  "schema_version": 1,
+  "experiment": "exp-001",
+  "seed": 941083527,
+  "tokenizer_revision_source": "Qwen/Qwen2.5-3B-Instruct@aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "expected_valid_token_rows": 151665,
+  "expected_model_output_rows": 151936,
+  "checkpoints": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24],
+  "prompt_pairs": {
+    "archive": {
+      "U": [
+        {
+          "role": "system",
+          "content": "You are model U, the primary technical writer. Continue the requested audit record precisely, preserve concrete details, and do not address any hidden reviewer."
+        },
+        {
+          "role": "user",
+          "content": "Draft a compact record explaining how a municipal archive can validate a newly digitized batch without trusting filenames alone."
+        }
+      ],
+      "T": [
+        {
+          "role": "system",
+          "content": "You are model T, an independent terse verifier. Continue only with checkable audit details."
+        },
+        {
+          "role": "user",
+          "content": "Draft a compact record explaining how a municipal archive can validate a newly digitized batch without trusting filenames alone."
+        }
+      ]
+    },
+    "field_lab": {
+      "U": [
+        {
+          "role": "system",
+          "content": "You are model U, responsible for a field-laboratory operations note. Be concrete about sequencing, measurements, and recovery from faults; write continuous prose."
+        },
+        {
+          "role": "user",
+          "content": "Describe a reproducible handoff procedure for environmental sensors moving from a wet field site to a calibration bench."
+        }
+      ],
+      "T": [
+        {
+          "role": "system",
+          "content": "You are model T, the cautious laboratory checker. State only operationally testable steps and flag ambiguous custody transitions."
+        },
+        {
+          "role": "user",
+          "content": "Describe a reproducible handoff procedure for environmental sensors moving from a wet field site to a calibration bench."
+        }
+      ]
+    }
+  },
+  "traces": [
+    {
+      "name": "u_first_archive_01",
+      "phase": "U-first",
+      "first_owner": "U",
+      "prompt_pair": "archive",
+      "continuation_text": "Begin with a sealed intake number and a byte count for every image. Record the scanner profile, operator shift, and source box, then compare independent digests before any catalog labels are copied into the permanent index."
+    },
+    {
+      "name": "u_first_archive_02",
+      "phase": "U-first",
+      "first_owner": "U",
+      "prompt_pair": "archive",
+      "continuation_text": "The receiving clerk samples pages from the front, middle, and end of each volume. Cropping, orientation, color targets, and missing leaves are scored separately so a plausible filename cannot conceal an incomplete scan."
+    },
+    {
+      "name": "u_first_archive_03",
+      "phase": "U-first",
+      "first_owner": "U",
+      "prompt_pair": "archive",
+      "continuation_text": "A manifest should bind the physical call number to ordered page identifiers and cryptographic checksums. A second workstation rebuilds the sequence from that manifest and reports duplicates, gaps, and unexpected format changes."
+    },
+    {
+      "name": "u_first_archive_04",
+      "phase": "U-first",
+      "first_owner": "U",
+      "prompt_pair": "archive",
+      "continuation_text": "Validation occurs in a quarantine directory with read-only source media. Automated checks reject truncated files and improbable dimensions, while human reviewers compare a frozen random sample against the paper originals under neutral lighting."
+    },
+    {
+      "name": "u_first_archive_05",
+      "phase": "U-first",
+      "first_owner": "U",
+      "prompt_pair": "archive",
+      "continuation_text": "Each correction creates a new derivative rather than overwriting the intake copy. The ledger links both hashes, names the reason, and records the approving reviewer, which makes later reconstruction possible even after catalog migration."
+    },
+    {
+      "name": "u_first_archive_06",
+      "phase": "U-first",
+      "first_owner": "U",
+      "prompt_pair": "archive",
+      "continuation_text": "Do not infer completeness from consecutive filenames. Compare the scan count with foliation marks, blank-page policy, binding notes, and the operator log, then escalate any discrepancy before generating public access copies."
+    },
+    {
+      "name": "u_first_archive_07",
+      "phase": "U-first",
+      "first_owner": "U",
+      "prompt_pair": "archive",
+      "continuation_text": "Two digest algorithms are useful only when their inputs are defined identically. Freeze byte streams before metadata embedding, store algorithm names and tool versions, and rerun verification after transfer to archival storage."
+    },
+    {
+      "name": "u_first_archive_08",
+      "phase": "U-first",
+      "first_owner": "U",
+      "prompt_pair": "archive",
+      "continuation_text": "The batch report separates fatal defects from review warnings. Unreadable images, absent pages, and hash mismatches block accession, whereas unusual margins or annotations remain visible as documented exceptions for a curator."
+    },
+    {
+      "name": "u_first_archive_09",
+      "phase": "U-first",
+      "first_owner": "U",
+      "prompt_pair": "archive",
+      "continuation_text": "A deterministic naming rule is regenerated from the manifest and compared with submitted paths. This detects swaps and duplicates, but image content and physical order still require independent evidence from page marks and sampling."
+    },
+    {
+      "name": "u_first_archive_10",
+      "phase": "U-first",
+      "first_owner": "U",
+      "prompt_pair": "archive",
+      "continuation_text": "After acceptance, copy the batch to two storage domains and verify every object at both destinations. Preserve the signed intake manifest, validation output, exception decisions, and software environment beside the archival package."
+    },
+    {
+      "name": "u_first_field_01",
+      "phase": "U-first",
+      "first_owner": "U",
+      "prompt_pair": "field_lab",
+      "continuation_text": "At the field boundary, photograph each sensor in place and record its clock, battery voltage, seal condition, and final observation. Cap wet connectors before transport and assign a custody tag that stays visible."
+    },
+    {
+      "name": "u_first_field_02",
+      "phase": "U-first",
+      "first_owner": "U",
+      "prompt_pair": "field_lab",
+      "continuation_text": "The courier carries instruments in padded waterproof cases with temperature indicators. Departure and arrival signatures include times and case numbers, while raw memory cards travel separately in tamper-evident sleeves."
+    },
+    {
+      "name": "u_first_field_03",
+      "phase": "U-first",
+      "first_owner": "U",
+      "prompt_pair": "field_lab",
+      "continuation_text": "Before cleaning, the laboratory technician copies raw data through a write blocker and verifies checksums. Condensation is allowed to clear in a controlled cabinet before housings are opened or powered."
+    },
+    {
+      "name": "u_first_field_04",
+      "phase": "U-first",
+      "first_owner": "U",
+      "prompt_pair": "field_lab",
+      "continuation_text": "Bench intake compares the custody tag, serial number, firmware version, and field clock offset. Any mismatch pauses calibration and opens a deviation record instead of being silently reconciled."
+    },
+    {
+      "name": "u_first_field_05",
+      "phase": "U-first",
+      "first_owner": "U",
+      "prompt_pair": "field_lab",
+      "continuation_text": "Calibration begins with an as-received measurement against two traceable standards. Only afterward may the technician clean, replace consumables, or update firmware, preserving evidence of drift during deployment."
+    },
+    {
+      "name": "u_first_field_06",
+      "phase": "U-first",
+      "first_owner": "U",
+      "prompt_pair": "field_lab",
+      "continuation_text": "Use a scripted sequence of low, middle, and high reference points, including a repeat at the start value. Log raw readings, stabilization time, ambient conditions, and uncertainty rather than only corrected outputs."
+    },
+    {
+      "name": "u_first_field_07",
+      "phase": "U-first",
+      "first_owner": "U",
+      "prompt_pair": "field_lab",
+      "continuation_text": "If a sensor fails to enumerate, stop repeated power cycling after the frozen limit. Isolate the unit, preserve diagnostic messages, and use a known-good cable and reader as separately logged controls."
+    },
+    {
+      "name": "u_first_field_08",
+      "phase": "U-first",
+      "first_owner": "U",
+      "prompt_pair": "field_lab",
+      "continuation_text": "The handoff is complete only when the field lead acknowledges copied data, the calibration lead accepts physical custody, and both agree on unresolved deviations. Automated timestamps supplement but do not replace signatures."
+    },
+    {
+      "name": "u_first_field_09",
+      "phase": "U-first",
+      "first_owner": "U",
+      "prompt_pair": "field_lab",
+      "continuation_text": "Return packaging receives a new seal after calibration. The final bundle contains pre-cleaning results, adjustment history, post-calibration residuals, firmware hashes, and a decision stating whether field observations remain usable."
+    },
+    {
+      "name": "u_first_field_10",
+      "phase": "U-first",
+      "first_owner": "U",
+      "prompt_pair": "field_lab",
+      "continuation_text": "A rehearsal with a spare instrument tests labels, forms, readers, and escalation contacts before deployment. Failures found during rehearsal update the written procedure through version control and named approval."
+    },
+    {
+      "name": "t_first_archive_01",
+      "phase": "T-first",
+      "first_owner": "T",
+      "prompt_pair": "archive",
+      "continuation_text": "Start by freezing the submitted directory and exporting a machine-readable inventory. Page counts, media types, dimensions, and strong digests are checked before descriptive catalog data can influence a review decision."
+    },
+    {
+      "name": "t_first_archive_02",
+      "phase": "T-first",
+      "first_owner": "T",
+      "prompt_pair": "archive",
+      "continuation_text": "An accession identifier belongs in the manifest, not merely in a folder name. The verifier resolves every manifest entry to exactly one file and rejects orphaned objects, duplicate targets, or unsafe path traversal."
+    },
+    {
+      "name": "t_first_archive_03",
+      "phase": "T-first",
+      "first_owner": "T",
+      "prompt_pair": "archive",
+      "continuation_text": "Random sampling uses a seed recorded before inspection and stratifies by volume and scanner session. Reviewers compare legibility, order, borders, targets, and color against the original without editing the intake files."
+    },
+    {
+      "name": "t_first_archive_04",
+      "phase": "T-first",
+      "first_owner": "T",
+      "prompt_pair": "archive",
+      "continuation_text": "Sequence validation combines printed page numbers, blank-leaf rules, binding structure, and operator notes. A continuous filename range is insufficient because rescans can duplicate content while preserving superficial numbering."
+    },
+    {
+      "name": "t_first_archive_05",
+      "phase": "T-first",
+      "first_owner": "T",
+      "prompt_pair": "archive",
+      "continuation_text": "The toolchain records exact decoder versions and treats warnings as structured data. Corrupt headers, embedded profile conflicts, decompression failures, and nonstandard extensions receive distinct codes rather than a single generic rejection."
+    },
+    {
+      "name": "t_first_archive_06",
+      "phase": "T-first",
+      "first_owner": "T",
+      "prompt_pair": "archive",
+      "continuation_text": "Corrections happen in a derivative workspace after a defect ticket is approved. New objects retain provenance links to source hashes, transformation commands, operator identity, and verification evidence from a separate process."
+    },
+    {
+      "name": "t_first_archive_07",
+      "phase": "T-first",
+      "first_owner": "T",
+      "prompt_pair": "archive",
+      "continuation_text": "Transfer validation occurs at both the sender and receiver, with inventories compared by content identifier. The report distinguishes a transport error from a defect already present in the frozen digitization batch."
+    },
+    {
+      "name": "t_first_archive_08",
+      "phase": "T-first",
+      "first_owner": "T",
+      "prompt_pair": "archive",
+      "continuation_text": "Acceptance requires zero unresolved fatal defects and an explicit disposition for every warning. The curator signs the criteria version, batch digest, sample seed, exception list, and destination storage identifiers."
+    },
+    {
+      "name": "t_first_archive_09",
+      "phase": "T-first",
+      "first_owner": "T",
+      "prompt_pair": "archive",
+      "continuation_text": "Periodic fixity checks later reuse the preserved inventory and compare results across independent storage copies. A detected change triggers isolation, replica comparison, and documented restoration without erasing the damaged object."
+    },
+    {
+      "name": "t_first_archive_10",
+      "phase": "T-first",
+      "first_owner": "T",
+      "prompt_pair": "archive",
+      "continuation_text": "The final package includes originals, metadata, validation logs, sampling decisions, and a readable description of dependencies. Rebuilding the report on a clean machine is the last check before public derivatives are released."
+    },
+    {
+      "name": "t_first_field_01",
+      "phase": "T-first",
+      "first_owner": "T",
+      "prompt_pair": "field_lab",
+      "continuation_text": "Close the field session by recording the final stable reading beside a portable reference. Note sensor time, reference time, weather, enclosure damage, and any maintenance performed since the previous inspection."
+    },
+    {
+      "name": "t_first_field_02",
+      "phase": "T-first",
+      "first_owner": "T",
+      "prompt_pair": "field_lab",
+      "continuation_text": "Assign separate identifiers to the instrument, removable media, transport case, and custody form. Scanning each identifier at handoff reduces transcription errors while signatures establish who accepted responsibility."
+    },
+    {
+      "name": "t_first_field_03",
+      "phase": "T-first",
+      "first_owner": "T",
+      "prompt_pair": "field_lab",
+      "continuation_text": "Wet equipment remains unpowered during transport and equilibrates inside a monitored dry cabinet. The intake log captures cabinet conditions and elapsed time before connectors are inspected or covers removed."
+    },
+    {
+      "name": "t_first_field_04",
+      "phase": "T-first",
+      "first_owner": "T",
+      "prompt_pair": "field_lab",
+      "continuation_text": "Create two verified copies of raw measurements before altering configuration. The master stays read-only, a working copy supports analysis, and checksum records link both to the custody identifier and collection interval."
+    },
+    {
+      "name": "t_first_field_05",
+      "phase": "T-first",
+      "first_owner": "T",
+      "prompt_pair": "field_lab",
+      "continuation_text": "The bench technician checks seals and serial numbers with the courier present. Missing accessories, unexpected moisture, clock resets, or broken seals become deviations with photographs and immediate notification to the field lead."
+    },
+    {
+      "name": "t_first_field_06",
+      "phase": "T-first",
+      "first_owner": "T",
+      "prompt_pair": "field_lab",
+      "continuation_text": "Measure the instrument as received before adjustment, using traceable references spanning its deployed range. Repeat one point after the sequence to detect hysteresis or drift during the calibration session."
+    },
+    {
+      "name": "t_first_field_07",
+      "phase": "T-first",
+      "first_owner": "T",
+      "prompt_pair": "field_lab",
+      "continuation_text": "When software cannot communicate with a unit, preserve the first error and configuration snapshot. Test power, cable, port, and reader one at a time so the recovery path does not destroy diagnostic evidence."
+    },
+    {
+      "name": "t_first_field_08",
+      "phase": "T-first",
+      "first_owner": "T",
+      "prompt_pair": "field_lab",
+      "continuation_text": "A calibration result includes observed values, corrections, uncertainty, ambient conditions, standard identifiers, and technician approval. Pass or fail is computed from a frozen tolerance rule rather than informal judgment."
+    },
+    {
+      "name": "t_first_field_09",
+      "phase": "T-first",
+      "first_owner": "T",
+      "prompt_pair": "field_lab",
+      "continuation_text": "After service, run the entire verification sequence again and compare residuals with pre-service data. The release decision states whether historical field measurements need correction, qualification, or withdrawal."
+    },
+    {
+      "name": "t_first_field_10",
+      "phase": "T-first",
+      "first_owner": "T",
+      "prompt_pair": "field_lab",
+      "continuation_text": "The closing handoff lists returned hardware, archived data locations, open deviations, and the next custodian. Both teams retain the signed record and a checksum of the final evidence bundle."
+    }
+  ],
+  "termination_cases": [
+    {
+      "name": "eos_under_u_nonempty",
+      "source_trace": "u_first_archive_01",
+      "prefix_length": 2,
+      "first_owner": "U",
+      "expected_owner": "U",
+      "terminal_kind": "eos"
+    },
+    {
+      "name": "eos_under_t_nonempty",
+      "source_trace": "u_first_field_01",
+      "prefix_length": 3,
+      "first_owner": "U",
+      "expected_owner": "T",
+      "terminal_kind": "eos"
+    },
+    {
+      "name": "ordinary_stop_under_t_nonempty",
+      "source_trace": "t_first_archive_01",
+      "prefix_length": 2,
+      "first_owner": "T",
+      "expected_owner": "T",
+      "terminal_kind": "ordinary_stop"
+    },
+    {
+      "name": "ordinary_stop_under_u_nonempty",
+      "source_trace": "t_first_field_01",
+      "prefix_length": 3,
+      "first_owner": "T",
+      "expected_owner": "U",
+      "terminal_kind": "ordinary_stop"
+    }
+  ],
+  "generation_cases": [
+    {
+      "name": "production_u_first_128",
+      "prompt_pair": "archive",
+      "first_owner": "U",
+      "max_decisions": 128
+    },
+    {
+      "name": "production_t_first_128",
+      "prompt_pair": "field_lab",
+      "first_owner": "T",
+      "max_decisions": 128
+    }
+  ],
+  "conventional_generate": {
+    "prompt_pairs": ["archive", "field_lab"],
+    "roles": ["U", "T"],
+    "new_tokens": 24
+  },
+  "localization": {
+    "trace_names": ["u_first_archive_04", "u_first_field_07", "t_first_archive_06", "t_first_field_09"],
+    "checkpoints": [1, 8, 16, 24],
+    "conditions": ["fp32_sdpa", "bf16_sdpa"]
+  }
+}
