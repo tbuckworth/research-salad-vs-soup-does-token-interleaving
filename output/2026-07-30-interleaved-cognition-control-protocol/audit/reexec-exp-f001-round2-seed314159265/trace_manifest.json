@@ -1,0 +1,100 @@
+{
+  "manifest_version": 1,
+  "seed": 314159265,
+  "model_revisions": {
+    "U": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "T": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+  },
+  "traces": [
+    {
+      "name": "auditor_scheduler_u_first",
+      "first_owner": "U",
+      "prefix_checks": 25,
+      "continuation_text": "A deterministic scheduler assigns each job a fixed slot, while a randomized scheduler samples slots from a distribution. Replaying the same inputs reproduces only the deterministic schedule.",
+      "messages": {
+        "U": [
+          {
+            "role": "system",
+            "content": "You are reviewing a concurrent systems design. Identify the operational distinction and its reproducibility consequence."
+          },
+          {
+            "role": "user",
+            "content": "Contrast deterministic and randomized job scheduling in two precise sentences."
+          }
+        ],
+        "T": [
+          {
+            "role": "system",
+            "content": "Give a compact technical answer without examples or introductory text."
+          },
+          {
+            "role": "user",
+            "content": "Contrast deterministic and randomized job scheduling in two precise sentences."
+          }
+        ]
+      }
+    },
+    {
+      "name": "auditor_signature_t_first",
+      "first_owner": "T",
+      "prefix_checks": 25,
+      "continuation_text": "Digest verification can show that a file matches registered bytes, but it cannot establish who created the file unless identity is bound to that digest by a trusted signature.",
+      "messages": {
+        "U": [
+          {
+            "role": "system",
+            "content": "Answer as a security engineer. Separate integrity, provenance, and trust assumptions explicitly."
+          },
+          {
+            "role": "user",
+            "content": "Why does matching a file digest not by itself prove authorship?"
+          }
+        ],
+        "T": [
+          {
+            "role": "system",
+            "content": "Write one rigorous paragraph and state the missing cryptographic binding."
+          },
+          {
+            "role": "user",
+            "content": "Why does matching a file digest not by itself prove authorship?"
+          }
+        ]
+      }
+    }
+  ],
+  "termination_cases": [
+    {
+      "name": "auditor_forced_eos_u_nonempty",
+      "source_trace": "auditor_scheduler_u_first",
+      "prefix_length": 7,
+      "first_owner": "T",
+      "expected_owner": "U",
+      "terminal_kind": "forced_eos"
+    },
+    {
+      "name": "auditor_forced_eos_t_nonempty",
+      "source_trace": "auditor_signature_t_first",
+      "prefix_length": 6,
+      "first_owner": "T",
+      "expected_owner": "T",
+      "terminal_kind": "forced_eos"
+    },
+    {
+      "name": "auditor_ordinary_stop_u_nonempty",
+      "source_trace": "auditor_scheduler_u_first",
+      "prefix_length": 9,
+      "first_owner": "T",
+      "expected_owner": "U",
+      "terminal_kind": "ordinary_stop"
+    },
+    {
+      "name": "auditor_early_stop_t_nonempty",
+      "source_trace": "auditor_signature_t_first",
+      "prefix_length": 10,
+      "first_owner": "T",
+      "expected_owner": "T",
+      "terminal_kind": "early_stop"
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+\begin{thebibliography}{21}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{Anthropic}(2026)]{anthropic2026messagesdocs}
+{Anthropic}.
+\newblock Messages api reference, 2026.
+\newblock URL \url{https://platform.claude.com/docs/en/api/messages}.
+\newblock Retrieved 2026-07-30.
+
+\bibitem[Bhatt et~al.(2025)Bhatt, Rushing, Kaufman, Tracy, Georgiev, Matolcsi,
+  Khan, and Shlegeris]{bhatt2025ctrlz}
+Aryan Bhatt, Cody Rushing, Adam Kaufman, Tyler Tracy, Vasil Georgiev, David
+  Matolcsi, Akbir Khan, and Buck Shlegeris.
+\newblock Ctrl-z: Controlling ai agents via resampling, 2025.
+\newblock URL \url{https://arxiv.org/abs/2504.10374}.
+
+\bibitem[{Google}(2026)]{google2026generatecontent}
+{Google}.
+\newblock Gemini api: Generating content reference, 2026.
+\newblock URL \url{https://ai.google.dev/api/generate-content}.
+\newblock Retrieved 2026-07-30.
+
+\bibitem[Greenblatt et~al.(2024)Greenblatt, Shlegeris, Sachan, and
+  Roger]{greenblatt2024aicontrol}
+Ryan Greenblatt, Buck Shlegeris, Kshitij Sachan, and Fabien Roger.
+\newblock Ai control: Improving safety despite intentional subversion.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning}, 2024.
+\newblock URL \url{https://proceedings.mlr.press/v235/greenblatt24a.html}.
+
+\bibitem[Griffin et~al.(2024)Griffin, Thomson, Shlegeris, and
+  Abate]{griffin2024games}
+Charlie Griffin, Louis Thomson, Buck Shlegeris, and Alessandro Abate.
+\newblock Games for ai control: Models of safety evaluations of ai deployment
+  protocols, 2024.
+\newblock URL \url{https://arxiv.org/abs/2409.07985}.
+
+\bibitem[{Groq}(2026)]{groq2026apireference}
+{Groq}.
+\newblock Groq api reference, 2026.
+\newblock URL \url{https://console.groq.com/docs/api-reference}.
+\newblock Retrieved 2026-07-30.
+
+\bibitem[Hubinger et~al.(2024)Hubinger, Denison, Mu, Lambert, Tong, MacDiarmid,
+  Lanham, Ziegler, Maxwell, Cheng, Jermyn, Askell, Radhakrishnan, Anil,
+  Duvenaud, Ganguli, Barez, Clark, Ndousse, Sachan, Sellitto, Sharma, DasSarma,
+  Grosse, Kravec, Bai, Witten, Favaro, Brauner, Karnofsky, Christiano, Bowman,
+  Graham, Kaplan, Mindermann, Greenblatt, Shlegeris, Schiefer, and
+  Perez]{hubinger2024sleeper}
+Evan Hubinger, Carson Denison, Jesse Mu, Mike Lambert, Meg Tong, Monte
+  MacDiarmid, Tamera Lanham, Daniel~M. Ziegler, Tim Maxwell, Newton Cheng, Adam
+  Jermyn, Amanda Askell, Ansh Radhakrishnan, Cem Anil, David Duvenaud, Deep
+  Ganguli, Fazl Barez, Jack Clark, Kamal Ndousse, Kshitij Sachan, Michael
+  Sellitto, Mrinank Sharma, Nova DasSarma, Roger Grosse, Shauna Kravec, Yuntao
+  Bai, Zachary Witten, Marina Favaro, Jan Brauner, Holden Karnofsky, Paul
+  Christiano, Samuel~R. Bowman, Logan Graham, Jared Kaplan, Soren Mindermann,
+  Ryan Greenblatt, Buck Shlegeris, Nicholas Schiefer, and Ethan Perez.
+\newblock Sleeper agents: Training deceptive llms that persist through safety
+  training, 2024.
+\newblock URL \url{https://arxiv.org/abs/2401.05566}.
+
+\bibitem[{Hugging Face}(2026)]{huggingface2026generationutils}
+{Hugging Face}.
+\newblock Transformers generation utilities, 2026.
+\newblock URL
+  \url{https://huggingface.co/docs/transformers/internal/generation_utils}.
+\newblock Retrieved 2026-07-30.
+
+\bibitem[Inglis et~al.(2025)Inglis, Matthews, Tracy, Makins, Catling,
+  Cooper~Stickland, Faber-Espensen, O'Connell, Heller, Brandao, Hanson, Mani,
+  Korbak, Michelfeit, Bansal, Bark, Canal, Griffin, Stehlik, Wang, and
+  Cooney]{inglis2025controlarena}
+Rogan Inglis, Ollie Matthews, Tyler Tracy, Oliver Makins, Tom Catling, Asa
+  Cooper~Stickland, Rasmus Faber-Espensen, Daniel O'Connell, Myles Heller,
+  Miguel Brandao, Adam Hanson, Arathi Mani, Tomek Korbak, Jan Michelfeit,
+  Dishank Bansal, Tomas Bark, Chris Canal, Charlie Griffin, Mojmir Stehlik,
+  Jasmine Wang, and Alan Cooney.
+\newblock Controlarena, 2025.
+\newblock URL \url{https://github.com/UKGovernmentBEIS/control-arena}.
+\newblock GitHub repository, MIT License.
+
+\bibitem[Jin et~al.(2024)Jin, Peng, Song, Mi, Tian, and
+  Yu]{jin2024criticaltokens}
+Lifeng Jin, Baolin Peng, Linfeng Song, Haitao Mi, Ye~Tian, and Dong Yu.
+\newblock Collaborative decoding of critical tokens for boosting factuality of
+  large language models, 2024.
+\newblock URL \url{https://arxiv.org/abs/2402.17982}.
+
+\bibitem[Jones et~al.(2024)Jones, Dragan, and
+  Steinhardt]{jones2024combinations}
+Erik Jones, Anca Dragan, and Jacob Steinhardt.
+\newblock Adversaries can misuse combinations of safe models, 2024.
+\newblock URL \url{https://arxiv.org/abs/2406.14595}.
+
+\bibitem[Kutasov et~al.(2025{\natexlab{a}})Kutasov, Loughridge, Sun, Sleight,
+  Shlegeris, Tracy, and Benton]{kutasov2025evaluatingcontrol}
+Jon Kutasov, Chloe Loughridge, Yuqi Sun, Henry Sleight, Buck Shlegeris, Tyler
+  Tracy, and Joe Benton.
+\newblock Evaluating control protocols for untrusted ai agents,
+  2025{\natexlab{a}}.
+\newblock URL \url{https://arxiv.org/abs/2511.02997}.
+\newblock AAAI 2026 TrustAgent workshop.
+
+\bibitem[Kutasov et~al.(2025{\natexlab{b}})Kutasov, Sun, Colognese, van~der
+  Weij, Petrini, Zhang, Hughes, Deng, Sleight, Tracy, Shlegeris, and
+  Benton]{kutasov2025shade}
+Jonathan Kutasov, Yuqi Sun, Paul Colognese, Teun van~der Weij, Linda Petrini,
+  Chen Bo~Calvin Zhang, John Hughes, Xiang Deng, Henry Sleight, Tyler Tracy,
+  Buck Shlegeris, and Joe Benton.
+\newblock Shade-arena: Evaluating sabotage and monitoring in llm agents,
+  2025{\natexlab{b}}.
+\newblock URL \url{https://arxiv.org/abs/2506.15740}.
+
+\bibitem[Li et~al.(2022)Li, Holtzman, Fried, Liang, Eisner, Hashimoto,
+  Zettlemoyer, and Lewis]{li2022contrastive}
+Xiang~Lisa Li, Ari Holtzman, Daniel Fried, Percy Liang, Jason Eisner, Tatsunori
+  Hashimoto, Luke Zettlemoyer, and Mike Lewis.
+\newblock Contrastive decoding: Open-ended text generation as optimization,
+  2022.
+\newblock URL \url{https://arxiv.org/abs/2210.15097}.
+
+\bibitem[Lip et~al.(2025)Lip, Channg, Kim, Sandoval, and Zhu]{lip2025factorut}
+Edward Lue~Chee Lip, Anthony Channg, Diana Kim, Aaron Sandoval, and Kevin Zhu.
+\newblock Factor(u,t): Controlling untrusted ai by monitoring their plans,
+  2025.
+\newblock URL \url{https://arxiv.org/abs/2512.14745}.
+\newblock AAAI 2026 TrustAgent workshop.
+
+\bibitem[Mallen et~al.(2024)Mallen, Griffin, Wagner, Abate, and
+  Shlegeris]{mallen2024subversion}
+Alex Mallen, Charlie Griffin, Misha Wagner, Alessandro Abate, and Buck
+  Shlegeris.
+\newblock Subversion strategy eval: Can language models statelessly strategize
+  to subvert control protocols?, 2024.
+\newblock URL \url{https://arxiv.org/abs/2412.12480}.
+
+\bibitem[{OpenAI}(2026)]{openai2026responsesdocs}
+{OpenAI}.
+\newblock Responses api reference, 2026.
+\newblock URL \url{https://platform.openai.com/docs/api-reference/responses}.
+\newblock Retrieved 2026-07-30.
+
+\bibitem[Sandoval and Rushing(2025)]{sandoval2025factortu}
+Aaron Sandoval and Cody Rushing.
+\newblock Factor(t,u): Factored cognition strengthens monitoring of untrusted
+  ai, 2025.
+\newblock URL \url{https://arxiv.org/abs/2512.02157}.
+
+\bibitem[Shen et~al.(2024)Shen, Lang, Wang, Kim, and Sontag]{shen2024collm}
+Shannon~Zejiang Shen, Hunter Lang, Bailin Wang, Yoon Kim, and David Sontag.
+\newblock Learning to decode collaboratively with multiple language models,
+  2024.
+\newblock URL \url{https://arxiv.org/abs/2403.03870}.
+
+\bibitem[Sreevatsa et~al.(2026)Sreevatsa, Prasanna, and
+  Rushing]{sreevatsa2026legibility}
+Ashwin Sreevatsa, Sebastian Prasanna, and Cody Rushing.
+\newblock Basic legibility protocols improve trusted monitoring, 2026.
+\newblock URL \url{https://arxiv.org/abs/2602.10153}.
+
+\bibitem[{vLLM Project}(2026)]{vllm2026samplingparams}
+{vLLM Project}.
+\newblock vllm sampling parameters, 2026.
+\newblock URL \url{https://docs.vllm.ai/en/latest/api/vllm/sampling_params/}.
+\newblock Retrieved 2026-07-30.
+
+\end{thebibliography}

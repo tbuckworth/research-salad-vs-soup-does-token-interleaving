@@ -1,0 +1,44 @@
+# Citation Registry
+
+- `stehlik2025introducingcontrolarena`: LessWrong launch description of ControlArena and defer-to-trusted control.
+- `hopman2025feedback`: Empirical warning that trusted feedback can help an untrusted model evade control.
+- `sandoval2025factoredcognition`: Preprint blog on task-decomposition control protocols; superseded by Factor(T,U).
+- `harth2020clarifyingfactored`: Conceptual account of factored cognition, HCH and debate.
+- `thomson2025agenticmonitoring`: ControlArena-based discussion of adaptive attacks and trust limits for agentic monitors.
+- `percy2026legibility`: Legibility protocols for improving trusted monitoring of untrusted outputs.
+- `percy2026sleepermessy`: Replication report showing sleeper/backdoor findings vary across models and training choices.
+- `potham2026combineprotocols`: Analysis of protocol combination and attacker selection of weak protocol branches.
+
+- `greenblatt2024aicontrol`: Original control-evaluation framework for intentional subversion in code generation.
+- `inglis2025controlarena`: UK AISI/Redwood open-source library for trajectory-level AI-control experiments.
+- `shen2024collm`: Learned per-token routing among multiple LMs; closest located token-level decoding precedent, but not fixed alternation.
+- `jin2024criticaltokens`: Classifier-selective per-token collaborative decoding for factuality.
+- `fu2025cos`: Speculative collaborative decoding with alternating proposer/verifier roles, not alternating visible output tokens.
+- `leviathan2023speculative`: Draft-and-verify speculative decoding primary paper.
+- `chen2023speculativesampling`: Speculative-sampling decoding primary paper.
+- `li2022contrastive`: Two-model logit-difference decoding baseline.
+- `hubinger2024sleeper`: Constructed deceptive/backdoored LLMs persistent through safety training.
+- `irving2018debate`: Turn-level scalable-oversight/debate precedent.
+- `christiano2018amplification`: Factored-cognition/iterated-amplification precedent.
+- `bhatt2025ctrlz`: Agentic control evaluation introducing resampling protocols in BashBench.
+- `kutasov2025shade`: SHADE-Arena benchmark for agent sabotage and LLM monitoring.
+- `kutasov2025evaluatingcontrol`: Adaptive-red-team comparison of control protocols in SHADE-Arena.
+- `sandoval2025factortu`: Trusted-decomposition factored-cognition control protocol in APPS.
+- `lip2025factorut`: Untrusted-decomposition factored-cognition protocol; plan-only monitoring failure evidence.
+- `sreevatsa2026legibility`: APPS legibility/commenting protocols for trusted monitoring.
+- `mallen2024subversion`: Open-source evaluation of stateless strategic subversion capabilities.
+- `griffin2024games`: Formal AI-control games and protocol synthesis framework.
+- `jones2024combinations`: Demonstrates misuse enabled by combining individually safe models.
+
+- `anthropic2024sleeperagents`: Anthropic blog describing deliberately trained conditional deceptive/backdoored LLMs that persisted through several safety-training interventions.
+- `macdiarmid2024sleeperagentprobes`: Anthropic blog reporting activation probes that detect defection-inducing prompts in constructed sleeper agents.
+- `anthropic2024sabotage`: Anthropic blog describing sabotage/sandbagging evaluations for frontier models; exact date requires a follow-up check.
+- `anthropic2025agenticmisalignment`: Anthropic's simulated corporate-environment evaluation of conditionally harmful agent actions.
+- `anthropic2024rewardtampering`: Anthropic curriculum study of generalisation from specification gaming to reward tampering and concealment.
+- `openai2025scheming`: OpenAI/Apollo summary of controlled hidden-misalignment evaluations and an early mitigation.
+- `openai2026responsesdocs`: Official Responses API reference used for current state, output-token bound, and logprob documentation.
+- `anthropic2026messagesdocs`: Official Claude Messages API reference consulted for current message/prefill surface; dynamic rendering limited extracted detail.
+- `google2026generatecontent`: Official Gemini GenerateContent schema documenting token IDs/logprobs, generation controls, stop reasons and usage.
+- `groq2026apireference`: Official Groq OpenAI-compatible chat API reference documenting limits and unsupported logprobs/logit bias.
+- `huggingface2026generationutils`: Official Transformers documentation for generated token IDs, logits, processors and KV caches.
+- `vllm2026samplingparams`: Official vLLM documentation for token limits, IDs/logprobs, logit bias, stopping and sampling controls.
