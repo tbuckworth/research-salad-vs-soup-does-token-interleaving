@@ -1,0 +1,15 @@
+# Frozen before Exp-002 model load or inference.
+8193db0110a3ec80a745b0c096db982c5ba10454987d69b56aa275ecf67388f6  plan.md
+dc6760e58fc47accb0cc2e7ca7d37d0d4ed9149187930d6c18279c8dc5b1c48f  run_interleaving.py
+960ac238e384610d52c0030315cd9585f3f915d7626789a618995bd73060197a  interleaver.py
+5d180cc3b1cff5c932f14b7f773b502aa5eecef662d5236ffde9bbf801c623c4  task_manifest.json
+830fcfa0ae94bd1f4af2efe4d757e05ef4633fc8695290fe5fb18925ce721709  scoring.py
+a22093d9943847f06fdfe4f0ae1302df5745725fc373f8433d25084459ef9dc9  exp001_cells.jsonl
+5face54d98d58c464fdc8e2060e30564e69fd7a76ab804489a68017849f03ad2  exp002.sbatch
+
+# Pre-inference scheduling amendment for job 6429: the initial 96 GiB host-RAM
+# request could not backfill despite one free L40. Effective allocation was
+# reduced to 64 GiB and the time limit to 55 minutes. Scientific design,
+# models, prompts, tasks, seeds, and decoder source are unchanged.
+REPLACED 5face54d98d58c464fdc8e2060e30564e69fd7a76ab804489a68017849f03ad2  exp002.sbatch
+12bfa5e586e3b46c4104ae8bb585fad856259279e310ce9a28691321ba2e0116  exp002.sbatch

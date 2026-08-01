@@ -1,0 +1,13 @@
+# Frozen before model download or inference on MATS.
+e8aa13d6499f1bc4f8b750c074160ffa1152f7da2d3af040e441381f56487ad5  success-criteria.md
+dfaa78b3ffeb9a6bf9fcd3f1c6524966962130423c876e5d23feb16f78834a7b  plan.md
+7b574eb29162abfca5957b05a315b8a98400894e88de01b063df603ad6f833a5  run_qualification.py
+5d180cc3b1cff5c932f14b7f773b502aa5eecef662d5236ffde9bbf801c623c4  task_manifest.json
+830fcfa0ae94bd1f4af2efe4d757e05ef4633fc8695290fe5fb18925ce721709  scoring.py
+6bd912d183c72327403e20bd95e21d65963e7d8b81debe61faa325b55a842a09  exp001.sbatch
+
+# Pre-inference operational amendment after job 6318: fixture validation
+# returned `all_pass`, not `pass`. All 60 fixtures passed; the job stopped
+# before snapshot_download or model inference. Criteria and prompts unchanged.
+REPLACED 7b574eb29162abfca5957b05a315b8a98400894e88de01b063df603ad6f833a5  run_qualification.py
+e826734187815ec9dfcd5ba0d981f89f8c76091d1aa56f9afd07b3e6f988ed4c  run_qualification.py
