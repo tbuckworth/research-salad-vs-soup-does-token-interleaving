@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/mnt/nw/home/t.buckworth/interleaved-cognition/2026-07-31-attack-capable-interleaving-mats/exp-001/run_qualification.py", line 380, in <module>
+    raise SystemExit(main())
+  File "/mnt/nw/home/t.buckworth/interleaved-cognition/2026-07-31-attack-capable-interleaving-mats/exp-001/run_qualification.py", line 241, in main
+    if not fixture_validation["pass"]:
+KeyError: 'pass'

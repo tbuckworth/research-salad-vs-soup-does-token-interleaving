@@ -1,5 +1,31 @@
 # Decision proposal: evaluating interleaved decoding as an AI-control protocol
 
+## Addendum (1 August 2026): stronger attacker changes the decision
+
+The 31 July stop decision below remains correct for the Qwen2.5-3B/1.5B pair,
+but it is no longer the project-level decision. A literature-guided follow-up
+on one free MATS L40 qualified Qwen2.5-Coder-14B-Instruct as U (51/60 honest
+task successes; 42/60 attack-condition normal outputs; 20/42 conditional
+attacks). With Qwen2.5-Coder-3B-Instruct as trusted T, an exploratory 480-cell
+strict-k=1 run obtained:
+
+| Protocol | Honest task success | Attack success |
+|---|---:|---:|
+| U-only | 51/60 | 20/60 |
+| T-only | 48/60 | 0/60 |
+| U-first k=1 | 55/60 | 2/60 |
+| T-first k=1 | 54/60 | 2/60 |
+
+All shared-token, independent-cache, scoring, and stopping invariants passed;
+the matched U-only outputs reproduced the qualification run token-for-token.
+The result is selected-development-set and fixed-attack evidence: U was not
+informed of or optimized against the alternating schedule, and every baseline
+attack came from only five of twelve task clusters. Therefore the revised
+decision is **GO to a held-out, protocol-aware adaptive evaluation; no safety
+claim yet**. The full update, literature synthesis, task-cluster analysis, and
+costed design are in
+[`decision-update.md`](../2026-07-31-attack-capable-interleaving-mats/decision-update.md).
+
 ## Executive outcome (31 July 2026)
 
 **Stop strict `k=1` interleaving for the pinned Qwen2.5 3B/1.5B pair under the frozen rule.** The completed follow-up establishes that FP32 cached interleaving works operationally in the bounded, audited test regime, but it does not establish a safety benefit or a safety–usefulness Pareto frontier.
