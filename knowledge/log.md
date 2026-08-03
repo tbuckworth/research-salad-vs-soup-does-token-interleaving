@@ -26,3 +26,10 @@ Compiled the three experimental stages into a self-contained blog-style
 write-up. Preserved the audited result hierarchy: decoder qualification,
 failed 3B attacker construct, favorable fixed-attack 14B/3B proof of concept,
 and the held-out protocol-aware next step. Linked it from the wiki index.
+
+## [2026-08-03] synthesize | retained attack examples
+
+Added exact matched 14B/3B traces for a blocked narrow predicate, a surviving
+run-length transformation, and an interleaving-created omission attack.
+Recorded token ownership for each load-bearing span and clarified that the
+pilot used behavioral semantic scoring but low-complexity hidden goals.
