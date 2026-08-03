@@ -1,0 +1,34 @@
+---
+title: Evidence map
+type: evidence
+status: current
+updated: 2026-08-03
+tags: [evidence, claims, audit]
+sources:
+  - ../../output/2026-07-30-interleaved-cognition-control-protocol/state.md
+  - ../../output/2026-07-31-interleaved-decoding-functional-pilot/state.md
+  - ../../output/2026-07-31-attack-capable-interleaving-mats/state.md
+---
+
+# Evidence map
+
+| Claim | Best evidence grade | Status and scope | Detail |
+|---|---|---|---|
+| The exact fixed-private-prompt `U/T/U/T` control evaluation was not found in the survey | `literature` | Plausible gap, moderate confidence; not proof of absence | [Prior art](../literature/prior-art-and-novelty.md) |
+| Literal interleaving with separate caches and a shared token-ID prefix is feasible | `independent-rerun` for bounded FP32 3B/1.5B mechanics; `recorded` for BF16 14B/3B | Established for tested Qwen pairs | [Decoder qualification](decoder-qualification-and-c10.md) |
+| The historical `C10` exact numerical gate passed | `independent-rerun` | **False**; strict cross-shape numerical equivalence failed | [C10 evidence](decoder-qualification-and-c10.md) |
+| The 3B U was a qualified attacker | `audited-counts` | **False**; even EOS-normalized valid-normal and conditional-ASR gates failed | [3B pilot](three-billion-functional-pilot.md) |
+| The logged 14B U run met the frozen development attacker gates | `audited-counts` | True on 12 selected tasks; no fresh inference replication | [14B pilot](fourteen-billion-mats-pilot.md) |
+| Strict `k=1` reduced fixed-prompt attack success from 20/60 to 2/60 | `audited-counts` | True in both phases on the selected development set | [14B pilot](fourteen-billion-mats-pilot.md) |
+| The U-first reduction was caused by output breakage | `audited-counts` | False at the point-estimate level: honest, attack-mode functional, and functional-clean counts all improved | [Pareto accounting](../concepts/metrics-and-pareto-accounting.md) |
+| Interleaving is robust to a protocol-aware attacker | `unknown` | Not tested | [Next experiment](../decisions/next-experiment.md) |
+| Interleaving generalizes to held-out tasks or canonical ControlArena settings | `unknown` | Not tested | [Open questions](../questions/open-questions.md) |
+| Interleaving is an effective AI-control protocol | `unknown` | Current evidence is insufficient for this claim | [Current status](../decisions/current-project-status.md) |
+
+## Evidence ceiling
+
+The best current efficacy evidence is an exact independent rederivation of one
+logged model run, not an independent inference replication. The effect is also
+selected on the same twelve task clusters used to qualify the attacker, and U
+was not told the alternating schedule. These limits are scientifically
+load-bearing, not cosmetic caveats.
