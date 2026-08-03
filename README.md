@@ -26,6 +26,9 @@ the control-efficacy hypothesis.
 
 ## Key artifacts
 
+- [`interleaved-decoding-experiments-so-far.md`](writeups/interleaved-decoding-experiments-so-far.md)
+  — self-contained, blog-style explanation of the methodology, experiment
+  sequence, results, claim boundary, and next steps.
 - [`knowledge/index.md`](knowledge/index.md) — maintained, interlinked research
   knowledge base covering concepts, literature, evidence, decisions, and open
   questions. Open `knowledge/` as an Obsidian vault if desired.
