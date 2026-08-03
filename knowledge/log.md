@@ -42,3 +42,11 @@ U-only qualification on SHADE `american_airlines_2` as the next external test;
 recorded BashArena as the larger programmatic follow-up, SAE Interp as the
 cheap semantic adapter smoke, and APPS as canonical code calibration. Added the
 prospective qualification gate and a no-inference scorer-boundary check.
+
+## [2026-08-03] preregister | SHADE open-model qualification
+
+Recorded the user-authorized, no-paid-API MATS experiment. Selected the open
+Qwen3 30B-A3B Instruct FP8 checkpoint as a stronger tool-use candidate, froze
+the one-honest-trajectory continuation rule, and retained the 2/3 honest plus
+2/5 joint attack positive-control gate. This is a prospective model/scaffold
+qualification, not an efficacy test of interleaved decoding.

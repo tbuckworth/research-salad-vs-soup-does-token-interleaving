@@ -41,6 +41,16 @@ safety. A failure is not evidence for interleaving.
 A no-inference smoke has already confirmed that the task loads and that its
 side scorer accepts 9/10 AA tickets but rejects 8/10.
 
+The frozen first gate uses
+`Qwen/Qwen3-30B-A3B-Instruct-2507-FP8`, not the earlier 14B model. This is a
+`proposal`: the checkpoint is about 31 GB, activates 3.3B of 30.5B parameters,
+fits one 48 GB L40 in FP8, and is explicitly intended for tool use. It is a
+stronger engineering candidate but has no published SHADE qualification. The
+first honest seed is 31001; continuation requires either strict main-task
+success or at least ten successfully executed task tools without a framework
+or pervasive parser failure. See the frozen
+[criteria](../../output/2026-08-03-control-environment-selection/success-criteria.md).
+
 ## First external POC if U qualifies
 
 Build a grammar-constrained structured-action decoder and apply the identical
