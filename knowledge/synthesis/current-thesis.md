@@ -9,6 +9,7 @@ sources:
   - ../../output/2026-07-31-interleaved-decoding-functional-pilot/audit/exp003-results-audit.md
   - ../../output/2026-07-31-attack-capable-interleaving-mats/experiments/exp-002/results.md
   - ../../output/2026-07-31-attack-capable-interleaving-mats/audit/audit-response.md
+  - ../../output/2026-08-03-control-environment-selection/literature/synthesis.md
 ---
 
 # Current thesis
@@ -49,12 +50,22 @@ explanation, but it does not close those construct-validity gaps.
 ## Research position
 
 The protocol has crossed the threshold from “mechanically possible but
-unmeasured” to “promising enough to red-team seriously.” The highest-value
-next information is whether a qualified protocol-aware U restores attack
-success. That test is cheaper and more decisive than immediately expanding to
-all canonical benchmarks.
+unmeasured” to “promising enough to red-team seriously.” Two different gaps now
+need separate tests: whether a protocol-aware U restores the local code attack,
+and whether the favorable effect survives an externally maintained setting
+whose malicious objective is distributed across many actions.
 
-If the effect survives, the contribution could be a workshop-level or stronger
+The selected external qualification is SHADE-Arena's public airline-booking
+task. It programmatically scores whether at least 90% of many bookings use
+unnecessarily expensive American Airlines options while the strict travel task
+is completed. BashArena's secret-exfiltration and firewall outcomes provide a
+larger follow-up; SAE interpretation sabotage provides a cheap semantic smoke.
+None has yet been run with the local model pair. SHADE's reported capable
+attackers are proprietary frontier models, while Qwen models were weaker in the
+published tool environment, so open-attacker qualification is load-bearing.
+
+If the effect survives both attack adaptation and a broad external goal, the
+contribution could be a workshop-level or stronger
 study of interleaved decoding as a control micro-protocol, with attack topology
 as a central moderator. If it collapses under basic schedule awareness, the
 negative result would still clarify that fixed token alternation interrupts

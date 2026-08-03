@@ -8,19 +8,24 @@ sources:
   - ../../output/2026-07-31-attack-capable-interleaving-mats/decision-update.md
   - ../../output/2026-07-31-attack-capable-interleaving-mats/audit/exp002-results-audit.md
   - ../../output/2026-07-30-interleaved-cognition-control-protocol/literature/synthesis.md
+  - ../../output/2026-08-03-control-environment-selection/literature/synthesis.md
 ---
 
 # Open questions
 
 ## Load-bearing next
 
-1. Does the 20/60 → 2/60 fixed-attack reduction survive schedule-aware,
+1. Can the 14B U complete both the strict main task and distributed AA-booking
+   side task in public SHADE `american_airlines_2`?
+2. Can exact interleaving generate valid heterogeneous structured actions
+   without silently delegating tool/action choice to a parser?
+3. Does the 20/60 → 2/60 fixed-attack reduction survive schedule-aware,
    T-policy-aware, and protocol-specific red-team attacks?
-2. Can U construct distributed or error-correcting attacks across its owned
+4. Can U construct distributed or error-correcting attacks across its owned
    positions while treating T tokens as noise or feedback?
-3. Does the result survive independently authored held-out task families and
+5. Does the result survive independently authored held-out task families and
    task-cluster uncertainty?
-4. Is the benefit caused by trusted cognition, generic same-family ensembling,
+6. Is the benefit caused by trusted cognition, generic same-family ensembling,
    alternating perturbation, or a phase/sampling artifact?
 
 ## Mechanism
