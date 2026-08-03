@@ -19,3 +19,10 @@ three finalized research runs as immutable primary sources, snapshotted the
 pattern document, and compiled literature, concepts, empirical evidence,
 decisions, synthesis, and open questions into interlinked pages. Added a
 frontmatter/link/index linter.
+
+## [2026-08-03] publish | experiments-so-far synthesis
+
+Compiled the three experimental stages into a self-contained blog-style
+write-up. Preserved the audited result hierarchy: decoder qualification,
+failed 3B attacker construct, favorable fixed-attack 14B/3B proof of concept,
+and the held-out protocol-aware next step. Linked it from the wiki index.

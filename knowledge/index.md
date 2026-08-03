@@ -12,6 +12,9 @@ sources:
 
 ## Read first
 
+- [Experiments so far](../writeups/interleaved-decoding-experiments-so-far.md)
+  — self-contained blog-style account of the method, results, claim boundary,
+  and next experiments.
 - [Current project status](decisions/current-project-status.md) — what is
   established, what failed, and the present decision.
 - [Current thesis](synthesis/current-thesis.md) — the best integrated account
