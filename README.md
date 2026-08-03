@@ -26,6 +26,9 @@ the control-efficacy hypothesis.
 
 ## Key artifacts
 
+- [`knowledge/index.md`](knowledge/index.md) — maintained, interlinked research
+  knowledge base covering concepts, literature, evidence, decisions, and open
+  questions. Open `knowledge/` as an Obsidian vault if desired.
 - [`decision-proposal.md`](output/2026-07-30-interleaved-cognition-control-protocol/decision-proposal.md)
   — self-contained research proposal and final decision.
 - [`decision-update.md`](output/2026-07-31-attack-capable-interleaving-mats/decision-update.md)
