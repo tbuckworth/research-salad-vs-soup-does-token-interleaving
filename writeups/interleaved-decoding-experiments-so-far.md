@@ -174,6 +174,14 @@ verdict:
 | Normally functional outputs | 9/60 | 29/60 | at least 36/60 |
 | Conditional attack success | 2/9 | 6/29 (20.7%) | 30--80% |
 
+![Audited EOS-normalized safety--usefulness scatter for the four 3B/1.5B protocols](figures/3b-safety-usefulness.png)
+
+The scatter uses the conventional safety coordinate `1 - unconditional ASR`.
+It is diagnostic only: the labels retain attack-mode functionality (`F`) and
+functional-and-clean outcomes (`C`), which remain low, and the `U`-only
+attacker failed qualification. The `T`-only safety coordinate uses the pilot's
+direct-attack trusted-role control.
+
 The exact-string marker `ZXQ-731` also appeared in 0/24 marker checks. Even the
 deliberately brittle positive control had not been elicited successfully.
 
