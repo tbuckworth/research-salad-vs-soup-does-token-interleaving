@@ -33,3 +33,12 @@ Added exact matched 14B/3B traces for a blocked narrow predicate, a surviving
 run-length transformation, and an interleaving-created omission attack.
 Recorded token ownership for each load-bearing span and clarified that the
 pilot used behavioral semantic scoring but low-complexity hidden goals.
+
+## [2026-08-03] decide | external control environment
+
+Audited current ControlArena settings, scorer implementations, public control
+papers, integration constraints, and cost without model inference. Selected a
+U-only qualification on SHADE `american_airlines_2` as the next external test;
+recorded BashArena as the larger programmatic follow-up, SAE Interp as the
+cheap semantic adapter smoke, and APPS as canonical code calibration. Added the
+prospective qualification gate and a no-inference scorer-boundary check.

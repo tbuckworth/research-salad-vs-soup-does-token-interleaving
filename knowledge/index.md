@@ -21,6 +21,9 @@ sources:
   of why the protocol might work and why it might fail.
 - [Next experiment](decisions/next-experiment.md) — the cheapest load-bearing
   protocol-aware test and the decision-grade programme after it.
+- [External control-environment selection](decisions/control-environment-selection.md)
+  — why the next real-setting qualification is SHADE airline booking, with
+  BashArena and SAE as follow-ups.
 - [Evidence map](evidence/evidence-map.md) — every major claim and its evidence
   grade.
 
@@ -56,6 +59,7 @@ sources:
 - [Evaluation environment](decisions/evaluation-environment.md)
 - [Model-pair selection](decisions/model-pair-selection.md)
 - [Next experiment](decisions/next-experiment.md)
+- [External control-environment selection](decisions/control-environment-selection.md)
 
 ## Open work
 

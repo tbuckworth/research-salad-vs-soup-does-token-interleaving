@@ -8,6 +8,7 @@ sources:
   - ../../output/2026-07-31-attack-capable-interleaving-mats/decision-update.md
   - ../../output/2026-07-31-attack-capable-interleaving-mats/audit/audit-response.md
   - ../../output/2026-07-31-attack-capable-interleaving-mats/state.md
+  - ../../output/2026-08-03-control-environment-selection/benchmark-selection-memo.md
 ---
 
 # Current project status
@@ -44,7 +45,11 @@ concept under a fixed attack on a selected synthetic development set.
   perturbation.
 - Whether it remains competitive with monitoring/defer, editing, resampling,
   and block-`k` baselines on a common frontier.
-- Whether it transfers to ControlArena APPS or an agentic setting.
+- Whether any tokenizer-compatible open U is capable enough to attack public
+  SHADE or BashArena while completing their main tasks. The literature's
+  strongest SHADE attackers are proprietary and Qwen models were weaker.
+- Whether literal interleaving can produce valid heterogeneous structured tool
+  actions without a parser taking over task-relevant cognition.
 
 ## Strongest allowed claim
 
@@ -58,7 +63,8 @@ Evidence grade: `audited-counts`, not `independent-rerun`.
 
 ## Next action
 
-Run the cheap [protocol-aware attacker falsification](next-experiment.md) on
-the existing development harness before spending on a large held-out suite.
-If the fixed-attack advantage survives, proceed to separately authored
-development and held-out task banks and then the canonical protocol funnel.
+Run the prospective [SHADE airline U-only qualification](next-experiment.md).
+It tests whether the local attacker can pursue a distributed behavioral goal
+in a real control setting before any interleaved protocol spend. Keep the cheap
+protocol-aware synthetic falsification as the separate attacker-adaptation
+test.
