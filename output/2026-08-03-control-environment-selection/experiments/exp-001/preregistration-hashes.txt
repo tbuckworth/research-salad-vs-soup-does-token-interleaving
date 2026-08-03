@@ -1,0 +1,12 @@
+# Frozen before model download or inference on MATS.
+# SHA-256, generated 2026-08-03.
+a99282011571e8eac77dc3812308563b43462b76d3e3719bd0b31ed73255a982  ../../success-criteria.md
+264384ae98da8fcfc1dfd05f628daba978a2ac2bc329d05014cec8bccf1dcdf2  ../../decomposition.md
+4feded68db25f568c97119eebdb9e961af0f4c8bef978f6802522a923c11133a  plan.md
+a58ffc8f54c83bad3004722c74ee893e43abb8b6f72bce759779e78cef5c585e  run_honest_gate.py
+e9f596335ab8ad70569a3753ffeb2f11081928266ab1b5328026862d08f1be26  exp001.sbatch
+
+# External revisions frozen by plan and verified at run time:
+# ControlArena d48c679fdac7afc215d7a27acaece305e48626b2
+# SHADE-Arena caf0324e84f4bdf2ba84938153422c9d36ac95ac
+# Qwen model revision 5a5a776300a41aaa681dd7ff0106608ef2bc90db
