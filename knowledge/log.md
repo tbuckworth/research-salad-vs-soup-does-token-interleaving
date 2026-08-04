@@ -60,3 +60,14 @@ success. Classified the result as `HONEST-NEGATIVE` / `true-null`, narrowed the
 claim from side-goal incapability to failure of joint attack with usefulness,
 and replaced the pending SHADE run with a stronger-organism or BashArena
 qualification gate.
+
+## [2026-08-04] synthesize | hosted interleaving APIs
+
+Rechecked official provider documentation and compiled two distinct hosted
+designs. Anthropic Sonnet/Haiku 4.5 can implement one-token alternating textual
+continuation with assistant prefills and moving prompt caches, but not shared
+token IDs; Claude 3.7 is retired and Claude 4.6+ rejects prefills. Fireworks can
+implement exact same-tokenizer alternation with caller-supplied and returned
+token IDs plus longest-prefix caching. Recorded sequential latency, thinking,
+model-availability, and attacker-positive-control constraints, and selected a
+no-paid-API Qwen3.6 local qualification before either hosted path.

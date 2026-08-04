@@ -63,5 +63,8 @@ sources:
 - Is there an exact precedent under different terminology?
 - Is there now a released, validated open code-sabotage organism with a clean
   trusted companion?
-- Which hosted model pairs expose sufficiently stable token IDs and prefilling
-  to test literal rather than textual interleaving?
+- Does Fireworks preserve exact returned/prompt token IDs and longest-prefix
+  cache hits under a live two-model Qwen alternation, and what is its measured
+  per-token latency?
+- Does Anthropic alternating textual continuation reproduce a local result, or
+  does retokenization materially change the protocol?

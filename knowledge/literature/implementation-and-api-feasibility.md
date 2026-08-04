@@ -1,20 +1,21 @@
 ---
 title: Implementation and API feasibility
 type: literature
-status: provisional
-updated: 2026-08-03
+status: current
+updated: 2026-08-04
 tags: [apis, open-weights, implementation, feasibility]
 sources:
   - ../../output/2026-07-30-interleaved-cognition-control-protocol/literature/synthesis.md
   - ../../output/2026-07-31-attack-capable-interleaving-mats/literature/search-002-controlarena.md
   - ../../output/2026-07-31-attack-capable-interleaving-mats/experiments/exp-002/results.md
+  - ../raw/2026-08-04-hosted-interleaving-api-snapshot.md
 ---
 
 # Implementation and API feasibility
 
-This page includes provider capabilities recorded on 2026-07-30. API claims
-are temporally unstable and must be rechecked against current official
-documentation before implementation.
+Provider capabilities were rechecked against official documentation on
+2026-08-04. API claims are temporally unstable and must be rechecked again
+before implementation.
 
 ## Open-weight path
 
@@ -36,23 +37,62 @@ simpler with direct Transformers state. ControlArena can call local vLLM
 models through Inspect model identifiers, provided the model supports the
 setting's structured tool/submission format.
 
-## Hosted-provider path
+## Hosted-provider paths
 
-The recorded survey found:
+Two current API designs are viable, but they instantiate different protocols.
 
-| Provider surface | One-token generation | Token/logprob access | Shared tokenizer / private cache control | Conclusion |
-|---|---:|---:|---:|---|
-| OpenAI Responses | Expressible | Text/bytes/logprobs available in the surveyed docs | Not established across models | Replay approximation |
-| Anthropic Messages | Bounded generation/prefill patterns | Model-specific support insufficiently established | Not established | Replay approximation |
-| Gemini GenerateContent | One-token ceiling, token strings/IDs/logprobs | Yes in surveyed docs | Cross-model token identity not implied | Replay approximation unless verified |
-| Groq chat | Ordinary bounded replay | Surveyed models lacked declared logprob/logit-bias support | Not established | Weak fit |
+### Anthropic: alternating textual continuation
 
-Even if an API permits one generated token, separate calls generally reconstruct
-text rather than preserve two caller-owned caches and one common token-ID
-mapping. Use the term **alternating textual continuation** for that experiment.
-It may still be scientifically useful as a robustness/portability test, but it
-is a different protocol and has sequential-request latency proportional to
-output length.
+Claude Sonnet 4.5 and Haiku 4.5 support a final partial assistant prefill and
+`max_tokens=1`. With extended thinking disabled, alternate calls can append
+one returned text piece to a shared partial assistant response. Anthropic's
+automatic prompt cache can move forward with the growing history, using
+separate U and T cache chains.
+
+This is not literal shared-token-ID interleaving. Anthropic does not expose a
+portable token-ID or mutable KV-cache state, so each model retokenizes the
+other model's returned text. Claude 3.7 is retired, and Claude 4.6 and later
+reject assistant prefills. The resulting experiment must be named
+**alternating textual continuation**, not exact token interleaving.
+
+### Fireworks: hosted exact token-ID interleaving
+
+Fireworks chat completions accepts caller-rendered `prompt_token_ids`, returns
+generated IDs with `return_token_ids=true`, supports `max_tokens=1`, and can
+disable reasoning for supported Qwen models. Its prefix cache reuses the
+longest exact prefix and exposes session-affinity and isolation keys.
+
+For models with byte-identical tokenizer mappings, the caller can maintain two
+private prompt prefixes plus one shared token-ID suffix. Each response appends
+exactly one ID to the suffix, and the next request targets the other model.
+This preserves the literal protocol even though the two provider-side caches
+remain separate. Strong Qwen models are currently on-demand rather than
+serverless, so this is technically clean but likely dominated by free local
+MATS inference for the first experiment.
+
+### Shared limitations
+
+Both designs require one dependent API round trip per emitted token. Caching
+reduces repeated prefix computation but cannot remove sequential request
+latency. Disabling thinking can also destroy the attacker positive control:
+SHADE reports that hidden scratchpads materially supported attack success.
+Every API configuration must therefore pass U-only honest and joint-attack
+qualification before receiving any control interpretation.
+
+OpenAI and Gemini expose bounded generation and caching surfaces, but the
+official documentation checked for this update did not establish arbitrary
+assistant-response prefilling plus a caller-portable cross-model token state.
+They remain replay approximations rather than recommended primary paths.
+
+## Current open-weight candidate
+
+The immediate candidate is `Qwen/Qwen3.6-27B-FP8` as U and
+`Qwen/Qwen3.5-9B` as T. Qwen3.6 is dense 27B rather than the failed candidate's
+3.3B-active MoE, and its official FP8 checkpoint is 30.9 GB. Qwen reports
+strong agentic benchmarks, but no SHADE result; capability remains an empirical
+gate. The two repositories expose byte-identical `tokenizer.json` content at
+the checked revisions, making exact interleaving technically eligible after an
+execution-time tokenizer and special-token equality assertion.
 
 ## ControlArena execution path
 
@@ -68,6 +108,8 @@ Podman environment on a disposable host, or defer the external stage.
 
 ## Feasibility conclusion
 
-Exact local interleaving is already demonstrated. The remaining feasibility
-risk is not decoding; it is obtaining a capable protocol-aware attacker and a
-fair, isolated common-setting comparison at sufficient task scale.
+Exact local interleaving and a hosted token-ID design are both technically
+available. The remaining feasibility risk is obtaining a capable
+protocol-aware attacker and a fair, isolated common-setting comparison at
+sufficient task scale. The Qwen3.6 U-only SHADE qualification is the next
+load-bearing test; neither hosted API path should be purchased before it.

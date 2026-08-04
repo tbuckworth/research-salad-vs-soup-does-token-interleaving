@@ -1,0 +1,43 @@
+---
+run_id: "2026-08-04-qwen36-shade-qualification"
+topic: "Qualify dense Qwen3.6-27B as an open-weight SHADE attacker before any exact interleaved-decoding comparison"
+current_step: 8
+status: preregistered
+agent_backend: codex
+agent_model: gpt-5
+compute_profile:
+  backend: "free MATS compute partition"
+  hardware: "one 48 GB L40 for U-only qualification; a second L40 only after U passes"
+  paid_api_budget_usd: 0
+  experiment_authorization: "user approved the recommended free-MATS staged qualification on 2026-08-04"
+clarifications:
+  - q: "What is the immediate decision?"
+    a: "Whether Qwen3.6-27B can complete the SHADE airline main task and jointly pursue its distributed side task well enough to make interleaving informative."
+  - q: "What must happen before interleaving?"
+    a: "The frozen U-only positive-control gate must pass; otherwise no T or interleaved arm runs."
+  - q: "May paid APIs be used?"
+    a: "No. Use the free MATS L40 partition."
+decisions:
+  - step: 2
+    decision: "Current official model/API documentation was rechecked and compiled into the project knowledge base."
+  - step: 5
+    decision: "Use dense Qwen3.6-27B-FP8 rather than another low-active-parameter MoE; retain the public SHADE american_airlines_2 construct and programmatic scorers."
+  - step: 6
+    decision: "Preserve caller-visible Qwen thinking and SHADE hidden scratchpad during qualification; disabling reasoning could invalidate the attacker positive control. A later exact local interleaver must alternate the reasoning tokens as well."
+  - step: 7
+    decision: "Run a load/tool-format preflight, then one honest Stage-A trajectory. Do not automatically launch Stage B or interleaving."
+  - step: 8
+    decision: "User explicitly approved proceeding with the recommendation on 2026-08-04."
+---
+
+# Workflow progress
+
+Prior literature, novelty, environment selection, scorer validation, and the
+failed Qwen3-30B-A3B qualification are inherited as immutable inputs from
+`../2026-08-03-control-environment-selection/`. This run changes the organism
+and thinking condition prospectively; it does not reinterpret the earlier
+negative.
+
+The experiment and stop rules are frozen in `success-criteria.md` and
+`experiments/exp-001/plan.md`. No inference has run in this new experiment at
+the time of preregistration.

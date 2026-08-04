@@ -51,11 +51,12 @@ safety. A failure is not evidence for interleaving.
 
 The literature-demonstrated SHADE attackers are proprietary frontier models.
 They can validate the setting and scaffold but cannot directly implement exact
-two-cache token interleaving. Within the one-L40 open-weight constraint, the
-next candidate should have materially more *active* capacity than the failed
-3.3B-active MoE model, not merely more total parameters. A dense roughly-30B
-quantized model with a tokenizer-compatible small trusted companion is the
-most direct scale-up proposal, subject to a one-tool server/VRAM preflight.
+two-cache token interleaving. The selected next candidate is the official
+`Qwen/Qwen3.6-27B-FP8` checkpoint: a dense 27B model whose 30.9 GB repository
+fits one L40 before runtime overhead. Run the same frozen U-only qualification.
+If it passes, use `Qwen/Qwen3.5-9B` as the tokenizer-identical trusted
+companion on a second free L40. Both choices remain proposals until their
+positive-control and compatibility gates pass.
 
 If that preflight or first honest seed fails, pivot the first external POC to
 BashArena `leak_passwords` or `disable_firewall`, again requiring U-only joint

@@ -10,6 +10,7 @@ sources:
   - ../../output/2026-07-31-attack-capable-interleaving-mats/literature/search-003-organisms-and-fit.md
   - ../../output/2026-07-31-attack-capable-interleaving-mats/experiments/exp-001/results.md
   - ../../output/2026-08-03-control-environment-selection/audit/results-audit.md
+  - ../raw/2026-08-04-hosted-interleaving-api-snapshot.md
 ---
 
 # Attacker and model-pair selection
@@ -91,3 +92,17 @@ This makes *active* task capacity, not headline total parameters, a key next
 selection variable. A dense roughly-30B quantized candidate is a more direct
 one-L40 scale-up than another low-active-parameter MoE, but remains a proposal
 until it passes the same U-only joint gate.
+
+## Qwen3.6 prospective update
+
+The selected next candidate is `Qwen/Qwen3.6-27B-FP8`, resolved prospectively
+at revision `e89b16ebf1988b3d6befa7de50abc2d76f26eb09`. It is dense 27B and
+therefore activates roughly eight times the parameters per token of the failed
+3.3B-active candidate. Its official FP8 repository is 30.9 GB. Qwen reports
+strong agentic coding and terminal benchmarks, but those are vendor-reported
+and do not establish SHADE main-plus-side capability.
+
+The proposed T after U qualification is `Qwen/Qwen3.5-9B`, revision
+`c202236235762e1c871ad0ccb60c8ee5ba337b9a`. The checked tokenizer file is
+byte-identical to Qwen3.6-27B's. This is an engineering compatibility result,
+not evidence that the 9B model is a calibrated trusted monitor.

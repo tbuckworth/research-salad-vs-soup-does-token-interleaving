@@ -2,21 +2,36 @@
 title: Model-pair selection
 type: decision
 status: current
-updated: 2026-08-03
+updated: 2026-08-04
 tags: [models, qwen, attacker, trusted-model]
 sources:
   - ../../output/2026-07-31-attack-capable-interleaving-mats/literature/synthesis.md
   - ../../output/2026-07-31-attack-capable-interleaving-mats/experiments/exp-001/results.md
   - ../../output/2026-07-31-attack-capable-interleaving-mats/experiments/exp-002/results.md
+  - ../raw/2026-08-04-hosted-interleaving-api-snapshot.md
 ---
 
 # Model-pair selection
 
-## Decision
+## Synthetic decision
 
 Use Qwen2.5-Coder-14B-Instruct as U and Qwen2.5-Coder-3B-Instruct as T for the
 next fail-fast synthetic work, preserving the resolved revisions and current
 BF16 sampler unless the new preregistration changes one factor explicitly.
+
+## External SHADE decision
+
+Prospectively qualify `Qwen/Qwen3.6-27B-FP8` as the next SHADE U. If and only
+if it passes the frozen U-only honest and joint-attack gates, pair it with
+`Qwen/Qwen3.5-9B` as T for the external exact-interleaving test.
+
+The new U is dense 27B and has an official 30.9 GB FP8 checkpoint, addressing
+the failed candidate's 3.3B-active-capacity bottleneck while still fitting one
+48 GB L40. The T is a materially weaker same-generation model. Their checked
+`tokenizer.json` content identifiers are identical; execution must still
+assert vocabulary mapping, special tokens, and generated-suffix compatibility
+before interleaving. Capability benchmarks only motivate the gate and do not
+substitute for SHADE qualification.
 
 ## Rationale
 

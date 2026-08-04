@@ -45,6 +45,8 @@ sources:
 - [Prior art and novelty](literature/prior-art-and-novelty.md)
 - [Canonical control landscape](literature/canonical-control-landscape.md)
 - [Implementation and API feasibility](literature/implementation-and-api-feasibility.md)
+  — exact local decoding, Anthropic textual continuation, and Fireworks hosted
+  token-ID interleaving.
 - [Attacker and model-pair selection](literature/attacker-model-selection.md)
 
 ## Empirical evidence

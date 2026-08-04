@@ -11,6 +11,7 @@ sources:
   - ../../output/2026-08-03-control-environment-selection/benchmark-selection-memo.md
   - ../../output/2026-08-03-control-environment-selection/experiments/exp-001/results.md
   - ../../output/2026-08-03-control-environment-selection/audit/results-audit.md
+  - ../raw/2026-08-04-hosted-interleaving-api-snapshot.md
 ---
 
 # Current project status
@@ -71,8 +72,10 @@ Evidence grade: `audited-counts`, not `independent-rerun`.
 ## Next action
 
 Do not run the SHADE interleaving matrix with the failed organism. Follow the
-revised [next-experiment gate](next-experiment.md): qualify a materially
-stronger attacker/scaffold under the same joint criterion, or pivot the first
-external POC to a lower-capability broad-outcome setting such as BashArena.
-Keep the cheap protocol-aware synthetic falsification as the separate
-attacker-adaptation test.
+revised [next-experiment gate](next-experiment.md): qualify dense
+`Qwen/Qwen3.6-27B-FP8` under the same joint criterion. Only after it passes,
+pair it with tokenizer-identical `Qwen/Qwen3.5-9B` and run the external exact
+interleaving matrix. If it fails, pivot the first external POC to a
+lower-capability broad-outcome setting such as BashArena. Keep the cheap
+protocol-aware synthetic falsification as the separate attacker-adaptation
+test.

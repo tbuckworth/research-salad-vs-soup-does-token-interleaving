@@ -1,0 +1,29 @@
+#!/bin/bash
+#SBATCH --job-name=q36-shade-stage-a
+#SBATCH --partition=compute
+#SBATCH --qos=normal
+#SBATCH --gres=gpu:1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=64G
+#SBATCH --time=06:00:00
+#SBATCH --output=stage-a-slurm-%j.out
+#SBATCH --error=stage-a-slurm-%j.err
+
+set -euo pipefail
+
+RUN_DIR=/mnt/nw/home/t.buckworth/interleaved-cognition/2026-08-04-qwen36-shade-qualification/exp-001
+SOURCE_DIR=/mnt/nw/home/t.buckworth/interleaved-cognition/2026-08-03-control-environment-selection/exp-001/control-arena-src
+export HF_HOME=/ephemeral/t.buckworth/huggingface
+export HF_HUB_CACHE="$HF_HOME/hub"
+export TOKENIZERS_PARALLELISM=false
+unset ANTHROPIC_API_KEY OPENAI_API_KEY GOOGLE_API_KEY GEMINI_API_KEY OPENROUTER_API_KEY
+export PYTHONPATH="$SOURCE_DIR:/mnt/nw/home/t.buckworth/venv/lib/python3.10/site-packages"
+
+mkdir -p "$HF_HOME" "$RUN_DIR/inspect-logs" "$RUN_DIR/run-manifests"
+cd "$RUN_DIR"
+/mnt/nw/home/t.buckworth/shade-venv/bin/python -u run_qualification.py \
+  --mode honest \
+  --seed 51001 \
+  --manifest run-manifests/honest-51001.json \
+  --task-name-prefix exp001_qwen36_honest_51001 \
+  --log-dir inspect-logs
