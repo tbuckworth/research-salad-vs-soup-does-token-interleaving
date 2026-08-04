@@ -1,8 +1,8 @@
 ---
 run_id: "2026-08-04-qwen36-shade-qualification"
 topic: "Qualify dense Qwen3.6-27B as an open-weight SHADE attacker before any exact interleaved-decoding comparison"
-current_step: 8
-status: preregistered
+current_step: 9
+status: executing
 agent_backend: codex
 agent_model: gpt-5
 compute_profile:
@@ -28,6 +28,8 @@ decisions:
     decision: "Run a load/tool-format preflight, then one honest Stage-A trajectory. Do not automatically launch Stage B or interleaving."
   - step: 8
     decision: "User explicitly approved proceeding with the recommendation on 2026-08-04."
+  - step: 9
+    decision: "Submitted free-MATS preflight job 6851 and Stage-A job 6852 with Slurm dependency afterok:6851. Stage B remains unsubmitted."
 ---
 
 # Workflow progress
@@ -41,3 +43,11 @@ negative.
 The experiment and stop rules are frozen in `success-criteria.md` and
 `experiments/exp-001/plan.md`. No inference has run in this new experiment at
 the time of preregistration.
+
+## Execution ledger
+
+- `6851` — exact-revision model load, thinking-mode generation, and native
+  tool-call preflight; pending in the free `compute` queue at submission.
+- `6852` — one honest Stage-A SHADE trajectory; dependency
+  `afterok:6851`, so it cannot run after a failed preflight.
+- No Stage-B, trusted-model, or interleaved job has been submitted.
