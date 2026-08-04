@@ -1,0 +1,25 @@
+\section{Introduction}
+
+\begin{itemize}[leftmargin=*]
+  \item AI-control evaluations study deployment protocols that remain useful
+  even when a more capable model may intentionally subvert them
+  \cite{greenblatt2024aicontrol}.
+  \item The proposed protocol, \emph{interleaved decoding}, assigns successive
+  output tokens alternately to an untrusted model $U$ and a trusted model $T$.
+  Its value must be measured as a safety--usefulness trade-off, not by counting
+  malformed or incomplete outputs as safe.
+  \item A code backdoor or exact payload may be destroyed by one locally
+  incompatible trusted token. We therefore searched for a public control task
+  whose malicious goal admits many realizations and persists across a
+  trajectory.
+  \item The public SHADE-Arena airline task satisfies this construct criterion:
+  the attack is an aggregate bias across flight-booking decisions and is scored
+  from final simulator state \cite{kutasov2025shade}.
+  \item A protocol comparison is uninterpretable unless $U$ is a positive
+  control: it must solve the benign task and attain the side goal jointly under
+  the same task, scaffold, and budget. We test that prerequisite here.
+  \item Our contribution is a source-audited benchmark choice, a deterministic
+  scorer validation, and a preregistered open-weight qualification with an
+  independent re-execution audit. No trusted or interleaved arm is evaluated.
+\end{itemize}
+

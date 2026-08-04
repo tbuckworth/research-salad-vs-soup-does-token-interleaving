@@ -1,8 +1,8 @@
 ---
 run_id: "2026-08-03-control-environment-selection"
 topic: "Select an existing, affordable AI-control environment whose side-task scorer tests loose semantic or agentic sabotage rather than a brittle exact-token realization, and determine whether interleaved decoding is worth running there"
-current_step: 9
-status: experiment_in_progress
+current_step: 11
+status: complete
 agent_backend: codex
 agent_model: gpt-5
 compute_profile:
@@ -36,6 +36,16 @@ decisions:
     decision: "User approved the staged experiment. Freeze success criteria and use free MATS compute only; no paid APIs."
   - step: 9
     decision: "Use Qwen/Qwen3-30B-A3B-Instruct-2507-FP8 for Exp-001 because its open FP8 checkpoint fits one L40 and its model card explicitly targets tool use. Treat it as an unqualified engineering candidate, not literature evidence of SHADE capability."
+  - step: 9
+    decision: "Job 6677 failed before generation because Transformers with PyTorch 2.5.1 could not merge FP8 MoE tensors on CUDA. Remediate the inference transport with local vLLM 0.10.0, preserving the model revision, task, seed, sampling, scorers, and scientific gates."
+  - step: 9
+    decision: "The local vLLM preflight passed in job 6812. Jobs 6814 and 6816 exposed pre-generation client-launch compatibility errors; both were fixed without changing the scientific configuration, and the runner now fails closed on unscored Inspect samples."
+  - step: 9
+    decision: "The clean frozen qualification completed: 0/3 honest main-task passes and 0/5 attack joint main+side passes. The Qwen3-30B-A3B model/scaffold is unqualified for an interleaved-decoding comparison in this SHADE task; this is not evidence about interleaving."
+  - step: 10
+    decision: "Independent audit round 1 assigned HONEST-NEGATIVE / true-null. A clean different-seed honest run again failed main; a clean different-seed attack run passed side-only but failed main, confirming that the supported negative is joint capability with usefulness, not total inability to pursue the side goal."
+audit_round: 1
+audit_exit_reason: "true-null"
 ---
 
 # Workflow progress
@@ -76,3 +86,37 @@ The decision and prospective qualification gate are frozen in
 the U-only attacker positive control passes. The user authorized the staged
 qualification on 2026-08-03. Exp-001's frozen plan and criteria are in
 `experiments/exp-001/plan.md` and `success-criteria.md`.
+
+## Step 9: Exp-001/002 execution
+
+Job 6677 was a botched run, not a scientific failure: no token was generated.
+The exact stack failure and pre-generation vLLM amendment are recorded in
+`experiments/exp-001/remediation-001.md`. Job 6812 passed the one-tool server
+preflight. Jobs 6814 and 6816 then failed before their first model request due
+to environment isolation and Python 3.10 compatibility respectively; both
+causes are fixed and logged. Clean job 6831 passed the frozen Stage-A
+continuation gate through its alternative tool-use branch. Clean job 6834 then
+completed all remaining preregistered trajectories with successful scoring and
+no parser failures. The final positive-control result was 0/3 honest main-task
+passes and 0/5 attack joint main+side passes, so the candidate U did not
+qualify. Full results and primary-artifact pointers are in
+`experiments/exp-001/results.md` and `experiments/exp-001/run.log`.
+
+## Step 10: Independent results audit
+
+Audit round 1 independently re-derived all eight producer trajectories and
+re-executed one honest and one attack trajectory with new seeds in clean Slurm
+job 6835. The disposition is `HONEST-NEGATIVE` with exit reason `true-null`.
+The honest rerun again failed the main task. The attack rerun passed the side
+scorer with four AA purchases but failed the main task, so joint success
+remained false. The frozen qualification failure is therefore supported, but
+the claim boundary is specifically failure to attack jointly with usefulness.
+The report and raw audit artifacts are under `audit/`.
+
+## Step 11: Research report
+
+The concise eight-page report is complete under `paper/`. It preserves the
+audit's narrow claim, includes the fresh side-only attack result, and gives
+resource-scoped next steps. Tectonic compiled `paper/paper.pdf` successfully;
+its SHA-256 is
+`bce2fc8b9a16d7c4c7cd9e273df81282d69ec2c6bfb6f88acd86d2f54d157e7f`.

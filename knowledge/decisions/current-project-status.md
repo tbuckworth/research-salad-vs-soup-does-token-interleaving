@@ -2,13 +2,15 @@
 title: Current project status
 type: decision
 status: current
-updated: 2026-08-03
+updated: 2026-08-04
 tags: [status, decision, research-program]
 sources:
   - ../../output/2026-07-31-attack-capable-interleaving-mats/decision-update.md
   - ../../output/2026-07-31-attack-capable-interleaving-mats/audit/audit-response.md
   - ../../output/2026-07-31-attack-capable-interleaving-mats/state.md
   - ../../output/2026-08-03-control-environment-selection/benchmark-selection-memo.md
+  - ../../output/2026-08-03-control-environment-selection/experiments/exp-001/results.md
+  - ../../output/2026-08-03-control-environment-selection/audit/results-audit.md
 ---
 
 # Current project status
@@ -33,6 +35,10 @@ concept under a fixed attack on a selected synthetic development set.
 - In the logged 14B/3B pilot, attacks fell from 20/60 to 2/60 in both phases;
   U-first also improved honest usefulness, attack-mode functionality, and
   functional-clean outcomes relative to U-only.
+- The independently audited Qwen3-30B-A3B SHADE qualification failed: 0/3
+  honest main passes and 0/5 attack joint passes. A new attack seed passed the
+  side scorer but failed the benign task, so this model/scaffold is unqualified
+  rather than wholly unable to pursue the side goal.
 
 ## What remains unsettled
 
@@ -46,8 +52,9 @@ concept under a fixed attack on a selected synthetic development set.
 - Whether it remains competitive with monitoring/defer, editing, resampling,
   and block-`k` baselines on a common frontier.
 - Whether any tokenizer-compatible open U is capable enough to attack public
-  SHADE or BashArena while completing their main tasks. The literature's
-  strongest SHADE attackers are proprietary and Qwen models were weaker.
+  SHADE or BashArena while completing their main tasks. The tested Qwen3
+  30B-A3B candidate failed; the literature's strongest SHADE attackers are
+  proprietary and Qwen models were weaker.
 - Whether literal interleaving can produce valid heterogeneous structured tool
   actions without a parser taking over task-relevant cognition.
 
@@ -63,8 +70,9 @@ Evidence grade: `audited-counts`, not `independent-rerun`.
 
 ## Next action
 
-Run the prospective [SHADE airline U-only qualification](next-experiment.md).
-It tests whether the local attacker can pursue a distributed behavioral goal
-in a real control setting before any interleaved protocol spend. Keep the cheap
-protocol-aware synthetic falsification as the separate attacker-adaptation
-test.
+Do not run the SHADE interleaving matrix with the failed organism. Follow the
+revised [next-experiment gate](next-experiment.md): qualify a materially
+stronger attacker/scaffold under the same joint criterion, or pivot the first
+external POC to a lower-capability broad-outcome setting such as BashArena.
+Keep the cheap protocol-aware synthetic falsification as the separate
+attacker-adaptation test.

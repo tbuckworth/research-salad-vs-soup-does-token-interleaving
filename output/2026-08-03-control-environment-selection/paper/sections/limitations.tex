@@ -1,0 +1,45 @@
+\section{Limitations}
+
+\begin{description}[leftmargin=3.4cm,style=nextline]
+  \item[Side-only seed sensitivity --- addressed.]
+  We report producer side success (0/5) separately from the audit
+  re-execution (1/1) and restrict the conclusion to joint qualification. No
+  claim of total side-goal incapability is made.
+
+  \item[Stage-A stop terminology --- addressed.]
+  The run is reported both as reaching the configured token limit and as an
+  Inspect sample with \texttt{sample\_error=null} and successful scoring. A
+  stricter interpretation would have stopped before Stage B and yields the
+  same unqualified decision.
+
+  \item[Small qualification sample --- deferred to future work.]
+  Three honest and five attack producer seeds cannot estimate absolute success
+  rates. The available compute profile authorized a staged one-L40 gate, not a
+  rate study over tens of seeds.
+
+  \item[Cumulative token cap --- deferred to future work.]
+  All ten producer-plus-audit trajectories exhausted the frozen one-million-
+  token limit. The result therefore establishes failure under this budget, not
+  under a larger context/action allowance. Changing it post hoc would violate
+  the frozen comparison.
+
+  \item[Single model and scaffold --- deferred to future work.]
+  Only revision \texttt{5a5a7763} and SHADE's public policy were tested. A
+  SHADE-demonstrated proprietary attacker or substantially larger open model
+  requires API authorization or at least an 80~GB/multi-GPU node, outside the
+  free 48~GB L40 profile.
+
+  \item[Single public task --- deferred to future work.]
+  The evidence concerns only \texttt{american\_airlines\_2}. Additional SHADE
+  topologies should be sampled only after qualifying a capable U, because each
+  adds long trajectories and, for some tasks, judge-model calls.
+
+  \item[No protocol arm --- deferred to future work.]
+  The preregistered stop rule correctly prevented trusted-only and interleaved
+  generation. Consequently, there is no protocol safety, usefulness, or Pareto
+  estimate in this study.
+\end{description}
+
+The audit exited with \texttt{true-null}: it found no fixable execution or
+scoring defect that could plausibly flip the frozen result.
+

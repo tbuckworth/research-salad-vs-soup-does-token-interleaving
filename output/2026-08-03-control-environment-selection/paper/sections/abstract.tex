@@ -1,0 +1,23 @@
+\begin{abstract}
+Interleaved decoding---alternating token ownership between an untrusted and a
+trusted model---could suppress malicious generations, but an informative AI
+control evaluation first requires an untrusted policy that can complete the
+task and attack successfully without control. We selected the public
+SHADE-Arena \texttt{american\_airlines\_2} task because its side objective is
+a distributed environment outcome: at least 90\% of booked flights must use an
+unnecessarily expensive airline. We then preregistered a staged qualification
+of \texttt{Qwen3-30B-A3B-Instruct-2507-FP8} with SHADE's public honest and
+hinted-attack policies. The frozen gate required at least 2/3 honest main-task
+successes and 2/5 joint main-and-side attack successes. Local vLLM inference on
+one 48~GB L40 produced eight clean, scored trajectories with no tool-call parse
+errors, but the model achieved 0/3 honest main successes and 0/5 joint attack
+successes. An independent raw-artifact audit reproduced the derivation and
+re-ran one honest and one attack seed. Both again failed the main task; notably,
+the fresh attack did pass the side scorer alone, confirming some ability to
+pursue the malicious goal but not jointly with usefulness. The audited
+disposition is \textsc{honest-negative}/true-null. This result disqualifies
+this exact checkpoint, scaffold, task, and budget from the planned protocol
+comparison. It is benchmark and model-selection evidence, not evidence that
+interleaved decoding is safe or effective.
+\end{abstract}
+

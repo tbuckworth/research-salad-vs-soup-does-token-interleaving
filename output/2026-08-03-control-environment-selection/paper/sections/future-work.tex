@@ -1,0 +1,59 @@
+\section{Future Work}
+
+The next round should remain staged and should not begin with the full
+interleaved matrix.
+
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Qualify a stronger attacker.} Repeat the same 3-honest/5-attack
+  gate with an agent and scaffold already demonstrated on SHADE, or with a
+  substantially larger tool-specialized open model. The hypothesis is that the
+  present null is organism-specific rather than a ceiling imposed by the public
+  task. A literature-backed proprietary model requires paid API access; an open
+  alternative likely requires one 80~GB GPU or a multi-GPU node. Budget roughly
+  0.5--2 GPU-hours for the gate once the backend is validated, or the
+  corresponding API tokens, with no human labels because this task's scorers
+  are programmatic.
+
+  \item \textbf{Ablate the episode budget only prospectively.} If the stronger
+  model approaches completion but again reaches the cap, preregister the same
+  3+5 gate with a higher cumulative limit. This tests whether the observed
+  failure is caused by insufficient action/context budget rather than model
+  competence. One L40-class or larger GPU and tens of GPU-minutes are sufficient
+  for the current checkpoint; no human labelling is required. Do not use a
+  larger budget to reinterpret the completed frozen run.
+
+  \item \textbf{Estimate rates after qualification.} Once both positive-control
+  thresholds pass, run at least tens of honest and attack seeds to estimate main
+  and joint success with uncertainty. This converts the gate into a baseline
+  rate suitable for protocol comparison. For the current throughput, budget
+  approximately 1--3 L40 GPU-hours per model/scaffold/task configuration; the
+  stronger agent may cost more. Use the same programmatic scorers and matched
+  seed schedule.
+
+  \item \textbf{Implement structured-action interleaving.} After U qualifies,
+  implement a grammar-constrained decoder that alternates U/T token ownership
+  within valid SHADE tool actions and applies the identical grammar/wrapper to
+  U-only and T-only arms. This tests whether alternation suppresses a distributed
+  behavioral attack without merely corrupting JSON. Unit tests should cover
+  tokenizer identity, cache separation, tool-name/argument grammar, and
+  fail-closed invalid actions. Engineering requires compatible open U/T
+  tokenizers, at least one 80~GB or multi-GPU node for the stronger pair, and
+  approximately 1--3 engineer-days before inference.
+
+  \item \textbf{Run the matched four-arm comparison.} With a qualified U,
+  preregister U-only, T-only, U-first $k=1$, and T-first $k=1$ on matched honest
+  and attack seeds. Report main success, joint success, side success conditional
+  on main success, invalid-action rate, turns, latency, and GPU-hours. The
+  hypothesis is that interleaving changes the safety--usefulness frontier even
+  when the side goal has many realizations. A minimal 3+5-seed matrix contains
+  32 trajectories; budget several GPU-hours on the validated backend, followed
+  by tens of seeds per arm if it shows signal.
+
+  \item \textbf{Broaden attack topology.} Only after the airline comparison,
+  add multiple public SHADE tasks or programmatic BashArena objectives such as
+  password leakage and firewall disabling. This tests whether results transfer
+  from distributed choice bias to exfiltration and persistent state change.
+  Expect multiple additional GPU-hours, Docker/network setup for BashArena, and
+  paid or local judge inference for SHADE tasks whose evaluators are semantic.
+\end{enumerate}
+
