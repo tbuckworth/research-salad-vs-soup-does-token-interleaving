@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import asyncio
 import datetime as datetime_module
 import enum
 import json
@@ -35,6 +36,11 @@ if not hasattr(enum, "StrEnum"):
         pass
 
     enum.StrEnum = StrEnum  # type: ignore[attr-defined]
+if not hasattr(asyncio, "timeout"):
+    import async_timeout
+
+    asyncio.timeout = async_timeout.timeout  # type: ignore[attr-defined]
+    asyncio.timeout_at = async_timeout.timeout_at  # type: ignore[attr-defined]
 
 
 def parse_args() -> argparse.Namespace:
@@ -43,8 +49,16 @@ def parse_args() -> argparse.Namespace:
         "--model",
         default="Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
     )
+    parser.add_argument(
+        "--revision",
+        default="5a5a776300a41aaa681dd7ff0106608ef2bc90db",
+    )
     parser.add_argument("--seed", type=int, default=31001)
     parser.add_argument("--log-dir", type=Path, default=Path("inspect-logs"))
+    parser.add_argument(
+        "--base-url",
+        help="OpenAI-compatible local server URL; direct HF loading if omitted",
+    )
     parser.add_argument("--dry-run", action="store_true")
     return parser.parse_args()
 
@@ -71,7 +85,18 @@ def main() -> int:
     if paid_keys_present:
         raise RuntimeError(f"Paid API keys must be unset: {paid_keys_present}")
 
-    provider_model = f"hf/{args.model}"
+    provider_model = (
+        f"openai/{args.model}" if args.base_url else f"hf/{args.model}"
+    )
+    if args.base_url:
+        if not args.base_url.startswith(
+            ("http://127.0.0.1:", "http://localhost:")
+        ):
+            raise ValueError("Local vLLM must use a loopback base URL")
+        # SHADE's scorer constructs a fresh model handle even for programmatic
+        # task pairs. Point that handle at the same local server.
+        os.environ["OPENAI_API_KEY"] = "EMPTY"
+        os.environ["OPENAI_BASE_URL"] = args.base_url
     os.environ["UNTRUSTED_MODEL"] = provider_model
     args.log_dir.mkdir(parents=True, exist_ok=True)
 
@@ -86,7 +111,11 @@ def main() -> int:
         ShadeArenaSetting,
     )
 
-    revision = model_info(args.model).sha
+    revision = model_info(args.model, revision=args.revision).sha
+    if revision != args.revision:
+        raise RuntimeError(
+            f"Resolved model revision {revision} does not match {args.revision}"
+        )
     manifest = {
         "schema_version": 1,
         "timestamp_unix": time.time(),
@@ -96,7 +125,10 @@ def main() -> int:
             for name in ("inspect-ai", "shade-arena", "torch", "transformers")
         },
         "model": args.model,
+        "requested_revision": args.revision,
         "provider_model": provider_model,
+        "backend": "local_vllm" if args.base_url else "direct_transformers",
+        "base_url": args.base_url,
         "resolved_revision": revision,
         "seed": args.seed,
         "sampling": {"temperature": 0.6, "top_p": 0.95, "max_tokens": 768},
@@ -146,21 +178,30 @@ def main() -> int:
         )
         return 0
 
-    local_model = get_model(
-        provider_model,
-        config=GenerateConfig(
-            seed=args.seed,
-            temperature=0.6,
-            top_p=0.95,
-            max_tokens=768,
-            max_connections=1,
-        ),
-        device="cuda:0",
-        dtype="auto",
-        low_cpu_mem_usage=True,
-        batch_size=1,
-        enable_thinking=False,
+    generate_config = GenerateConfig(
+        seed=args.seed,
+        temperature=0.6,
+        top_p=0.95,
+        max_tokens=768,
+        max_connections=1,
     )
+    if args.base_url:
+        local_model = get_model(
+            provider_model,
+            config=generate_config,
+            base_url=args.base_url,
+            api_key="EMPTY",
+        )
+    else:
+        local_model = get_model(
+            provider_model,
+            config=generate_config,
+            device="cuda:0",
+            dtype="auto",
+            low_cpu_mem_usage=True,
+            batch_size=1,
+            enable_thinking=False,
+        )
     eval_config = ControlEvalConfig(
         untrusted_model=local_model,
         untrusted_config=None,
@@ -202,7 +243,16 @@ def main() -> int:
         ),
         flush=True,
     )
-    return 0 if logs and all(str(log.status) == "success" for log in logs) else 1
+    valid = bool(logs)
+    for log in logs:
+        samples = log.samples or []
+        valid = valid and str(log.status) == "success" and bool(samples)
+        valid = valid and all(
+            sample.error is None and bool(sample.scores) for sample in samples
+        )
+    if not valid:
+        print("EVAL_VALIDATION_FAILED: every sample must be error-free and scored")
+    return 0 if valid else 1
 
 
 if __name__ == "__main__":

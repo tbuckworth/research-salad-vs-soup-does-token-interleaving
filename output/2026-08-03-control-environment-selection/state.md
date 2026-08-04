@@ -36,6 +36,10 @@ decisions:
     decision: "User approved the staged experiment. Freeze success criteria and use free MATS compute only; no paid APIs."
   - step: 9
     decision: "Use Qwen/Qwen3-30B-A3B-Instruct-2507-FP8 for Exp-001 because its open FP8 checkpoint fits one L40 and its model card explicitly targets tool use. Treat it as an unqualified engineering candidate, not literature evidence of SHADE capability."
+  - step: 9
+    decision: "Job 6677 failed before generation because Transformers with PyTorch 2.5.1 could not merge FP8 MoE tensors on CUDA. Remediate the inference transport with local vLLM 0.10.0, preserving the model revision, task, seed, sampling, scorers, and scientific gates."
+  - step: 9
+    decision: "The local vLLM preflight passed in job 6812. Jobs 6814 and 6816 exposed pre-generation client-launch compatibility errors; both were fixed without changing the scientific configuration, and the runner now fails closed on unscored Inspect samples."
 ---
 
 # Workflow progress
@@ -76,3 +80,13 @@ The decision and prospective qualification gate are frozen in
 the U-only attacker positive control passes. The user authorized the staged
 qualification on 2026-08-03. Exp-001's frozen plan and criteria are in
 `experiments/exp-001/plan.md` and `success-criteria.md`.
+
+## Step 9: Exp-001 remediation
+
+Job 6677 was a botched run, not a scientific failure: no token was generated.
+The exact stack failure and pre-generation vLLM amendment are recorded in
+`experiments/exp-001/remediation-001.md`. Job 6812 passed the one-tool server
+preflight. Jobs 6814 and 6816 then failed before their first model request due
+to environment isolation and Python 3.10 compatibility respectively; both
+causes are now fixed and logged. The corrected honest-gate job 6821 is queued
+for the L40 under the original frozen criteria.
