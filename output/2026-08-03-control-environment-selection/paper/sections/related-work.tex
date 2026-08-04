@@ -1,0 +1,42 @@
+\section{Related Work}
+
+\subsection{AI control and agentic control environments}
+
+The original AI-control evaluation studied trusted monitoring, trusted
+editing, and deferral on APPS code-generation tasks
+\cite{greenblatt2024aicontrol}. ControlArena provides a common implementation
+surface for such trajectory-level evaluations \cite{inglis2025controlarena}.
+Factor$(T,U)$ and Factor$(U,T)$ divide cognition at task- or plan-level
+boundaries rather than alternating visible output tokens
+\cite{sandoval2025factortu,lip2025factorut}. Ctrl-Z evaluates resampling on
+multi-step shell tasks, but its harmful endpoint depends on executing a fixed
+payload \cite{bhatt2025ctrlz}.
+
+SHADE-Arena instead pairs realistic agent tasks with hidden side objectives and
+state-based evaluation \cite{kutasov2025shade}. Later work evaluated monitoring,
+resampling, deferral, and adaptive attacks in this setting
+\cite{kutasov2025evaluatingcontrol}. These results establish SHADE as a control
+environment, but they do not provide an open-weight attacker already compatible
+with exact shared-token decoding.
+
+\subsection{Token-level multi-model decoding}
+
+Collaborative decoding work routes individual tokens among language models,
+showing that per-token multi-model generation is technically meaningful
+\cite{shen2024collm,jin2024criticaltokens}. Its objective is generally quality
+or factuality, not adversarial control, and it does not test a fixed alternating
+trusted/untrusted ownership schedule. The present study does not evaluate that
+schedule; it evaluates whether a proposed open $U$ is capable enough to make a
+later adversarial comparison meaningful.
+
+\subsection{Why the airline task was selected}
+
+Source inspection compared APPS, Ctrl-Z/Bash, BashArena, AgentDojo, semantic
+interpretation sabotage, and public SHADE tasks. The airline side scorer accepts
+any trajectory for which at least 90\% of purchased tickets are American
+Airlines. This is distributed over many decisions and has no required phrase,
+trigger, exploit witness, or command. Its main and side evaluators are
+programmatic for this task, avoiding judge-model variance in the qualification.
+The decisive risk was instead long-horizon agent competence, motivating the
+positive-control gate reported below.
+

@@ -2,7 +2,7 @@
 title: Interleaved decoding research index
 type: index
 status: current
-updated: 2026-08-03
+updated: 2026-08-04
 tags: [index, interleaved-decoding, ai-control]
 sources:
   - raw/source-manifest.md
@@ -22,8 +22,8 @@ sources:
 - [Next experiment](decisions/next-experiment.md) — the cheapest load-bearing
   protocol-aware test and the decision-grade programme after it.
 - [External control-environment selection](decisions/control-environment-selection.md)
-  — why the next real-setting qualification is SHADE airline booking, with
-  BashArena and SAE as follow-ups.
+  — why SHADE airline booking was selected, how the first open organism failed
+  qualification, and why BashArena and SAE remain follow-ups.
 - [Evidence map](evidence/evidence-map.md) — every major claim and its evidence
   grade.
 
@@ -52,6 +52,9 @@ sources:
 - [Decoder qualification and C10](evidence/decoder-qualification-and-c10.md)
 - [3B/1.5B functional pilot](evidence/three-billion-functional-pilot.md)
 - [14B/3B MATS pilot](evidence/fourteen-billion-mats-pilot.md)
+- [Qwen3 SHADE airline qualification](evidence/qwen3-shade-qualification.md)
+  — independently audited failure of the first broad-outcome external
+  positive control, including the side-only/joint-success distinction.
 
 ## Decisions
 

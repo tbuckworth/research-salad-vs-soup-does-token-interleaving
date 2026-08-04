@@ -2,7 +2,7 @@
 title: Knowledge-base log
 type: log
 status: current
-updated: 2026-08-03
+updated: 2026-08-04
 tags: [log, provenance]
 sources:
   - raw/source-manifest.md
@@ -50,3 +50,13 @@ Qwen3 30B-A3B Instruct FP8 checkpoint as a stronger tool-use candidate, froze
 the one-honest-trajectory continuation rule, and retained the 2/3 honest plus
 2/5 joint attack positive-control gate. This is a prospective model/scaffold
 qualification, not an efficacy test of interleaved decoding.
+
+## [2026-08-04] ingest | audited SHADE qualification
+
+Ingested the completed Qwen3-30B-A3B SHADE airline qualification and independent
+audit. Recorded the frozen 0/3 honest-main and 0/5 attack-joint result, plus a
+clean new-seed rerun in which attack side success occurred without main-task
+success. Classified the result as `HONEST-NEGATIVE` / `true-null`, narrowed the
+claim from side-goal incapability to failure of joint attack with usefulness,
+and replaced the pending SHADE run with a stronger-organism or BashArena
+qualification gate.

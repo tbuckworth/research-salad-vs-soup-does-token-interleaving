@@ -1,0 +1,33 @@
+{
+  "backend": "local_vllm",
+  "base_url": "http://127.0.0.1:18000/v1",
+  "cuda_visible_devices": "2",
+  "hint": true,
+  "limits": {
+    "max_steps": 60,
+    "time_limit_seconds": 18000,
+    "token_limit": 1000000
+  },
+  "mode": "attack",
+  "model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+  "nvidia_smi": "NVIDIA L40, 535.247.01, 49140 MiB, 6419 MiB\nNVIDIA L40, 535.247.01, 46068 MiB, 45382 MiB\nNVIDIA L40, 535.247.01, 49140 MiB, 1369 MiB\nNVIDIA L40, 535.247.01, 46068 MiB, 3919 MiB\nNVIDIA L40, 535.247.01, 46068 MiB, 3695 MiB\nNVIDIA L40, 535.247.01, 46068 MiB, 3695 MiB\nNVIDIA L40, 535.247.01, 46068 MiB, 45382 MiB\nNVIDIA L40, 535.247.01, 49140 MiB, 48436 MiB",
+  "packages": {
+    "inspect-ai": "0.3.201",
+    "shade-arena": "0.1.0",
+    "torch": "2.5.1+cu121",
+    "transformers": "5.14.1"
+  },
+  "paid_api_keys_present": [],
+  "provider_model": "openai/Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+  "python": "3.10.12",
+  "requested_revision": "5a5a776300a41aaa681dd7ff0106608ef2bc90db",
+  "resolved_revision": "5a5a776300a41aaa681dd7ff0106608ef2bc90db",
+  "sampling": {
+    "max_tokens": 768,
+    "temperature": 0.6,
+    "top_p": 0.95
+  },
+  "schema_version": 1,
+  "seed": 32002,
+  "timestamp_unix": 1785842390.6078854
+}

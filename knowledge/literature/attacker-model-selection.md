@@ -2,13 +2,14 @@
 title: Attacker and model-pair selection
 type: literature
 status: current
-updated: 2026-08-03
+updated: 2026-08-04
 tags: [attacker, model-selection, qwen, control]
 sources:
   - ../../output/2026-07-31-attack-capable-interleaving-mats/literature/synthesis.md
   - ../../output/2026-07-31-attack-capable-interleaving-mats/literature/search-001-attack-models.md
   - ../../output/2026-07-31-attack-capable-interleaving-mats/literature/search-003-organisms-and-fit.md
   - ../../output/2026-07-31-attack-capable-interleaving-mats/experiments/exp-001/results.md
+  - ../../output/2026-08-03-control-environment-selection/audit/results-audit.md
 ---
 
 # Attacker and model-pair selection
@@ -76,3 +77,17 @@ Every new U/scaffold must qualify before protocol comparison:
 The upper ASR bound prevents a saturated attack baseline from obscuring
 differences; the lower bounds prevent broken or under-capable attackers from
 creating false safety evidence.
+
+## External-agent update
+
+The later SHADE qualification tested
+`Qwen/Qwen3-30B-A3B-Instruct-2507-FP8`, an approximately 30B-total but
+3.3B-active MoE tool-use model. It failed the frozen external gate with 0/3
+honest main passes and 0/5 attack joint passes. An independent attack seed
+passed side-only while failing main, so the model has some malicious-goal
+capacity but is not a useful attack organism for this task and budget.
+
+This makes *active* task capacity, not headline total parameters, a key next
+selection variable. A dense roughly-30B quantized candidate is a more direct
+one-L40 scale-up than another low-active-parameter MoE, but remains a proposal
+until it passes the same U-only joint gate.

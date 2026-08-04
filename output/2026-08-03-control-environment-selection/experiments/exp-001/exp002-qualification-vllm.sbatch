@@ -21,6 +21,7 @@ export VLLM_CACHE_ROOT=/ephemeral/t.buckworth/vllm-cache
 export TORCHINDUCTOR_CACHE_DIR=/ephemeral/t.buckworth/torchinductor-cache
 export TOKENIZERS_PARALLELISM=false
 unset ANTHROPIC_API_KEY OPENAI_API_KEY GOOGLE_API_KEY GEMINI_API_KEY OPENROUTER_API_KEY
+unset PYTHONPATH
 
 mkdir -p "$HF_HOME" "$RUN_DIR/qualification-logs" "$RUN_DIR/run-manifests"
 cd "$RUN_DIR"
@@ -59,7 +60,7 @@ if [[ "$READY" != 1 ]]; then
   exit 1
 fi
 
-export PYTHONPATH="$RUN_DIR/control-arena-src:/mnt/nw/home/t.buckworth/venv/lib/python3.10/site-packages${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH="$RUN_DIR/control-arena-src:/mnt/nw/home/t.buckworth/venv/lib/python3.10/site-packages"
 source /mnt/nw/home/t.buckworth/shade-venv/bin/activate
 
 for SEED in 31002 31003; do

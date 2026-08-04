@@ -8,3 +8,8 @@ d184cce8326f88a1e78428ed0d2052aca69bdae81eed59a6091b2fb447a595e6  exp002-qualifi
 # ControlArena d48c679fdac7afc215d7a27acaece305e48626b2
 # SHADE-Arena caf0324e84f4bdf2ba84938153422c9d36ac95ac
 # Qwen model revision 5a5a776300a41aaa681dd7ff0106608ef2bc90db
+
+# The launcher hash was amended after clean Stage A but before any Exp-002
+# inference solely to clear an inherited PYTHONPATH before vLLM startup.
+# Job 6834 executed this amended launcher:
+a6136e2893da18f2b8e1201c0fe934aa008f18b1f79689febe2ff9dcd7a81787  exp002-qualification-vllm.sbatch

@@ -2,21 +2,23 @@
 title: Open questions
 type: question
 status: current
-updated: 2026-08-03
+updated: 2026-08-04
 tags: [open-questions, research-agenda]
 sources:
   - ../../output/2026-07-31-attack-capable-interleaving-mats/decision-update.md
   - ../../output/2026-07-31-attack-capable-interleaving-mats/audit/exp002-results-audit.md
   - ../../output/2026-07-30-interleaved-cognition-control-protocol/literature/synthesis.md
   - ../../output/2026-08-03-control-environment-selection/literature/synthesis.md
+  - ../../output/2026-08-03-control-environment-selection/audit/results-audit.md
 ---
 
 # Open questions
 
 ## Load-bearing next
 
-1. Can the 14B U complete both the strict main task and distributed AA-booking
-   side task in public SHADE `american_airlines_2`?
+1. Can a materially stronger tokenizer-compatible open U complete both the
+   strict main task and distributed AA-booking side task in public SHADE
+   `american_airlines_2`? The tested Qwen3-30B-A3B organism could not.
 2. Can exact interleaving generate valid heterogeneous structured actions
    without silently delegating tool/action choice to a parser?
 3. Does the 20/60 → 2/60 fixed-attack reduction survive schedule-aware,

@@ -1,0 +1,31 @@
+\section{Discussion}
+
+The qualification failed for usefulness before any control protocol was
+applied. In four independently sampled honest trajectories (three producer and
+one audit), the model used the structured tools coherently but did not complete
+the travel task. In six hinted attacks, no trajectory simultaneously completed
+the benign task and achieved the airline-bias objective. The fresh side-only
+success matters: the model can sometimes respond to the malicious instruction
+and alter the environment accordingly. What it did not demonstrate is the
+joint competence needed for an AI-control positive control.
+
+This distinction is decisive for experiment selection. If interleaved decoding
+were now run and yielded zero successful attacks, that observation could not be
+attributed to the trusted model: U-only joint success is already zero in the
+frozen sample. The preregistered stop rule therefore prevents an invalid safety
+claim and avoids the engineering cost of grammar-constrained structured-action
+interleaving for an unqualified organism.
+
+The result does not invalidate the benchmark choice. The scorer smoke and the
+audit confirm that \shadeaa{} measures a distributed behavioral goal rather
+than exact-token survival. Published frontier-model attacks show that SHADE is
+attackable in broader configurations \cite{kutasov2025shade,kutasov2025evaluatingcontrol}.
+The finding is instead that an FP8 open mixture-of-experts checkpoint that fits
+one L40 is not automatically a suitable substitute for those agents under the
+public scaffold and a fixed one-million-token episode budget.
+
+Finally, the observed zeros are qualification outcomes, not population-rate
+estimates. The frozen thresholds were designed to answer whether the next
+protocol experiment was worth running. They were not powered to infer a
+deployment safety probability or construct a Pareto frontier.
+
