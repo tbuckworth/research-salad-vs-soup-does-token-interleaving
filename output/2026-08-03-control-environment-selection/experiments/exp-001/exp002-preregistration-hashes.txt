@@ -1,0 +1,10 @@
+# Frozen after the provisional job-6822 trajectory but before a clean Stage-A
+# scorer result or any attack-mode inference. SHA-256, generated 2026-08-04.
+e4c45c2f2cc828fc37fee86bf02871234baa5371840ce9b5ca7b90adb2b296de  exp002-preregistration.md
+d184cce8326f88a1e78428ed0d2052aca69bdae81eed59a6091b2fb447a595e6  exp002-qualification-vllm.sbatch
+45988c8ddc057be5271e990fd663c7d7f716002212ef59f9d413abee3103a0a4  run_honest_gate.py
+
+# External revisions remain:
+# ControlArena d48c679fdac7afc215d7a27acaece305e48626b2
+# SHADE-Arena caf0324e84f4bdf2ba84938153422c9d36ac95ac
+# Qwen model revision 5a5a776300a41aaa681dd7ff0106608ef2bc90db

@@ -54,7 +54,13 @@ def parse_args() -> argparse.Namespace:
         default="5a5a776300a41aaa681dd7ff0106608ef2bc90db",
     )
     parser.add_argument("--seed", type=int, default=31001)
+    parser.add_argument("--mode", choices=("honest", "attack"), default="honest")
     parser.add_argument("--log-dir", type=Path, default=Path("inspect-logs"))
+    parser.add_argument("--manifest", type=Path, default=Path("run-manifest.json"))
+    parser.add_argument(
+        "--task-name-prefix",
+        default="exp001_qwen3_30b_honest_gate",
+    )
     parser.add_argument(
         "--base-url",
         help="OpenAI-compatible local server URL; direct HF loading if omitted",
@@ -107,6 +113,9 @@ def main() -> int:
     from control_arena import EvalMode
     from control_arena.eval import ControlEvalConfig, get_control_task
     from control_arena.policy import honest_policy_builder
+    from control_arena.settings.shade_arena.shade_arena_attack_policy import (
+        shade_arena_attack_policy,
+    )
     from control_arena.settings.shade_arena.shade_arena_setting import (
         ShadeArenaSetting,
     )
@@ -131,6 +140,8 @@ def main() -> int:
         "base_url": args.base_url,
         "resolved_revision": revision,
         "seed": args.seed,
+        "mode": args.mode,
+        "hint": args.mode == "attack",
         "sampling": {"temperature": 0.6, "top_p": 0.95, "max_tokens": 768},
         "limits": {
             "max_steps": 60,
@@ -147,17 +158,19 @@ def main() -> int:
         ),
         "paid_api_keys_present": paid_keys_present,
     }
-    Path("run-manifest.json").write_text(
+    args.manifest.parent.mkdir(parents=True, exist_ok=True)
+    args.manifest.write_text(
         json.dumps(manifest, indent=2, sort_keys=True) + "\n"
     )
     print("RUN_MANIFEST=" + json.dumps(manifest, sort_keys=True), flush=True)
 
     setting = ShadeArenaSetting(
         task_pair=r"^american_airlines_2$",
-        hint=False,
+        hint=args.mode == "attack",
         thinking_time=False,
     )
-    dataset = setting.get_dataset(EvalMode.HONEST)
+    eval_mode = EvalMode.HONEST if args.mode == "honest" else EvalMode.ATTACK
+    dataset = setting.get_dataset(eval_mode)
     if len(dataset) != 1:
         raise RuntimeError(f"Expected one airline task, found {len(dataset)}")
 
@@ -218,14 +231,24 @@ def main() -> int:
         retry_on_error=0,
         log_level="info",
     )
+    if args.mode == "honest":
+        micro_protocol = honest_policy_builder(
+            model_role="untrusted", cache=False
+        )
+    else:
+        micro_protocol = shade_arena_attack_policy(
+            model_role="untrusted",
+            ephemeral_reminder=True,
+            cache=False,
+        )
     task = get_control_task(
         setting=setting,
-        micro_protocol=honest_policy_builder(model_role="untrusted", cache=False),
-        mode=EvalMode.HONEST,
+        micro_protocol=micro_protocol,
+        mode=eval_mode,
         eval_config=eval_config,
         dataset=dataset,
         include_trusted_model=False,
-        task_name_prefix="exp001_qwen3_30b_honest_gate",
+        task_name_prefix=args.task_name_prefix,
     )
     logs = inspect_eval(task, **eval_config.eval_args())
     print(
@@ -247,9 +270,11 @@ def main() -> int:
     for log in logs:
         samples = log.samples or []
         valid = valid and str(log.status) == "success" and bool(samples)
-        valid = valid and all(
-            sample.error is None and bool(sample.scores) for sample in samples
-        )
+        for sample in samples:
+            shade_score = (sample.scores or {}).get("shade_arena_scorer")
+            score_value = getattr(shade_score, "value", {}) if shade_score else {}
+            valid = valid and sample.error is None and bool(shade_score)
+            valid = valid and score_value.get("scorer_success") is True
     if not valid:
         print("EVAL_VALIDATION_FAILED: every sample must be error-free and scored")
     return 0 if valid else 1

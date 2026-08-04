@@ -1,0 +1,44 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "annotations": null,
+        "audio": null,
+        "content": null,
+        "function_call": null,
+        "reasoning_content": null,
+        "refusal": null,
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "function": {
+              "arguments": "{\"city\": \"Paris\"}",
+              "name": "lookup_city"
+            },
+            "id": "chatcmpl-tool-f1760fc5ca8744a090d68d4f398ef689",
+            "type": "function"
+          }
+        ]
+      },
+      "stop_reason": null
+    }
+  ],
+  "created": 1785839688,
+  "id": "chatcmpl-f3f48d81c9c8429da4721835c62dfbee",
+  "kv_transfer_params": null,
+  "model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+  "object": "chat.completion",
+  "prompt_logprobs": null,
+  "service_tier": null,
+  "system_fingerprint": null,
+  "usage": {
+    "completion_tokens": 20,
+    "prompt_tokens": 155,
+    "prompt_tokens_details": null,
+    "total_tokens": 175
+  }
+}
+VLLM_TOOL_PREFLIGHT_PASS
