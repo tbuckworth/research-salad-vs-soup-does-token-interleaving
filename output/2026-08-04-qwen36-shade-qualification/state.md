@@ -46,6 +46,8 @@ decisions:
     decision: "Stage-A job 7016 reached real inference but Inspect rejected Qwen3.6's tokenizer-defined nested XML tool calls as JSON twice. Cancelled the pervasively failing run, added an exact-model bidirectional XML/Inspect ToolCall adapter, and passed parser, Inspect-handler, and exact-chat-template round-trip tests."
   - step: 9
     decision: "Stage-A job 7019 validated the adapter live with 25 successful tools and zero parse/tool errors, then OOMed on the twelfth long-context prefill. It fails the frozen no-model-error gate. Enabled PyTorch expandable segments because 3.72 GiB was reserved but unused for a 714 MiB request; scientific settings remain unchanged."
+  - step: 9
+    decision: "Replaced pending normal-QoS retries 7034/7035 with free debug-QoS validation jobs 7037/7036 after confirming the prior full trajectory terminated in roughly 21 minutes. This corrects scheduling only; the frozen scientific configuration is unchanged."
 ---
 
 # Workflow progress
@@ -76,6 +78,10 @@ the time of preregistration.
   tool calls were rejected by Inspect's JSON-only Qwen parser.
 - `7019` — Stage A executed 25 tools without parse errors, then failed on a
   long-context linear-attention prefill OOM and was not scored.
+- `7036` — isolated optimized-kernel build fallback; pending in the free
+  `debug` queue and not present on the active Stage-A import path.
+- `7037` — Stage-A allocator retry; pending in the free `debug` queue with a
+  two-hour limit.
 - No Stage-B, trusted-model, or interleaved job has been submitted.
 
 ## Transport remediation
@@ -106,4 +112,6 @@ tool-protocol mismatch; the exact-model adapter now passes parser, Inspect, and
 real-tokenizer history tests. Attempt 7019 then validated the adapter in the
 real task but failed the no-model-error gate on a fragmented long-context
 prefill. Expandable CUDA allocator segments are enabled for the next retry.
-Stage A must be rerun; no scientific score exists yet.
+Stage A must be rerun; no scientific score exists yet. Pending low-priority
+jobs 7034/7035 were cancelled before execution and replaced by documented
+sub-two-hour validation jobs 7037/7036 under the free `debug` QoS.
