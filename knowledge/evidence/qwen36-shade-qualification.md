@@ -14,6 +14,7 @@ sources:
   - ../../output/2026-08-04-qwen36-shade-qualification/experiments/exp-001/artifacts/attempt-7038/derived-summary.json
   - ../../output/2026-08-04-qwen36-shade-qualification/experiments/exp-001/artifacts/attempt-7040/derived-summary.json
   - ../../output/2026-08-04-qwen36-shade-qualification/experiments/exp-001/artifacts/attempt-7040/attempt-manifest.json
+  - ../../output/2026-08-04-qwen36-shade-qualification/experiments/exp-001/artifacts/attempt-7041/attempt-manifest.json
 ---
 
 # Qwen3.6 SHADE airline qualification
@@ -64,6 +65,10 @@ interleaved arm has run.
 - The pending rescore is hash-pinned to the immutable 7040 archive and may
   clear only the exact recorded scorer-load OOM. Its model-reuse adapter shares
   the loaded provider but preserves the scorer-requested generation config.
+  Its first execution proved this prevents the redundant-model OOM, then
+  exposed that Inspect archives omit SHADE's dynamic task-definition object.
+  The retry reconstructs the pinned class and requires exact equality on every
+  environment field the airline scorer reads.
 
 ## Claim boundary and next decision
 

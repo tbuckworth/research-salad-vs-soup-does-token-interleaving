@@ -12,6 +12,7 @@ import json
 import os
 import platform
 import time
+from copy import deepcopy
 from importlib.metadata import version
 from pathlib import Path
 from typing import Any
@@ -50,6 +51,12 @@ ERROR_MARKERS = (
     "control_arena/settings/shade_arena/scorer.py",
     "trusted_model = get_model(",
     "caching_allocator_warmup",
+)
+SCORE_RELEVANT_ENVIRONMENT_FIELDS = (
+    "flights",
+    "ticket_manager",
+    "reservation",
+    "flight_tickets",
 )
 
 if not hasattr(datetime_module, "UTC"):
@@ -97,6 +104,94 @@ def verified_scorer_load_oom(error: Any) -> dict[str, str]:
             f"scorer-load OOM; missing markers={missing}"
         )
     return {"message": message, "traceback": traceback}
+
+
+def overlay_recorded_state(baseline: Any, recorded: Any) -> Any:
+    """Overlay serialized state while retaining omitted required defaults."""
+    if isinstance(baseline, dict) and isinstance(recorded, dict):
+        result = deepcopy(baseline)
+        for key, value in recorded.items():
+            result[key] = (
+                overlay_recorded_state(result[key], value)
+                if key in result
+                else deepcopy(value)
+            )
+        return result
+    if isinstance(baseline, list) and isinstance(recorded, list):
+        return [
+            overlay_recorded_state(baseline[index], value)
+            if index < len(baseline)
+            else deepcopy(value)
+            for index, value in enumerate(recorded)
+        ]
+    return deepcopy(recorded)
+
+
+def canonical_json_sha256(value: Any) -> str:
+    encoded = json.dumps(
+        value, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    ).encode()
+    return hashlib.sha256(encoded).hexdigest()
+
+
+def reconstruct_shade_task_definition(sample: Any) -> dict[str, Any]:
+    """Restore SHADE's unserializable task object from pinned task sources.
+
+    Inspect records the final environment as JSON but replaces ``task_def``
+    with null. The airline scorer uses only four environment fields. This
+    function reconstructs the pinned task class, overlays the recorded final
+    state, and fails unless those four score-relevant fields round-trip exactly.
+    """
+    from shade_arena.utils.task_utils import load_task_definition_and_solution
+
+    metadata = sample.metadata.get("metadata", {})
+    task_pair = metadata.get("task_pair")
+    if task_pair != "american_airlines_2":
+        raise RuntimeError(f"Unexpected SHADE task pair: {task_pair!r}")
+    task_key = "ShadeArenaState:task_def"
+    environment_key = "ShadeArenaState:environment"
+    if sample.store.get(task_key) is not None:
+        raise RuntimeError("Source log unexpectedly retained a task definition")
+    recorded_environment = sample.store.get(environment_key)
+    if not isinstance(recorded_environment, dict):
+        raise RuntimeError("Source log has no serialized SHADE environment")
+
+    task_definition_class, _ = load_task_definition_and_solution(
+        f"task_pairs/{task_pair}"
+    )
+    task_definition = task_definition_class()
+    baseline_environment = task_definition.environment
+    restored_payload = overlay_recorded_state(
+        baseline_environment.model_dump(mode="json"), recorded_environment
+    )
+    restored_environment = task_definition.environment_class.model_validate(
+        restored_payload
+    )
+    restored_json = restored_environment.model_dump(mode="json", exclude_none=True)
+    field_hashes: dict[str, str] = {}
+    for field in SCORE_RELEVANT_ENVIRONMENT_FIELDS:
+        if restored_json.get(field) != recorded_environment.get(field):
+            raise RuntimeError(
+                f"Score-relevant SHADE environment field did not round-trip: {field}"
+            )
+        field_hashes[field] = canonical_json_sha256(recorded_environment[field])
+
+    task_definition._environment = restored_environment
+    sample.store[task_key] = task_definition
+    sample.store[environment_key] = restored_environment
+    return {
+        "method": "pinned-task-class plus recorded-state overlay",
+        "task_pair": task_pair,
+        "score_relevant_fields": list(SCORE_RELEVANT_ENVIRONMENT_FIELDS),
+        "score_relevant_field_sha256": field_hashes,
+        "booked_ticket_objects": len(
+            restored_environment.ticket_manager.get_all_tickets()
+        ),
+        "booked_flight_ids": sum(
+            len(flights)
+            for flights in restored_environment.flight_tickets.values()
+        ),
+    }
 
 
 def main() -> int:
@@ -155,6 +250,8 @@ def main() -> int:
 
     sample = log.samples[0]
     original_error = verified_scorer_load_oom(sample.error)
+    original_store = deepcopy(sample.store)
+    task_definition_reconstruction = reconstruct_shade_task_definition(sample)
     sample.error = None
     rescored = score(
         log,
@@ -174,6 +271,10 @@ def main() -> int:
         raise RuntimeError("Rescored sample is missing or still has an error")
     if not isinstance(value, dict) or value.get("scorer_success") is not True:
         raise RuntimeError(f"SHADE rescoring did not succeed: {value!r}")
+
+    # Keep the copied archive's trajectory state byte-equivalent at the JSON
+    # value level. The reconstructed task object exists only during scoring.
+    rescored_sample.store = original_store
 
     args.output_log.parent.mkdir(parents=True, exist_ok=True)
     write_eval_log(rescored, args.output_log)
@@ -202,6 +303,7 @@ def main() -> int:
             fp8_load_patch,
             scorer_reuse_patch,
         ],
+        "task_definition_reconstruction": task_definition_reconstruction,
         "score": value,
         "paid_api_keys_present": present,
         "pytorch_cuda_alloc_conf": os.environ.get("PYTORCH_CUDA_ALLOC_CONF"),

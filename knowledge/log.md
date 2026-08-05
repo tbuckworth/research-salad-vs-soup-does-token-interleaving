@@ -101,3 +101,11 @@ with 79 successful tools and zero parse/tool errors, eliminating the prior
 trajectory OOM. Preserved the distinct terminal failure: SHADE tried to load a
 second copy of the same 27B evaluator during scoring. Registered the hash-
 pinned, fail-closed scorer-only rescore and kept qualification provisional.
+
+## [2026-08-05] ingest | scorer rescore reconstruction
+
+Recorded that scorer-only job 7041 successfully loaded one shared evaluator
+copy but stopped because Inspect archives serialize SHADE's dynamic task
+definition as null. Added a pinned-class reconstruction that fails unless all
+four score-relevant environment fields round-trip exactly and restores the
+source store before writing the rescored copy.

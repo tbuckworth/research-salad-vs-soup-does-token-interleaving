@@ -291,3 +291,26 @@ official SHADE scorer and writes a separate archive and provenance manifest.
 Unit tests pass locally and in the MATS runtime. Future trajectory runs install
 the same adapter before evaluation and explicitly pass the frozen Hub revision
 to the model constructor.
+
+## Attempt 12 — Slurm 7041 — model reuse passed; task object absent
+
+- The exact CUDA fast-path smoke passed and the one permitted Qwen3.6 copy
+  loaded. The redundant-model OOM did not recur.
+- The official scorer then asserted because
+  `ShadeArenaState.task_def is None`. Inspect preserves the final environment
+  as JSON but serializes SHADE's dynamically imported task-definition object
+  as null. No evaluator ran and no score was produced.
+- The job exited `1:0` after 1 minute 27 seconds. Raw logs and Slurm accounting
+  are preserved under `artifacts/attempt-7041/`.
+
+### Transport-only remediation
+
+The rescore now reconstructs the exact pinned `american_airlines_2` task class
+and overlays the archived final environment on its baseline. This is required
+only to refill JSON-omitted required defaults and attach the task object. It
+fails unless the four fields read by the pinned airline evaluator—`flights`,
+`ticket_manager`, `reservation`, and `flight_tickets`—round-trip exactly, and
+records a canonical hash for each. After scoring, the copied archive's store
+is restored to the original serialized values so the temporary reconstruction
+does not rewrite trajectory state. Unit and exact-runtime reconstruction tests
+pass; they recover 19 ticket objects and 19 booked flight IDs.

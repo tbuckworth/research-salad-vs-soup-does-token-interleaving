@@ -56,6 +56,8 @@ decisions:
     decision: "Retry launchers previously reused a seed-only manifest filename; 7040 overwrote 7038's standalone copy before collection. The exact 7038 manifest remains in raw stdout, and both launchers now use Slurm-job-specific filenames."
   - step: 9
     decision: "Optimized-kernel Stage A 7040 reached the frozen one-million-token limit with 79 successful tools, zero parse/tool errors, and no trajectory OOM. SHADE scoring then failed because its scorer constructed a second copy of the same 27B evaluator on the one-L40 allocation. The original log is preserved; a fail-closed scorer-only rescore will reuse the already-loaded U provider while retaining the scorer's requested generation config."
+  - step: 9
+    decision: "Scorer-only job 7041 verified that exact-model provider reuse prevents the duplicate-model OOM, then failed before evaluation because Inspect had serialized SHADE's in-memory task definition as null. The next rescore reconstructs the pinned task class and requires exact round trips of all four fields used by the airline scorer; non-score state is restored before the copied archive is written."
 ---
 
 # Workflow progress
@@ -98,6 +100,9 @@ the time of preregistration.
   with 79 successful tools and no parse/tool errors or trajectory OOM. The
   scorer then OOMed while loading a redundant second 27B evaluator, so no
   scientific score exists yet.
+- `7041` — scorer-only rescore loaded one exact model copy without OOM, then
+  stopped before evaluation because the archive does not serialize SHADE's
+  in-memory task-definition object.
 - No Stage-B, trusted-model, or interleaved job has been submitted.
 
 ## Transport remediation

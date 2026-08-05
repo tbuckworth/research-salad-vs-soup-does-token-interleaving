@@ -1,0 +1,19 @@
+{
+  "artifact_sha256": {
+    "rescore-fla-slurm-7041.err": "3c3a7a2192590b50845291b1303c1fb2cb674fb94ee470566c033c04f006d07b",
+    "rescore-fla-slurm-7041.out": "53f9df1b4a516f5a93b271285edff731e4f79b4d6e6eab6c0b71dab6e7be7df2"
+  },
+  "attempt": 12,
+  "job_id": 7041,
+  "sacct": {
+    "elapsed": "00:01:27",
+    "exit_code": "1:0",
+    "job_state": "FAILED",
+    "max_rss_batch": "966616K"
+  },
+  "scientific_disposition": "no_score_transport_failure",
+  "source_log_sha256": "10c8edeab3b3f3372bedc574ab581eeaa2fe767868e00719161df86032b2c3d4",
+  "transport_result": "The one permitted Qwen3.6 model copy loaded successfully; no redundant-model OOM occurred",
+  "transport_failure": "Inspect serialized ShadeArenaState.task_def as null, so scorer.py asserted before evaluation",
+  "source_commit_at_launch": "07de6db"
+}

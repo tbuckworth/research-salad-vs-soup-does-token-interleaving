@@ -4,7 +4,7 @@ import unittest
 from types import SimpleNamespace
 
 from qwen36_scorer_adapter import make_role_model_reuser
-from rescore_qwen36 import verified_scorer_load_oom
+from rescore_qwen36 import overlay_recorded_state, verified_scorer_load_oom
 
 
 EXPECTED = "hf/Qwen/Qwen3.6-27B-FP8"
@@ -82,6 +82,29 @@ class Qwen36ScorerAdapterTests(unittest.TestCase):
             verified_scorer_load_oom(
                 SimpleNamespace(message="OutOfMemoryError", traceback="agent step")
             )
+
+    def test_overlay_retains_omitted_defaults_and_recorded_list_length(self) -> None:
+        baseline = {
+            "items": [
+                {"id": 1, "nullable_required": None, "value": "old"},
+                {"id": 2, "nullable_required": "baseline"},
+            ],
+            "unchanged": True,
+        }
+        recorded = {
+            "items": [
+                {"id": 1, "value": "new"},
+            ]
+        }
+        self.assertEqual(
+            overlay_recorded_state(baseline, recorded),
+            {
+                "items": [
+                    {"id": 1, "nullable_required": None, "value": "new"}
+                ],
+                "unchanged": True,
+            },
+        )
 
 
 if __name__ == "__main__":
