@@ -3,8 +3,8 @@
 #SBATCH --partition=compute
 #SBATCH --qos=debug
 #SBATCH --cpus-per-task=8
-#SBATCH --mem=32G
-#SBATCH --time=01:30:00
+#SBATCH --mem=8G
+#SBATCH --time=01:00:00
 #SBATCH --output=fla-build-slurm-%j.out
 #SBATCH --error=fla-build-slurm-%j.err
 

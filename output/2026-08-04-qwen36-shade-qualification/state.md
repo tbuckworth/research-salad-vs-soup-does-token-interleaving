@@ -47,7 +47,7 @@ decisions:
   - step: 9
     decision: "Stage-A job 7019 validated the adapter live with 25 successful tools and zero parse/tool errors, then OOMed on the twelfth long-context prefill. It fails the frozen no-model-error gate. Enabled PyTorch expandable segments because 3.72 GiB was reserved but unused for a 714 MiB request; scientific settings remain unchanged."
   - step: 9
-    decision: "Replaced pending normal-QoS retries 7034/7035 with free debug-QoS validation jobs 7037/7036 after confirming the prior full trajectory terminated in roughly 21 minutes. This corrects scheduling only; the frozen scientific configuration is unchanged."
+    decision: "Replaced pending normal-QoS retries 7034/7035 with free debug-QoS validation jobs after confirming the prior full trajectory terminated in 22 minutes. Historical host RSS supports a 24 GB, 90-minute Stage-A request that can use Slurm backfill. This corrects scheduling only; the frozen scientific configuration is unchanged."
 ---
 
 # Workflow progress
@@ -80,8 +80,8 @@ the time of preregistration.
   long-context linear-attention prefill OOM and was not scored.
 - `7036` — isolated optimized-kernel build fallback; pending in the free
   `debug` queue and not present on the active Stage-A import path.
-- `7037` — Stage-A allocator retry; pending in the free `debug` queue with a
-  two-hour limit.
+- `7037` — first Stage-A allocator retry; cancelled before execution when its
+  oversized host-memory/wall-time request was found to prevent backfill.
 - No Stage-B, trusted-model, or interleaved job has been submitted.
 
 ## Transport remediation
@@ -114,4 +114,7 @@ real task but failed the no-model-error gate on a fragmented long-context
 prefill. Expandable CUDA allocator segments are enabled for the next retry.
 Stage A must be rerun; no scientific score exists yet. Pending low-priority
 jobs 7034/7035 were cancelled before execution and replaced by documented
-sub-two-hour validation jobs 7037/7036 under the free `debug` QoS.
+sub-two-hour validation jobs under the free `debug` QoS. Job 7037 was then
+cancelled before execution so an empirically sized backfill request could
+replace it; job 7036 was likewise replaced before execution with a smaller
+isolated build request.

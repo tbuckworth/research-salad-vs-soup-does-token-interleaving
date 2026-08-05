@@ -210,7 +210,9 @@ setting is recorded in the run manifest. If fragmentation relief is
 insufficient as the context grows, the next transport option is Qwen3.6's
 optimized linear-attention kernel rather than reducing the 4,096-token cap.
 
-The retry uses the cluster's documented `debug` QoS with a two-hour limit.
-The previous full attempt reached its terminal OOM in roughly 21 minutes, so
-this is a scheduling correction for a validation run rather than a change to
-the scientific configuration.
+The retry uses the cluster's documented `debug` QoS with a 90-minute limit.
+The previous full attempt reached its terminal OOM in 22 minutes and used only
+2.1 GB maximum host RSS after the model cache was warm (the preceding cold-
+path attempt peaked at 20.3 GB). A 24 GB host-memory request therefore retains
+observed headroom while allowing Slurm backfill. This is a scheduling/resource
+correction rather than a change to the scientific configuration.

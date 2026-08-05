@@ -4,8 +4,8 @@
 #SBATCH --qos=debug
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
-#SBATCH --mem=64G
-#SBATCH --time=02:00:00
+#SBATCH --mem=24G
+#SBATCH --time=01:30:00
 #SBATCH --output=stage-a-slurm-%j.out
 #SBATCH --error=stage-a-slurm-%j.err
 
