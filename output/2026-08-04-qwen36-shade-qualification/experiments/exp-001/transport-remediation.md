@@ -59,3 +59,23 @@ A run-local, untracked package directory now contains `kernels==0.15.2`,
 `kernels-data==0.15.2`, `tomli==2.4.1`, and `tomlkit==0.15.1`. Both Slurm
 scripts prepend that directory to `PYTHONPATH`; the shared Python environments
 are unchanged. Future manifests record the two kernel package versions.
+
+## Attempt 3 — Slurm 7006 — failed before generation
+
+- The kernel package loaded and downloaded the pinned fine-grained FP8 kernel.
+- Import then failed because that kernel uses `torch.library.triton_op`, which
+  is absent from the old shared PyTorch 2.5.1+cu121 build.
+- No token, tool call, manifest, SHADE trajectory, or scientific score was
+  produced. Dependency job 7007 never ran and was cancelled.
+- Raw evidence is preserved under `artifacts/attempt-7006/`.
+
+### Root-cause update and remediation
+
+The first two errors were symptoms of a stale PyTorch runtime rather than
+checkpoint behavior. An existing user-owned cluster environment provides
+Python 3.14.6, PyTorch 2.11.0+cu126, Transformers 5.14.1, and the required
+`torch.library.triton_op`. It was not modified. Pinned Inspect 0.3.201, SHADE
+commit `caf0324`, GitPython, and their dependencies were installed into the
+run-local `runtime-py314` target. Import tests pass with the pinned ControlArena
+source placed first on `PYTHONPATH`. Both Slurm scripts now use that interpreter
+and the run-local targets; the scientific configuration remains frozen.

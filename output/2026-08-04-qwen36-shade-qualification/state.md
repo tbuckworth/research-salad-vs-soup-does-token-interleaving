@@ -34,6 +34,8 @@ decisions:
     decision: "Preflight 6851 failed before generation because Transformers 5.14.1 omitted the device argument required by PyTorch 2.5.1. This is a transport failure, so the frozen remediation clause permits a narrow compatibility shim; dependency job 6852 never ran and was cancelled."
   - step: 9
     decision: "Preflight 7004 passed the first compatibility fault, then failed before generation because the L40 FP8 fallback requires kernels 0.15.x. Installed exact run-local dependencies without changing the shared environment; dependency job 7005 never ran and was cancelled."
+  - step: 9
+    decision: "Preflight 7006 loaded the FP8 kernel package but exposed that its current kernel requires torch.library.triton_op, absent from PyTorch 2.5.1. Reused an existing unmodified PyTorch 2.11 environment and installed only pinned evaluation dependencies into a run-local target; dependency job 7007 never ran and was cancelled."
 ---
 
 # Workflow progress
@@ -68,4 +70,7 @@ has passed local and remote unit tests; the scientific configuration is
 unchanged. Attempt 7004 then exposed the missing FP8 fallback package; its raw
 logs are preserved under `artifacts/attempt-7004/`, and the exact compatible
 kernel packages are installed in a run-local directory. The preflight must be
-rerun.
+rerun. Attempt 7006's raw logs are also preserved; it established that the
+remaining blocker was the old PyTorch runtime. Import checks now pass under an
+existing PyTorch 2.11 interpreter with pinned run-local Inspect and SHADE
+dependencies.
