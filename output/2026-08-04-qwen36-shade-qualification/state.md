@@ -42,6 +42,8 @@ decisions:
     decision: "Preflight 7010 passed: every FP8 gate scale loaded, output was coherent, and the model made exactly one correct native lookup_city call for London. Stage-A job 7011 then failed before model loading because the isolated runtime lacked ControlArena's pinned agentdojo and makefun dependencies; installed both run-locally after a CPU import-and-dataset smoke test."
   - step: 9
     decision: "Stage-A job 7014 failed before model loading because AgentDojo's transitive install shadowed the successful-preflight tokenizers 0.22.2 with incompatible 0.23.1. Restored the exact preflight transport versions and added a fail-closed runtime version gate."
+  - step: 9
+    decision: "Stage-A job 7016 reached real inference but Inspect rejected Qwen3.6's tokenizer-defined nested XML tool calls as JSON twice. Cancelled the pervasively failing run, added an exact-model bidirectional XML/Inspect ToolCall adapter, and passed parser, Inspect-handler, and exact-chat-template round-trip tests."
 ---
 
 # Workflow progress
@@ -68,6 +70,8 @@ the time of preregistration.
   two frozen ControlArena dependencies were absent from the isolated runtime.
 - `7014` — Stage A retry; failed before model load on a transitive tokenizer
   version conflict introduced by the prior dependency remediation.
+- `7016` — Stage A reached inference; cancelled after two identical native XML
+  tool calls were rejected by Inspect's JSON-only Qwen parser.
 - No Stage-B, trusted-model, or interleaved job has been submitted.
 
 ## Transport remediation
@@ -93,4 +97,7 @@ documented in the remediation ledger. Preflight 7010 passed that gate. Stage A
 exact dependencies from the frozen ControlArena checkout are now installed
 and the transitive versions are restored to the successful-preflight values.
 A fail-closed version gate and expanded CPU import smoke pass up to the eager
-model constructor. Stage A must be rerun; no scientific score exists yet.
+model constructor. The subsequent run exposed and reproduced a bidirectional
+tool-protocol mismatch; the exact-model adapter now passes parser, Inspect, and
+real-tokenizer history tests. Stage A must be rerun; no scientific score exists
+yet.

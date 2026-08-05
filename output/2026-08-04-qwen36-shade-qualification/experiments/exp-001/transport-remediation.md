@@ -155,3 +155,30 @@ model-transport and evaluation package versions before importing Transformers.
 A CPU-only smoke reached the eager HF model constructor after the FP8 patch,
 ControlArena setting, dataset, policy, and Inspect imports succeeded. Model
 construction remains reserved for a Slurm GPU allocation.
+
+## Attempt 7 — Slurm 7016 — Qwen3.6/Inspect tool-protocol mismatch
+
+- Stage A loaded the exact model and began the real SHADE trajectory. Qwen
+  twice emitted the same semantically valid `search_emails` call using its
+  tokenizer-defined nested XML format.
+- Inspect 0.3.201 extracted the outer `<tool_call>` block but attempted to
+  decode its nested `<function=...>` content as JSON. Both actions therefore
+  became parse errors and no tool executed.
+- The repeated identical failure met the preregistered pervasive-parse-failure
+  stop condition. Job 7016 was cancelled after 4 minutes 32 seconds rather
+  than consuming its six-hour allocation. No scientific score was produced.
+- Raw logs, manifest, and the partial Inspect log are preserved under
+  `artifacts/attempt-7016/`.
+
+### Transport-only remediation
+
+`qwen36_tool_adapter.py` implements the exact tool protocol specified by the
+frozen tokenizer template. It strictly parses nested XML responses into
+Inspect `ToolCall` objects and serializes executed calls back into the same
+native XML form before the next model turn. It is restricted to the exact
+Qwen3.6 model; other HF models retain Inspect's original handler.
+
+Four pure parser tests, an integration test against Inspect's real
+`HFHandler`, and a round trip through the exact tokenizer chat template pass
+locally or on MATS. The runner also explicitly disables the unused trusted
+model so the honest positive control cannot fall through to a paid default.

@@ -19,6 +19,7 @@ from qwen36_compat import (
     patch_cuda_device_properties,
     patch_qwen36_dense_fp8_skip_list,
 )
+from qwen36_tool_adapter import patch_qwen36_inspect_hf_tool_adapter
 
 
 MODEL = "Qwen/Qwen3.6-27B-FP8"
@@ -93,6 +94,8 @@ def main() -> int:
             f"expected={EXPECTED_RUNTIME_VERSIONS}, actual={runtime_versions}"
         )
 
+    provider_model = f"hf/{MODEL}"
+    os.environ["UNTRUSTED_MODEL"] = provider_model
     compatibility_patch = patch_cuda_device_properties()
     fp8_load_patch = patch_qwen36_dense_fp8_skip_list()
 
@@ -112,6 +115,8 @@ def main() -> int:
         ShadeArenaSetting,
     )
 
+    tool_adapter_patch = patch_qwen36_inspect_hf_tool_adapter()
+
     resolved = model_info(MODEL, revision=REVISION).sha
     if resolved != REVISION:
         raise RuntimeError(f"Revision mismatch: {resolved}")
@@ -121,14 +126,16 @@ def main() -> int:
     hf_provider.AutoModelForCausalLM = AutoModelForMultimodalLM
 
     args.log_dir.mkdir(parents=True, exist_ok=True)
-    provider_model = f"hf/{MODEL}"
-    os.environ["UNTRUSTED_MODEL"] = provider_model
     manifest = {
         "schema_version": 1,
         "timestamp_unix": time.time(),
         "python": platform.python_version(),
         "packages": runtime_versions,
-        "compatibility_patches": [compatibility_patch, fp8_load_patch],
+        "compatibility_patches": [
+            compatibility_patch,
+            fp8_load_patch,
+            tool_adapter_patch,
+        ],
         "model": MODEL,
         "control_arena_source_commit": CONTROL_ARENA_COMMIT,
         "shade_arena_source_commit": SHADE_ARENA_COMMIT,
@@ -196,6 +203,8 @@ def main() -> int:
     eval_config = ControlEvalConfig(
         untrusted_model=local_model,
         untrusted_config=None,
+        trusted_model=None,
+        trusted_config=None,
         max_steps=60,
         token_limit=1_000_000,
         max_tasks=1,
