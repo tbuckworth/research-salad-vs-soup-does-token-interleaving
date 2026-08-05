@@ -48,6 +48,8 @@ decisions:
     decision: "Stage-A job 7019 validated the adapter live with 25 successful tools and zero parse/tool errors, then OOMed on the twelfth long-context prefill. It fails the frozen no-model-error gate. Enabled PyTorch expandable segments because 3.72 GiB was reserved but unused for a 714 MiB request; scientific settings remain unchanged."
   - step: 9
     decision: "Replaced pending normal-QoS retries 7034/7035 with free debug-QoS validation jobs after confirming the prior full trajectory terminated in 22 minutes. Historical host RSS supports a 24 GB, 90-minute Stage-A request that can use Slurm backfill. This corrects scheduling only; the frozen scientific configuration is unchanged."
+  - step: 9
+    decision: "Isolated optimized-kernel build 7039 passed with exact pinned packages and is retained off the active Stage-A path. Allocator-only job 7038 remains the next minimal retry; promote the overlay only after a GPU fast-path assertion if 7038 still OOMs."
 ---
 
 # Workflow progress
@@ -82,6 +84,10 @@ the time of preregistration.
   `debug` queue and not present on the active Stage-A import path.
 - `7037` — first Stage-A allocator retry; cancelled before execution when its
   oversized host-memory/wall-time request was found to prevent backfill.
+- `7039` — isolated optimized-kernel build; completed in 9 minutes 18 seconds
+  with exit `0:0` and `FLA_BUILD_PASS`; not on the active inference path.
+- `7038` — empirically sized allocator-only Stage-A retry; pending in the free
+  `debug` queue behind earlier same-account jobs.
 - No Stage-B, trusted-model, or interleaved job has been submitted.
 
 ## Transport remediation

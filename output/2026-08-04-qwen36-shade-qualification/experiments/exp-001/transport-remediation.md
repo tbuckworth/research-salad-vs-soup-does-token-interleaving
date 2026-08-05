@@ -216,3 +216,17 @@ The previous full attempt reached its terminal OOM in 22 minutes and used only
 path attempt peaked at 20.3 GB). A 24 GB host-memory request therefore retains
 observed headroom while allowing Slurm backfill. This is a scheduling/resource
 correction rather than a change to the scientific configuration.
+
+## Attempt 9 — Slurm 7039 — isolated fast-kernel build passed
+
+- `causal-conv1d==1.6.2.post1` compiled successfully against the exact Python
+  and PyTorch runtime in 9 minutes 18 seconds.
+- The isolated overlay imports `causal-conv1d`, `fla-core==0.5.2`,
+  `flash-linear-attention==0.5.2`, `einops==0.8.2`, and `ninja==1.13.0`.
+- Slurm recorded exit `0:0` and 6.75 GB peak host RSS under an 8 GB allocation.
+- The overlay is deliberately absent from allocator-only Stage A job 7038.
+  It will be promoted only if that smaller remediation still OOMs, and must
+  pass a GPU fast-path assertion before a scientific trajectory is accepted.
+
+Raw stdout, stderr, and the derived build manifest are preserved under
+`artifacts/attempt-7039/`.

@@ -10,6 +10,7 @@ sources:
   - ../../output/2026-08-04-qwen36-shade-qualification/experiments/exp-001/transport-remediation.md
   - ../../output/2026-08-04-qwen36-shade-qualification/experiments/exp-001/artifacts/attempt-7010/preflight-manifest.json
   - ../../output/2026-08-04-qwen36-shade-qualification/experiments/exp-001/artifacts/attempt-7019/derived-summary.json
+  - ../../output/2026-08-04-qwen36-shade-qualification/experiments/exp-001/artifacts/attempt-7039/build-manifest.json
 ---
 
 # Qwen3.6 SHADE airline qualification
@@ -50,8 +51,9 @@ qualified. No attack-mode Qwen3.6 trajectory and no interleaved arm has run.
   serializes call history back into the same native XML. Pure parser, real
   Inspect-handler, exact-template round-trip, and live trajectory checks pass.
 - The remaining blocker is long-context memory on one 48 GB L40. Expandable
-  CUDA allocator segments are queued as the smallest retry. An isolated build
-  of the optimized linear-attention path is queued as the fallback.
+  CUDA allocator segments are queued as the smallest retry. The isolated
+  optimized-kernel overlay has built and imported successfully, but remains
+  outside the active path pending need and a GPU fast-path assertion.
 
 ## Claim boundary and next decision
 

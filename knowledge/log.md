@@ -79,3 +79,10 @@ positive control. Recorded the exact FP8 scale-loading correction, native XML
 tool adapter, live 25-tool/zero-parse-error trajectory, and terminal long-
 context OOM. Updated the next gate and implementation constraints; honest,
 attack, and interleaved efficacy remain unknown pending error-free scores.
+
+## [2026-08-05] ingest | Qwen3.6 kernel fallback build
+
+Recorded the successful isolated build of the Qwen3.6 optimized linear-
+attention dependencies. The overlay is not yet evidence of a working GPU fast
+path and is not active in the allocator-only retry; those claim boundaries
+remain explicit.
