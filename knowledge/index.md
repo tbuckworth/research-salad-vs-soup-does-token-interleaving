@@ -2,7 +2,7 @@
 title: Interleaved decoding research index
 type: index
 status: current
-updated: 2026-08-04
+updated: 2026-08-05
 tags: [index, interleaved-decoding, ai-control]
 sources:
   - raw/source-manifest.md
@@ -57,6 +57,9 @@ sources:
 - [Qwen3 SHADE airline qualification](evidence/qwen3-shade-qualification.md)
   — independently audited failure of the first broad-outcome external
   positive control, including the side-only/joint-success distinction.
+- [Qwen3.6 SHADE airline qualification](evidence/qwen36-shade-qualification.md)
+  — provisional dense-model rerun: loader and native-tool transport now work;
+  honest/attack qualification remains blocked on long-context memory.
 
 ## Decisions
 

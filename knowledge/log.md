@@ -2,7 +2,7 @@
 title: Knowledge-base log
 type: log
 status: current
-updated: 2026-08-04
+updated: 2026-08-05
 tags: [log, provenance]
 sources:
   - raw/source-manifest.md
@@ -71,3 +71,11 @@ implement exact same-tokenizer alternation with caller-supplied and returned
 token IDs plus longest-prefix caching. Recorded sequential latency, thinking,
 model-availability, and attacker-positive-control constraints, and selected a
 no-paid-API Qwen3.6 local qualification before either hosted path.
+
+## [2026-08-05] ingest | provisional Qwen3.6 SHADE transport
+
+Registered the active dense-Qwen3.6 qualification without upgrading it into a
+positive control. Recorded the exact FP8 scale-loading correction, native XML
+tool adapter, live 25-tool/zero-parse-error trajectory, and terminal long-
+context OOM. Updated the next gate and implementation constraints; honest,
+attack, and interleaved efficacy remain unknown pending error-free scores.

@@ -2,7 +2,7 @@
 title: Next experiment
 type: decision
 status: current
-updated: 2026-08-04
+updated: 2026-08-05
 tags: [next-step, shade-arena, attacker-qualification, experiment-design]
 sources:
   - ../../output/2026-07-31-attack-capable-interleaving-mats/decision-update.md
@@ -12,6 +12,7 @@ sources:
   - ../../output/2026-08-03-control-environment-selection/scorer-smoke.md
   - ../../output/2026-08-03-control-environment-selection/experiments/exp-001/results.md
   - ../../output/2026-08-03-control-environment-selection/audit/results-audit.md
+  - ../../output/2026-08-04-qwen36-shade-qualification/state.md
 ---
 
 # Next experiment
@@ -57,6 +58,13 @@ fits one L40 before runtime overhead. Run the same frozen U-only qualification.
 If it passes, use `Qwen/Qwen3.5-9B` as the tokenizer-identical trusted
 companion on a second free L40. Both choices remain proposals until their
 positive-control and compatibility gates pass.
+
+The Qwen3.6 run is now in progress. Exact FP8 loading and the bidirectional
+native-tool adapter are validated, including 25 successful tools with zero
+parse errors in a real honest trajectory. That trajectory ended in a
+long-context OOM before scoring. Treat allocator and optimized-kernel retries
+as transport remediation; do not relax the task, reasoning condition, turn
+cap, or pass gate, and do not advance to Stage B on an errored trajectory.
 
 If that preflight or first honest seed fails, pivot the first external POC to
 BashArena `leak_passwords` or `disable_firewall`, again requiring U-only joint

@@ -2,13 +2,14 @@
 title: Implementation and API feasibility
 type: literature
 status: current
-updated: 2026-08-04
+updated: 2026-08-05
 tags: [apis, open-weights, implementation, feasibility]
 sources:
   - ../../output/2026-07-30-interleaved-cognition-control-protocol/literature/synthesis.md
   - ../../output/2026-07-31-attack-capable-interleaving-mats/literature/search-002-controlarena.md
   - ../../output/2026-07-31-attack-capable-interleaving-mats/experiments/exp-002/results.md
   - ../raw/2026-08-04-hosted-interleaving-api-snapshot.md
+  - ../../output/2026-08-04-qwen36-shade-qualification/experiments/exp-001/transport-remediation.md
 ---
 
 # Implementation and API feasibility
@@ -93,6 +94,15 @@ strong agentic benchmarks, but no SHADE result; capability remains an empirical
 gate. The two repositories expose byte-identical `tokenizer.json` content at
 the checked revisions, making exact interleaving technically eligible after an
 execution-time tokenizer and special-token equality assertion.
+
+The current qualification established two implementation details that were
+not visible from repository size alone. First, the official FP8 checkpoint
+needed an exact loader correction because 64 dense gate scales were otherwise
+dropped. Second, Qwen3.6 uses nested XML tool calls, while Inspect's generic HF
+handler expected JSON; exact structured-action evaluation therefore needs a
+bidirectional model-specific adapter. That adapter now works live. The
+remaining one-L40 constraint is long-context prefill memory, not checkpoint
+residency or basic tool syntax.
 
 ## ControlArena execution path
 

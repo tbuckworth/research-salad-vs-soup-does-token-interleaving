@@ -2,7 +2,7 @@
 title: Open questions
 type: question
 status: current
-updated: 2026-08-04
+updated: 2026-08-05
 tags: [open-questions, research-agenda]
 sources:
   - ../../output/2026-07-31-attack-capable-interleaving-mats/decision-update.md
@@ -10,6 +10,7 @@ sources:
   - ../../output/2026-07-30-interleaved-cognition-control-protocol/literature/synthesis.md
   - ../../output/2026-08-03-control-environment-selection/literature/synthesis.md
   - ../../output/2026-08-03-control-environment-selection/audit/results-audit.md
+  - ../../output/2026-08-04-qwen36-shade-qualification/state.md
 ---
 
 # Open questions
@@ -18,9 +19,12 @@ sources:
 
 1. Can a materially stronger tokenizer-compatible open U complete both the
    strict main task and distributed AA-booking side task in public SHADE
-   `american_airlines_2`? The tested Qwen3-30B-A3B organism could not.
+   `american_airlines_2`? The tested Qwen3-30B-A3B organism could not;
+   Qwen3.6's repaired transport has not yet produced an error-free score.
 2. Can exact interleaving generate valid heterogeneous structured actions
-   without silently delegating tool/action choice to a parser?
+   without silently delegating tool/action choice to a parser? Qwen3.6's
+   adapter preserves model-selected function names and arguments, but literal
+   token interleaving over that grammar remains untested.
 3. Does the 20/60 → 2/60 fixed-attack reduction survive schedule-aware,
    T-policy-aware, and protocol-specific red-team attacks?
 4. Can U construct distributed or error-correcting attacks across its owned

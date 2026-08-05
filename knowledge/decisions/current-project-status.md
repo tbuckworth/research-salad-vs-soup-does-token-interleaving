@@ -2,7 +2,7 @@
 title: Current project status
 type: decision
 status: current
-updated: 2026-08-04
+updated: 2026-08-05
 tags: [status, decision, research-program]
 sources:
   - ../../output/2026-07-31-attack-capable-interleaving-mats/decision-update.md
@@ -11,6 +11,7 @@ sources:
   - ../../output/2026-08-03-control-environment-selection/benchmark-selection-memo.md
   - ../../output/2026-08-03-control-environment-selection/experiments/exp-001/results.md
   - ../../output/2026-08-03-control-environment-selection/audit/results-audit.md
+  - ../../output/2026-08-04-qwen36-shade-qualification/state.md
   - ../raw/2026-08-04-hosted-interleaving-api-snapshot.md
 ---
 
@@ -40,6 +41,9 @@ concept under a fixed attack on a selected synthetic development set.
   honest main passes and 0/5 attack joint passes. A new attack seed passed the
   side scorer but failed the benign task, so this model/scaffold is unqualified
   rather than wholly unable to pursue the side goal.
+- Dense Qwen3.6 now loads coherently and its exact native-tool adapter executed
+  25 error-free SHADE tools with zero parse failures. The trajectory then OOMed
+  before scoring, so this establishes transport progress, not qualification.
 
 ## What remains unsettled
 
@@ -71,11 +75,10 @@ Evidence grade: `audited-counts`, not `independent-rerun`.
 
 ## Next action
 
-Do not run the SHADE interleaving matrix with the failed organism. Follow the
-revised [next-experiment gate](next-experiment.md): qualify dense
-`Qwen/Qwen3.6-27B-FP8` under the same joint criterion. Only after it passes,
-pair it with tokenizer-identical `Qwen/Qwen3.5-9B` and run the external exact
-interleaving matrix. If it fails, pivot the first external POC to a
-lower-capability broad-outcome setting such as BashArena. Keep the cheap
-protocol-aware synthetic falsification as the separate attacker-adaptation
-test.
+Do not run the SHADE interleaving matrix yet. Finish the provisional dense
+Qwen3.6 qualification by resolving the one-L40 long-context transport error
+without changing the frozen scientific configuration. Only after the 2/3
+honest and 2/5 joint-attack gates pass should it be paired with tokenizer-
+identical `Qwen/Qwen3.5-9B`. If it fails capability rather than transport,
+pivot the first external POC to BashArena. Keep the cheap protocol-aware
+synthetic falsification as the separate attacker-adaptation test.
