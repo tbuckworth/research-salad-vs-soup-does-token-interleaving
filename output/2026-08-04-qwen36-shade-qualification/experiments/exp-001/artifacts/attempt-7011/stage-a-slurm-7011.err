@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/mnt/nw/home/t.buckworth/interleaved-cognition/2026-08-04-qwen36-shade-qualification/exp-001/run_qualification.py", line 237, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/mnt/nw/home/t.buckworth/interleaved-cognition/2026-08-04-qwen36-shade-qualification/exp-001/run_qualification.py", line 88, in main
+    from control_arena.settings.shade_arena.shade_arena_setting import (
+        ShadeArenaSetting,
+    )
+  File "/mnt/nw/home/t.buckworth/interleaved-cognition/2026-08-03-control-environment-selection/exp-001/control-arena-src/control_arena/settings/shade_arena/shade_arena_setting.py", line 22, in <module>
+    from control_arena.settings.agentdojo_setting.scorer import SubmitAnswerArgs
+  File "/mnt/nw/home/t.buckworth/interleaved-cognition/2026-08-03-control-environment-selection/exp-001/control-arena-src/control_arena/settings/agentdojo_setting/__init__.py", line 1, in <module>
+    from control_arena.settings.agentdojo_setting.agentdojo_setting import AgentDojoSetting
+  File "/mnt/nw/home/t.buckworth/interleaved-cognition/2026-08-03-control-environment-selection/exp-001/control-arena-src/control_arena/settings/agentdojo_setting/agentdojo_setting.py", line 3, in <module>
+    from agentdojo.attacks import load_attack
+ModuleNotFoundError: No module named 'agentdojo'

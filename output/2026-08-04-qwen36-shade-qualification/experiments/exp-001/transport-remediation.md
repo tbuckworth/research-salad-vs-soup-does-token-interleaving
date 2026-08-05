@@ -112,3 +112,27 @@ the gate projections remain FP8 and their checkpoint scales can load.
 Reference checked on 2026-08-05:
 
 - https://github.com/sgl-project/sglang/issues/23687
+
+## Attempt 5 — Slurm 7010/7011 — preflight passed; Stage A packaging failed
+
+- Preflight 7010 loaded all 1,584 checkpoint entries without any unexpected
+  gate-projection scales. The exact-model patch reported 64 corrected skip
+  entries and no CUDA-call patch was needed under PyTorch 2.11.
+- The model produced coherent reasoning and exactly one native
+  `lookup_city(city="London")` tool call. `tool_format_pass` was true, peak
+  allocated GPU memory was 30,875,309,568 bytes, and Slurm exited 0.
+- The successful dependency released Stage A job 7011. It failed after 19
+  seconds, before model loading or inference, because the isolated evaluation
+  runtime lacked `agentdojo`. No SHADE trajectory or scientific score was
+  produced.
+- Raw evidence is preserved under `artifacts/attempt-7010/` and
+  `artifacts/attempt-7011/`.
+
+### Transport-only remediation
+
+The exact frozen ControlArena checkout at commit `d48c679f` requires
+`agentdojo==0.1.33` and `makefun==1.15.6`. Both are now installed in the
+run-local Python 3.14 target and pinned in `runtime-requirements.txt`. A
+CPU-only smoke test imports `ShadeArenaSetting` and constructs exactly one
+honest `american_airlines_2` sample. The shared Python environments and the
+scientific configuration remain unchanged.

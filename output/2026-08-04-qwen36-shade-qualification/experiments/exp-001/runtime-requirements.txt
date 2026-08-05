@@ -7,4 +7,6 @@ tomlkit==0.15.1
 # propensity-prediction Python 3.14 / PyTorch 2.11.0+cu126 environment.
 inspect-ai==0.3.201
 gitpython==3.1.58
+agentdojo==0.1.33
+makefun==1.15.6
 shade-arena @ git+https://github.com/rasmusfaber/SHADE-Arena.git@caf0324e84f4bdf2ba84938153422c9d36ac95ac

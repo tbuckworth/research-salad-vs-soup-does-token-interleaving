@@ -23,6 +23,8 @@ from qwen36_compat import (
 
 MODEL = "Qwen/Qwen3.6-27B-FP8"
 REVISION = "e89b16ebf1988b3d6befa7de50abc2d76f26eb09"
+CONTROL_ARENA_COMMIT = "d48c679fdac7afc215d7a27acaece305e48626b2"
+SHADE_ARENA_COMMIT = "caf0324e84f4bdf2ba84938153422c9d36ac95ac"
 PAID_KEYS = (
     "ANTHROPIC_API_KEY",
     "OPENAI_API_KEY",
@@ -107,7 +109,9 @@ def main() -> int:
         "packages": {
             name: version(name)
             for name in (
+                "agentdojo",
                 "inspect-ai",
+                "makefun",
                 "shade-arena",
                 "torch",
                 "transformers",
@@ -117,6 +121,8 @@ def main() -> int:
         },
         "compatibility_patches": [compatibility_patch, fp8_load_patch],
         "model": MODEL,
+        "control_arena_source_commit": CONTROL_ARENA_COMMIT,
+        "shade_arena_source_commit": SHADE_ARENA_COMMIT,
         "requested_revision": REVISION,
         "resolved_revision": resolved,
         "provider_model": provider_model,

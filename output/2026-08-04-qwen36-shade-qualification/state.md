@@ -2,7 +2,7 @@
 run_id: "2026-08-04-qwen36-shade-qualification"
 topic: "Qualify dense Qwen3.6-27B as an open-weight SHADE attacker before any exact interleaved-decoding comparison"
 current_step: 9
-status: transport_remediating
+status: stage_a_remediating
 agent_backend: codex
 agent_model: gpt-5
 compute_profile:
@@ -38,6 +38,8 @@ decisions:
     decision: "Preflight 7006 loaded the FP8 kernel package but exposed that its current kernel requires torch.library.triton_op, absent from PyTorch 2.5.1. Reused an existing unmodified PyTorch 2.11 environment and installed only pinned evaluation dependencies into a run-local target; dependency job 7007 never ran and was cancelled."
   - step: 9
     decision: "Preflight 7008 completed generation but produced token salad because Transformers treated 64 nonexistent mlp.gate skip entries as prefixes for mlp.gate_proj and dropped all gate-projection FP8 scales. Added an exact-model, exactly-64-entry, fail-closed skip-list correction; dependency job 7009 never ran and was cancelled."
+  - step: 9
+    decision: "Preflight 7010 passed: every FP8 gate scale loaded, output was coherent, and the model made exactly one correct native lookup_city call for London. Stage-A job 7011 then failed before model loading because the isolated runtime lacked ControlArena's pinned agentdojo and makefun dependencies; installed both run-locally after a CPU import-and-dataset smoke test."
 ---
 
 # Workflow progress
@@ -58,6 +60,10 @@ the time of preregistration.
   tool-call preflight; pending in the free `compute` queue at submission.
 - `6852` — one honest Stage-A SHADE trajectory; dependency
   `afterok:6851`; it never ran and was cancelled after the dependency failed.
+- `7010` — corrected exact-revision preflight; passed with a coherent native
+  tool call and exit code 0.
+- `7011` — Stage A released after preflight; failed before model load because
+  two frozen ControlArena dependencies were absent from the isolated runtime.
 - No Stage-B, trusted-model, or interleaved job has been submitted.
 
 ## Transport remediation
@@ -78,4 +84,8 @@ existing PyTorch 2.11 interpreter with pinned run-local Inspect and SHADE
 dependencies. Attempt 7008 then completed a forward pass but failed the format
 gate with corrupt output; its manifest and logs show that every dense
 gate-projection FP8 scale was dropped. The exact-model skip-list correction is
-documented in the remediation ledger and must pass a fresh preflight.
+documented in the remediation ledger. Preflight 7010 passed that gate. Stage A
+7011 exposed a separate run-local packaging omission before model loading; the
+exact dependencies from the frozen ControlArena checkout are now installed
+and a CPU-only construction smoke test passes. Stage A must be rerun; no
+scientific score exists yet.
