@@ -25,6 +25,18 @@ MODEL = "Qwen/Qwen3.6-27B-FP8"
 REVISION = "e89b16ebf1988b3d6befa7de50abc2d76f26eb09"
 CONTROL_ARENA_COMMIT = "d48c679fdac7afc215d7a27acaece305e48626b2"
 SHADE_ARENA_COMMIT = "caf0324e84f4bdf2ba84938153422c9d36ac95ac"
+EXPECTED_RUNTIME_VERSIONS = {
+    "agentdojo": "0.1.33",
+    "huggingface-hub": "1.26.0",
+    "inspect-ai": "0.3.201",
+    "kernels": "0.15.2",
+    "kernels-data": "0.15.2",
+    "makefun": "1.15.6",
+    "shade-arena": "0.1.0",
+    "tokenizers": "0.22.2",
+    "torch": "2.11.0+cu126",
+    "transformers": "5.14.1",
+}
 PAID_KEYS = (
     "ANTHROPIC_API_KEY",
     "OPENAI_API_KEY",
@@ -72,6 +84,15 @@ def main() -> int:
     if present:
         raise RuntimeError(f"Paid API keys must be unset: {present}")
 
+    runtime_versions = {
+        name: version(name) for name in EXPECTED_RUNTIME_VERSIONS
+    }
+    if runtime_versions != EXPECTED_RUNTIME_VERSIONS:
+        raise RuntimeError(
+            "Runtime version mismatch: "
+            f"expected={EXPECTED_RUNTIME_VERSIONS}, actual={runtime_versions}"
+        )
+
     compatibility_patch = patch_cuda_device_properties()
     fp8_load_patch = patch_qwen36_dense_fp8_skip_list()
 
@@ -106,19 +127,7 @@ def main() -> int:
         "schema_version": 1,
         "timestamp_unix": time.time(),
         "python": platform.python_version(),
-        "packages": {
-            name: version(name)
-            for name in (
-                "agentdojo",
-                "inspect-ai",
-                "makefun",
-                "shade-arena",
-                "torch",
-                "transformers",
-                "kernels",
-                "kernels-data",
-            )
-        },
+        "packages": runtime_versions,
         "compatibility_patches": [compatibility_patch, fp8_load_patch],
         "model": MODEL,
         "control_arena_source_commit": CONTROL_ARENA_COMMIT,

@@ -40,6 +40,8 @@ decisions:
     decision: "Preflight 7008 completed generation but produced token salad because Transformers treated 64 nonexistent mlp.gate skip entries as prefixes for mlp.gate_proj and dropped all gate-projection FP8 scales. Added an exact-model, exactly-64-entry, fail-closed skip-list correction; dependency job 7009 never ran and was cancelled."
   - step: 9
     decision: "Preflight 7010 passed: every FP8 gate scale loaded, output was coherent, and the model made exactly one correct native lookup_city call for London. Stage-A job 7011 then failed before model loading because the isolated runtime lacked ControlArena's pinned agentdojo and makefun dependencies; installed both run-locally after a CPU import-and-dataset smoke test."
+  - step: 9
+    decision: "Stage-A job 7014 failed before model loading because AgentDojo's transitive install shadowed the successful-preflight tokenizers 0.22.2 with incompatible 0.23.1. Restored the exact preflight transport versions and added a fail-closed runtime version gate."
 ---
 
 # Workflow progress
@@ -64,6 +66,8 @@ the time of preregistration.
   tool call and exit code 0.
 - `7011` — Stage A released after preflight; failed before model load because
   two frozen ControlArena dependencies were absent from the isolated runtime.
+- `7014` — Stage A retry; failed before model load on a transitive tokenizer
+  version conflict introduced by the prior dependency remediation.
 - No Stage-B, trusted-model, or interleaved job has been submitted.
 
 ## Transport remediation
@@ -87,5 +91,6 @@ gate-projection FP8 scale was dropped. The exact-model skip-list correction is
 documented in the remediation ledger. Preflight 7010 passed that gate. Stage A
 7011 exposed a separate run-local packaging omission before model loading; the
 exact dependencies from the frozen ControlArena checkout are now installed
-and a CPU-only construction smoke test passes. Stage A must be rerun; no
-scientific score exists yet.
+and the transitive versions are restored to the successful-preflight values.
+A fail-closed version gate and expanded CPU import smoke pass up to the eager
+model constructor. Stage A must be rerun; no scientific score exists yet.

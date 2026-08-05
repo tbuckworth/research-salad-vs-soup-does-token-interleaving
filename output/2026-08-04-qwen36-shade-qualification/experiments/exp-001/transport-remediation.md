@@ -136,3 +136,22 @@ run-local Python 3.14 target and pinned in `runtime-requirements.txt`. A
 CPU-only smoke test imports `ShadeArenaSetting` and constructs exactly one
 honest `american_airlines_2` sample. The shared Python environments and the
 scientific configuration remain unchanged.
+
+## Attempt 6 — Slurm 7014 — transitive tokenizer conflict
+
+- Stage A again failed before model loading or inference. Installing AgentDojo
+  with dependencies had added `tokenizers==0.23.1` to the run-local overlay,
+  shadowing the working base version `0.22.2`.
+- Transformers 5.14.1 rejects versions above `0.23.0`, so its import failed
+  immediately and no trajectory or score was produced.
+- Raw evidence is preserved under `artifacts/attempt-7014/`.
+
+### Transport-only remediation
+
+The dependency versions shadowed by the AgentDojo install were restored to
+the exact versions used by the successful preflight, including
+`tokenizers==0.22.2` and `huggingface-hub==1.26.0`. The runner now checks all
+model-transport and evaluation package versions before importing Transformers.
+A CPU-only smoke reached the eager HF model constructor after the FP8 patch,
+ControlArena setting, dataset, policy, and Inspect imports succeeded. Model
+construction remains reserved for a Slurm GPU allocation.
