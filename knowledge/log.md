@@ -86,3 +86,10 @@ Recorded the successful isolated build of the Qwen3.6 optimized linear-
 attention dependencies. The overlay is not yet evidence of a working GPU fast
 path and is not active in the allocator-only retry; those claim boundaries
 remain explicit.
+
+## [2026-08-05] ingest | allocator retry and kernel promotion
+
+Recorded that expandable segments increased the honest trajectory from 25 to
+33 error-free tools but still ended in a capacity OOM before scoring. Recorded
+the successful GPU fast-path smoke and promotion to the optimized-kernel
+retry, plus the seed-only manifest collision and job-specific filename fix.

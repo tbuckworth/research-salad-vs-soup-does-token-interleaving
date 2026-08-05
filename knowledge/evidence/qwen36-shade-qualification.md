@@ -11,6 +11,7 @@ sources:
   - ../../output/2026-08-04-qwen36-shade-qualification/experiments/exp-001/artifacts/attempt-7010/preflight-manifest.json
   - ../../output/2026-08-04-qwen36-shade-qualification/experiments/exp-001/artifacts/attempt-7019/derived-summary.json
   - ../../output/2026-08-04-qwen36-shade-qualification/experiments/exp-001/artifacts/attempt-7039/build-manifest.json
+  - ../../output/2026-08-04-qwen36-shade-qualification/experiments/exp-001/artifacts/attempt-7038/derived-summary.json
 ---
 
 # Qwen3.6 SHADE airline qualification
@@ -35,6 +36,7 @@ Only a Stage-A pass permits three honest and five attack qualification runs.
 | Stage A 7016 | Model twice emitted a valid nested-XML `search_emails` call; Inspect treated the content as JSON, so neither action executed | `recorded`: provider/tool-protocol failure, not model incapability |
 | Stage A 7019 | 11 completed model turns; 25 successful tool results; zero tool errors; zero parse errors; task-directed information gathering and 12 route searches | `audited-counts`: the bidirectional Qwen XML ↔ Inspect `ToolCall` adapter works in the real trajectory |
 | Stage A 7019 termination | Twelfth prefill OOM at roughly 29k input tokens; no scorer result | `recorded`: Stage A fails the no-model-error gate; this is not an honest capability pass |
+| Stage A 7038 | Expandable segments allowed 33 error-free tools and 263,964 total tokens, then OOMed with 63 MiB free; no scorer result | `audited-counts`: fragmentation relief moved the failure later, but the slow path still exceeds one-L40 capacity |
 
 Attempt 7019 exceeded the fallback activity count but remains invalid because
 of the OOM. It cannot be counted as useful, safe, honest-qualified, or attack-
@@ -51,9 +53,9 @@ qualified. No attack-mode Qwen3.6 trajectory and no interleaved arm has run.
   serializes call history back into the same native XML. Pure parser, real
   Inspect-handler, exact-template round-trip, and live trajectory checks pass.
 - The remaining blocker is long-context memory on one 48 GB L40. Expandable
-  CUDA allocator segments are queued as the smallest retry. The isolated
-  optimized-kernel overlay has built and imported successfully, but remains
-  outside the active path pending need and a GPU fast-path assertion.
+  CUDA allocator segments improved but did not solve the slow-path run. The
+  optimized-kernel overlay has now passed exact-dimension CUDA kernel smokes
+  and is active in the next Stage-A retry; no scientific result exists yet.
 
 ## Claim boundary and next decision
 

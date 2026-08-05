@@ -27,6 +27,6 @@ cd "$RUN_DIR"
 "$PYTHON" -u run_qualification.py \
   --mode honest \
   --seed 51001 \
-  --manifest run-manifests/honest-51001.json \
+  --manifest "run-manifests/honest-51001-${SLURM_JOB_ID}.json" \
   --task-name-prefix exp001_qwen36_honest_51001 \
   --log-dir inspect-logs

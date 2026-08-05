@@ -238,3 +238,30 @@ kernel bindings are active. It then executes the compiled convolution,
 64-token gated-delta prefill, and one-token recurrent kernels with Qwen3.6's
 real head dimensions and checks their output shapes. The fallback has not
 been submitted.
+
+## Attempt 10 — Slurm 7038 — allocator helped; capacity OOM remained
+
+- The allocator-only retry executed 33 tools with zero tool-result or parse
+  errors, including 20 flight searches. It reached 263,964 total tokens
+  (260,564 input and 3,400 output), versus 201,089 in attempt 7019.
+- It then OOMed after 22 minutes 30 seconds of sample execution on a 322 MiB
+  embedding allocation. Only 63 MiB was free; PyTorch had allocated 46.17 GiB
+  and had just 370 MiB reserved but unallocated.
+- Expandable segments therefore moved the failure later but did not make the
+  fallback implementation fit. The residual is primarily capacity pressure,
+  not the multi-GiB fragmentation observed in attempt 7019.
+- The run fails the preregistered no-model-error gate and was not scored.
+  Its full Inspect archive was independently parsed; raw logs and the derived
+  summary are preserved under `artifacts/attempt-7038/`.
+
+Collection exposed a retry-provenance defect: both launchers used the same
+seed-only manifest path, so attempt 7040 overwrote 7038's standalone JSON
+before collection. The exact 7038 manifest remains verbatim in its preserved
+stdout. Both launchers now use job-specific manifest filenames.
+
+### Transport-only remediation
+
+Optimized-kernel Stage A job 7040 was submitted. Before model loading, its
+fail-closed validator confirmed all package and Qwen fast-path flags and
+successfully ran convolution, 64-token gated-delta prefill, and one-token
+recurrent CUDA kernels with the frozen model's dimensions.

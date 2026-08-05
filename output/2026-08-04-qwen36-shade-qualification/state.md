@@ -50,6 +50,10 @@ decisions:
     decision: "Replaced pending normal-QoS retries 7034/7035 with free debug-QoS validation jobs after confirming the prior full trajectory terminated in 22 minutes. Historical host RSS supports a 24 GB, 90-minute Stage-A request that can use Slurm backfill. This corrects scheduling only; the frozen scientific configuration is unchanged."
   - step: 9
     decision: "Isolated optimized-kernel build 7039 passed with exact pinned packages and is retained off the active Stage-A path. Allocator-only job 7038 remains the next minimal retry; promote the overlay only after a GPU fast-path assertion if 7038 still OOMs."
+  - step: 9
+    decision: "Allocator-only Stage A 7038 executed 33 error-free tools and reached 263,964 tokens, then OOMed with only 63 MiB free. This is capacity pressure rather than the earlier multi-GiB fragmentation. Promoted optimized-kernel job 7040 after its exact-dimension CUDA smoke passed."
+  - step: 9
+    decision: "Retry launchers previously reused a seed-only manifest filename; 7040 overwrote 7038's standalone copy before collection. The exact 7038 manifest remains in raw stdout, and both launchers now use Slurm-job-specific filenames."
 ---
 
 # Workflow progress
@@ -80,14 +84,16 @@ the time of preregistration.
   tool calls were rejected by Inspect's JSON-only Qwen parser.
 - `7019` — Stage A executed 25 tools without parse errors, then failed on a
   long-context linear-attention prefill OOM and was not scored.
-- `7036` — isolated optimized-kernel build fallback; pending in the free
-  `debug` queue and not present on the active Stage-A import path.
+- `7036` — first debug-QoS kernel-build submission; cancelled before execution
+  when its oversized resource request was replaced for backfill.
 - `7037` — first Stage-A allocator retry; cancelled before execution when its
   oversized host-memory/wall-time request was found to prevent backfill.
 - `7039` — isolated optimized-kernel build; completed in 9 minutes 18 seconds
   with exit `0:0` and `FLA_BUILD_PASS`; not on the active inference path.
-- `7038` — empirically sized allocator-only Stage-A retry; pending in the free
-  `debug` queue behind earlier same-account jobs.
+- `7038` — completed with 33 error-free tools, then failed on a capacity OOM;
+  no score and no Stage-A pass.
+- `7040` — optimized-kernel Stage-A retry; CUDA fast-path smoke passed and the
+  full SHADE trajectory is running.
 - No Stage-B, trusted-model, or interleaved job has been submitted.
 
 ## Transport remediation
