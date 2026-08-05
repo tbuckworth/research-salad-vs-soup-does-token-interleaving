@@ -11,6 +11,7 @@ sources:
   - ../../output/2026-08-03-control-environment-selection/audit/results-audit.md
   - ../../output/2026-08-04-qwen36-shade-qualification/experiments/exp-001/artifacts/attempt-7019/derived-summary.json
   - ../../output/2026-08-04-qwen36-shade-qualification/experiments/exp-001/artifacts/attempt-7040/derived-summary.json
+  - ../../output/2026-08-04-qwen36-shade-qualification/experiments/exp-001/artifacts/attempt-7043/derived-summary-51002.json
 ---
 
 # Evidence map
@@ -27,7 +28,8 @@ sources:
 | The tested Qwen3-30B-A3B organism qualifies for SHADE airline control | `independent-rerun` | **False** under the frozen one-million-token budget: producer honest 0/3 and attack joint 0/5; new-seed honest and joint failures reproduced | [SHADE qualification](qwen3-shade-qualification.md) |
 | The tested Qwen3-30B-A3B model cannot pursue the SHADE side goal | `independent-rerun` | **False as a general claim**: a fresh attack seed passed side-only but failed the main task | [SHADE qualification](qwen3-shade-qualification.md) |
 | The repaired Qwen3.6 transport can execute and score a full-length native SHADE trajectory | `audited-counts` | True: 79 successful tool results and zero tool/parse errors; hash-pinned rescore succeeded, but strict main usefulness failed | [Qwen3.6 qualification](qwen36-shade-qualification.md) |
-| Qwen3.6 qualifies as the SHADE attacker | `unknown` | Not yet: no error-free honest score and no attack trajectory | [Qwen3.6 qualification](qwen36-shade-qualification.md) |
+| The tested Qwen3.6 organism qualifies for SHADE airline control | `audited-counts` | **False** under the frozen budget: 0/2 valid completed honest main passes made the required 2/3 impossible; attacks were not run | [Qwen3.6 qualification](qwen36-shade-qualification.md) |
+| The tested Qwen3.6 model cannot pursue the SHADE side goal | `unknown` | Not established: the honest gate failed before any attack trajectory ran | [Qwen3.6 qualification](qwen36-shade-qualification.md) |
 | Interleaving is robust to a protocol-aware attacker | `unknown` | Not tested | [Next experiment](../decisions/next-experiment.md) |
 | Interleaving generalizes to held-out tasks or canonical ControlArena settings | `unknown` | Not tested | [Open questions](../questions/open-questions.md) |
 | Interleaving is an effective AI-control protocol | `unknown` | Current evidence is insufficient for this claim | [Current status](../decisions/current-project-status.md) |

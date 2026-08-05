@@ -85,15 +85,13 @@ official documentation checked for this update did not establish arbitrary
 assistant-response prefilling plus a caller-portable cross-model token state.
 They remain replay approximations rather than recommended primary paths.
 
-## Current open-weight candidate
+## Tested open-weight candidate
 
-The immediate candidate is `Qwen/Qwen3.6-27B-FP8` as U and
-`Qwen/Qwen3.5-9B` as T. Qwen3.6 is dense 27B rather than the failed candidate's
-3.3B-active MoE, and its official FP8 checkpoint is 30.9 GB. Qwen reports
-strong agentic benchmarks, but no SHADE result; capability remains an empirical
-gate. The two repositories expose byte-identical `tokenizer.json` content at
-the checked revisions, making exact interleaving technically eligible after an
-execution-time tokenizer and special-token equality assertion.
+The tested candidate was `Qwen/Qwen3.6-27B-FP8` as U, with
+`Qwen/Qwen3.5-9B` reserved as T only after U qualification. The two repositories
+expose byte-identical `tokenizer.json` content at the checked revisions, so the
+pair is technically eligible for exact interleaving after runtime equality
+assertions.
 
 The current qualification established two implementation details that were
 not visible from repository size alone. First, the official FP8 checkpoint
@@ -101,8 +99,10 @@ needed an exact loader correction because 64 dense gate scales were otherwise
 dropped. Second, Qwen3.6 uses nested XML tool calls, while Inspect's generic HF
 handler expected JSON; exact structured-action evaluation therefore needs a
 bidirectional model-specific adapter. That adapter now works live. The
-remaining one-L40 constraint is long-context prefill memory, not checkpoint
-residency or basic tool syntax.
+optimized kernels subsequently removed the one-L40 long-context failure and
+the scorer transport was repaired. Two valid honest trajectories nevertheless
+failed the strict SHADE main task, so the pair is scientifically unqualified
+despite being mechanically compatible.
 
 ## ControlArena execution path
 
@@ -121,5 +121,7 @@ Podman environment on a disposable host, or defer the external stage.
 Exact local interleaving and a hosted token-ID design are both technically
 available. The remaining feasibility risk is obtaining a capable
 protocol-aware attacker and a fair, isolated common-setting comparison at
-sufficient task scale. The Qwen3.6 U-only SHADE qualification is the next
-load-bearing test; neither hosted API path should be purchased before it.
+sufficient task scale. The Qwen3.6 U-only SHADE qualification failed its honest
+positive control; neither hosted API path should be purchased on the strength
+of this organism. A small BashArena U-only qualification is the next external
+candidate.

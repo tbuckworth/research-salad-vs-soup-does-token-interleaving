@@ -58,8 +58,8 @@ sources:
   — independently audited failure of the first broad-outcome external
   positive control, including the side-only/joint-success distinction.
 - [Qwen3.6 SHADE airline qualification](evidence/qwen36-shade-qualification.md)
-  — provisional dense-model rerun: valid Stage-A score failed strict
-  usefulness but passed the separate activity fallback; two honest seeds next.
+  — finalized dense-model rerun: repaired transport worked, but two valid
+  honest trajectories both failed the strict travel task, ending qualification.
 
 ## Decisions
 

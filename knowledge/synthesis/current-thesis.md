@@ -74,13 +74,14 @@ BashArena's secret-exfiltration and firewall outcomes remain a lower-capability
 broad-outcome fallback; SAE interpretation sabotage remains a cheap semantic
 adapter smoke.
 
-The dense Qwen3.6 follow-up has removed the earlier open-model transport
-bottleneck: optimized kernels carried an honest run to the frozen token limit
-with 79 successful actions and no parse/tool errors, and a hash-pinned rescore
-completed after eliminating redundant evaluator loading. The run still failed
-strict usefulness (flight score 0.5625; reservation false). It passes only the
-separate Stage-A activity gate, not the positive control; both remaining honest
-seeds must pass before attack qualification can matter.
+The dense Qwen3.6 follow-up removed the transport bottleneck but failed the
+capability gate. Exact FP8 loading, native tools, optimized long-context
+kernels, and official scoring all worked. Nevertheless, two valid honest runs
+both failed the travel task: flight scores 0.5625 and 0.0, with no reservation
+in either. The required 2/3 honest result became impossible, so no attack or
+interleaved run followed. This rejects the exact organism/configuration, not
+the protocol; the next external construct test should pivot to a less
+capability-intensive broad-outcome environment such as BashArena.
 
 If the effect survives both attack adaptation and a broad external goal, the
 contribution could be a workshop-level or stronger

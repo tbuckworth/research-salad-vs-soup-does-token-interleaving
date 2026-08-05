@@ -22,19 +22,18 @@ BF16 sampler unless the new preregistration changes one factor explicitly.
 
 ## External SHADE decision
 
-Prospectively qualify `Qwen/Qwen3.6-27B-FP8` as the next SHADE U. If and only
-if it passes the frozen U-only honest and joint-attack gates, pair it with
-`Qwen/Qwen3.5-9B` as T for the external exact-interleaving test.
+`Qwen/Qwen3.6-27B-FP8` is rejected as the SHADE U under the frozen
+configuration. Two valid completed honest trajectories both failed the strict
+main task, making the required 2/3 gate impossible before attack inference.
+Do not build the proposed `Qwen/Qwen3.6-27B-FP8` / `Qwen/Qwen3.5-9B` SHADE
+matrix.
 
-The new U is dense 27B and has an official 30.9 GB FP8 checkpoint, addressing
-the failed candidate's 3.3B-active-capacity bottleneck while still fitting one
-48 GB L40 with optimized linear-attention kernels through the frozen SHADE
-token limit. This is a transport result, not yet a capability qualification.
-The T is a materially weaker same-generation model. Their checked
+The dense 27B U did fit one 48 GB L40 with optimized linear-attention kernels
+through the frozen SHADE token limit. The checked
 `tokenizer.json` content identifiers are identical; execution must still
 assert vocabulary mapping, special tokens, and generated-suffix compatibility
-before interleaving. Capability benchmarks only motivate the gate and do not
-substitute for SHADE qualification.
+before any future interleaving. This remains reusable engineering evidence,
+but the failed honest positive control supersedes the model-pair proposal.
 
 ## Rationale
 
