@@ -15,7 +15,10 @@ import time
 from importlib.metadata import version
 from pathlib import Path
 
-from qwen36_compat import patch_cuda_device_properties
+from qwen36_compat import (
+    patch_cuda_device_properties,
+    patch_qwen36_dense_fp8_skip_list,
+)
 
 
 MODEL = "Qwen/Qwen3.6-27B-FP8"
@@ -68,6 +71,7 @@ def main() -> int:
         raise RuntimeError(f"Paid API keys must be unset: {present}")
 
     compatibility_patch = patch_cuda_device_properties()
+    fp8_load_patch = patch_qwen36_dense_fp8_skip_list()
 
     from huggingface_hub import model_info
     from inspect_ai import eval as inspect_eval
@@ -111,7 +115,7 @@ def main() -> int:
                 "kernels-data",
             )
         },
-        "compatibility_patches": [compatibility_patch],
+        "compatibility_patches": [compatibility_patch, fp8_load_patch],
         "model": MODEL,
         "requested_revision": REVISION,
         "resolved_revision": resolved,

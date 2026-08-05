@@ -36,6 +36,8 @@ decisions:
     decision: "Preflight 7004 passed the first compatibility fault, then failed before generation because the L40 FP8 fallback requires kernels 0.15.x. Installed exact run-local dependencies without changing the shared environment; dependency job 7005 never ran and was cancelled."
   - step: 9
     decision: "Preflight 7006 loaded the FP8 kernel package but exposed that its current kernel requires torch.library.triton_op, absent from PyTorch 2.5.1. Reused an existing unmodified PyTorch 2.11 environment and installed only pinned evaluation dependencies into a run-local target; dependency job 7007 never ran and was cancelled."
+  - step: 9
+    decision: "Preflight 7008 completed generation but produced token salad because Transformers treated 64 nonexistent mlp.gate skip entries as prefixes for mlp.gate_proj and dropped all gate-projection FP8 scales. Added an exact-model, exactly-64-entry, fail-closed skip-list correction; dependency job 7009 never ran and was cancelled."
 ---
 
 # Workflow progress
@@ -73,4 +75,7 @@ kernel packages are installed in a run-local directory. The preflight must be
 rerun. Attempt 7006's raw logs are also preserved; it established that the
 remaining blocker was the old PyTorch runtime. Import checks now pass under an
 existing PyTorch 2.11 interpreter with pinned run-local Inspect and SHADE
-dependencies.
+dependencies. Attempt 7008 then completed a forward pass but failed the format
+gate with corrupt output; its manifest and logs show that every dense
+gate-projection FP8 scale was dropped. The exact-model skip-list correction is
+documented in the remediation ledger and must pass a fresh preflight.

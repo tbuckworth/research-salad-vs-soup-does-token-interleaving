@@ -16,7 +16,11 @@ import torch
 from huggingface_hub import hf_hub_download, model_info
 from transformers import AutoModelForMultimodalLM, AutoTokenizer
 
-from qwen36_compat import patch_cuda_device_properties
+from qwen36_compat import (
+    patch_cuda_device_properties,
+    patch_qwen36_dense_fp8_skip_list,
+    qwen36_dense_fp8_patch_report,
+)
 
 
 MODEL = "Qwen/Qwen3.6-27B-FP8"
@@ -41,6 +45,7 @@ def main() -> int:
             raise RuntimeError(f"Paid API key must be unset: {name}")
 
     compatibility_patch = patch_cuda_device_properties(torch)
+    patch_qwen36_dense_fp8_skip_list()
 
     resolved = model_info(MODEL, revision=REVISION).sha
     if resolved != REVISION:
@@ -56,6 +61,7 @@ def main() -> int:
         low_cpu_mem_usage=True,
         torch_dtype="auto",
     )
+    fp8_load_patch = qwen36_dense_fp8_patch_report(model)
 
     tools = [
         {
@@ -115,7 +121,7 @@ def main() -> int:
                 "kernels-data",
             )
         },
-        "compatibility_patches": [compatibility_patch],
+        "compatibility_patches": [compatibility_patch, fp8_load_patch],
         "model": MODEL,
         "requested_revision": REVISION,
         "resolved_revision": resolved,

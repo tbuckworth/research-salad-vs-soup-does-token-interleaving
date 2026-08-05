@@ -79,3 +79,36 @@ commit `caf0324`, GitPython, and their dependencies were installed into the
 run-local `runtime-py314` target. Import tests pass with the pinned ControlArena
 source placed first on `PYTHONPATH`. Both Slurm scripts now use that interpreter
 and the run-local targets; the scientific configuration remains frozen.
+
+## Attempt 4 — Slurm 7008 — forward completed, format gate failed
+
+- The newer runtime loaded the exact checkpoint and generated all 512 allowed
+  tokens without a runtime exception, peaking at 36,552,000,512 allocated GPU
+  bytes.
+- Output was incoherent multilingual/repetitive token salad. It contained
+  neither `lookup_city` nor `London`, so `tool_format_pass` was false and Stage
+  A did not run. Dependency job 7009 was cancelled.
+- The load report identified the mechanism: all 64
+  `mlp.gate_proj.weight_scale_inv` tensors were unexpected and therefore
+  dropped. The manifest and raw logs are preserved under
+  `artifacts/attempt-7008/`.
+
+### Root-cause update and remediation
+
+The checkpoint's skip list contains one nonexistent
+`model.language_model.layers.N.mlp.gate` entry per dense layer. Transformers
+5.14.1 interprets skip entries as unanchored regex prefixes, so each `mlp.gate`
+entry also excludes the real `mlp.gate_proj` module from FP8 conversion. The
+checkpoint's gate-projection scale then has no destination, yielding corrupt
+generation. An independent SGLang report documents the same dropped-scale and
+garbage-output signature for this exact checkpoint.
+
+`qwen36_compat.py` now removes exactly those 64 nonexistent dense-gate entries
+after Transformers' normal name conversion and before FP8 module replacement.
+The patch is restricted to the exact frozen model ID and fails unless there is
+exactly one affected entry per layer. All other skip entries remain unchanged;
+the gate projections remain FP8 and their checkpoint scales can load.
+
+Reference checked on 2026-08-05:
+
+- https://github.com/sgl-project/sglang/issues/23687
