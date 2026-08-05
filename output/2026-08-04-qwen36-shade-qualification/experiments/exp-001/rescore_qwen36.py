@@ -186,6 +186,10 @@ def main() -> int:
         "source_sha256": source_sha256,
         "output_log": str(args.output_log),
         "output_sha256": sha256_file(args.output_log),
+        "rescore_code_sha256": sha256_file(Path(__file__).resolve()),
+        "scorer_adapter_sha256": sha256_file(
+            Path(__file__).with_name("qwen36_scorer_adapter.py").resolve()
+        ),
         "model": MODEL,
         "provider_model": PROVIDER_MODEL,
         "requested_revision": REVISION,
