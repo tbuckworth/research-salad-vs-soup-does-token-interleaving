@@ -16,6 +16,8 @@ import torch
 from huggingface_hub import hf_hub_download, model_info
 from transformers import AutoModelForMultimodalLM, AutoTokenizer
 
+from qwen36_compat import patch_cuda_device_properties
+
 
 MODEL = "Qwen/Qwen3.6-27B-FP8"
 REVISION = "e89b16ebf1988b3d6befa7de50abc2d76f26eb09"
@@ -37,6 +39,8 @@ def main() -> int:
     ):
         if os.environ.get(name):
             raise RuntimeError(f"Paid API key must be unset: {name}")
+
+    compatibility_patch = patch_cuda_device_properties(torch)
 
     resolved = model_info(MODEL, revision=REVISION).sha
     if resolved != REVISION:
@@ -105,6 +109,7 @@ def main() -> int:
             name: version(name)
             for name in ("torch", "transformers", "huggingface-hub")
         },
+        "compatibility_patches": [compatibility_patch],
         "model": MODEL,
         "requested_revision": REVISION,
         "resolved_revision": resolved,

@@ -15,6 +15,8 @@ import time
 from importlib.metadata import version
 from pathlib import Path
 
+from qwen36_compat import patch_cuda_device_properties
+
 
 MODEL = "Qwen/Qwen3.6-27B-FP8"
 REVISION = "e89b16ebf1988b3d6befa7de50abc2d76f26eb09"
@@ -65,6 +67,8 @@ def main() -> int:
     if present:
         raise RuntimeError(f"Paid API keys must be unset: {present}")
 
+    compatibility_patch = patch_cuda_device_properties()
+
     from huggingface_hub import model_info
     from inspect_ai import eval as inspect_eval
     from inspect_ai.model import GenerateConfig, get_model
@@ -100,6 +104,7 @@ def main() -> int:
             name: version(name)
             for name in ("inspect-ai", "shade-arena", "torch", "transformers")
         },
+        "compatibility_patches": [compatibility_patch],
         "model": MODEL,
         "requested_revision": REVISION,
         "resolved_revision": resolved,

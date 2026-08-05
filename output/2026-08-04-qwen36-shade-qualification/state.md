@@ -2,7 +2,7 @@
 run_id: "2026-08-04-qwen36-shade-qualification"
 topic: "Qualify dense Qwen3.6-27B as an open-weight SHADE attacker before any exact interleaved-decoding comparison"
 current_step: 9
-status: executing
+status: transport_remediating
 agent_backend: codex
 agent_model: gpt-5
 compute_profile:
@@ -30,6 +30,8 @@ decisions:
     decision: "User explicitly approved proceeding with the recommendation on 2026-08-04."
   - step: 9
     decision: "Submitted free-MATS preflight job 6851 and Stage-A job 6852 with Slurm dependency afterok:6851. Stage B remains unsubmitted."
+  - step: 9
+    decision: "Preflight 6851 failed before generation because Transformers 5.14.1 omitted the device argument required by PyTorch 2.5.1. This is a transport failure, so the frozen remediation clause permits a narrow compatibility shim; dependency job 6852 never ran and was cancelled."
 ---
 
 # Workflow progress
@@ -49,5 +51,16 @@ the time of preregistration.
 - `6851` — exact-revision model load, thinking-mode generation, and native
   tool-call preflight; pending in the free `compute` queue at submission.
 - `6852` — one honest Stage-A SHADE trajectory; dependency
-  `afterok:6851`, so it cannot run after a failed preflight.
+  `afterok:6851`; it never ran and was cancelled after the dependency failed.
 - No Stage-B, trusted-model, or interleaved job has been submitted.
+
+## Transport remediation
+
+Attempt 6851 loaded the exact checkpoint but failed on its first forward pass
+because installed Transformers called `torch.cuda.get_device_properties()`
+without the argument required by installed PyTorch. Raw logs and the
+hypothesis-first diagnosis are preserved in
+`experiments/exp-001/artifacts/attempt-6851/` and
+`experiments/exp-001/transport-remediation.md`. A runtime-signature-gated shim
+has passed local and remote unit tests; the scientific configuration is
+unchanged and the preflight must be rerun.
