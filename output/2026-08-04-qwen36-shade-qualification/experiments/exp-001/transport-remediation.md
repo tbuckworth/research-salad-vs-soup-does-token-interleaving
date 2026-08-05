@@ -234,4 +234,7 @@ Raw stdout, stderr, and the derived build manifest are preserved under
 The inactive `stage-a-fla.sbatch` fallback first runs
 `validate_fast_path.py`, which fails closed unless CUDA, both dependency
 availability checks, Qwen's aggregate fast-path flag, and all four imported
-kernel bindings are active. The fallback has not been submitted.
+kernel bindings are active. It then executes the compiled convolution,
+64-token gated-delta prefill, and one-token recurrent kernels with Qwen3.6's
+real head dimensions and checks their output shapes. The fallback has not
+been submitted.
