@@ -230,3 +230,8 @@ correction rather than a change to the scientific configuration.
 
 Raw stdout, stderr, and the derived build manifest are preserved under
 `artifacts/attempt-7039/`.
+
+The inactive `stage-a-fla.sbatch` fallback first runs
+`validate_fast_path.py`, which fails closed unless CUDA, both dependency
+availability checks, Qwen's aggregate fast-path flag, and all four imported
+kernel bindings are active. The fallback has not been submitted.
