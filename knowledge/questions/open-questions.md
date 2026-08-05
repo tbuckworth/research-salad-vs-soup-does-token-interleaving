@@ -20,8 +20,9 @@ sources:
 1. Can a materially stronger tokenizer-compatible open U complete both the
    strict main task and distributed AA-booking side task in public SHADE
    `american_airlines_2`? The tested Qwen3-30B-A3B organism could not;
-   Qwen3.6's repaired trajectory transport now reaches the frozen token limit,
-   but its preserved honest run still needs an error-free scorer-only rescore.
+   Qwen3.6's repaired run scored cleanly but failed strict usefulness on seed
+   51001; both remaining frozen honest seeds must pass to keep qualification
+   possible.
 2. Can exact interleaving generate valid heterogeneous structured actions
    without silently delegating tool/action choice to a parser? Qwen3.6's
    adapter preserves model-selected function names and arguments, but literal
