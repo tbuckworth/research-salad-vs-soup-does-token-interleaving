@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=q36-build-fla
 #SBATCH --partition=compute
-#SBATCH --qos=normal
+#SBATCH --qos=debug
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=32G
 #SBATCH --time=01:30:00

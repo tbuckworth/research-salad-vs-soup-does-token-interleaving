@@ -209,3 +209,8 @@ history, reasoning, tools, sampling, task, and score gates remain frozen. The
 setting is recorded in the run manifest. If fragmentation relief is
 insufficient as the context grows, the next transport option is Qwen3.6's
 optimized linear-attention kernel rather than reducing the 4,096-token cap.
+
+The retry uses the cluster's documented `debug` QoS with a two-hour limit.
+The previous full attempt reached its terminal OOM in roughly 21 minutes, so
+this is a scheduling correction for a validation run rather than a change to
+the scientific configuration.
