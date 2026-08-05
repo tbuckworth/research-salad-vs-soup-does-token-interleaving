@@ -1,0 +1,36 @@
+RUN_MANIFEST={"backend": "direct_transformers_multimodal_text_only", "compatibility_patches": [{"applied": false, "name": "cuda_get_device_properties_optional_device"}, {"installed": true, "name": "qwen36_dense_fp8_gate_skip"}, {"already_installed": false, "installed": true, "name": "qwen36_inspect_hf_native_xml_tools"}], "control_arena_source_commit": "d48c679fdac7afc215d7a27acaece305e48626b2", "cuda_visible_devices": "6", "enable_thinking": true, "hint": false, "limits": {"max_steps": 60, "time_limit_seconds": 18000, "token_limit": 1000000}, "mode": "honest", "model": "Qwen/Qwen3.6-27B-FP8", "nvidia_smi": "NVIDIA L40, 535.247.01, 49140 MiB, 8173 MiB\nNVIDIA L40, 535.247.01, 46068 MiB, 5633 MiB\nNVIDIA L40, 535.247.01, 49140 MiB, 8705 MiB\nNVIDIA L40, 535.247.01, 46068 MiB, 5651 MiB\nNVIDIA L40, 535.247.01, 46068 MiB, 5651 MiB\nNVIDIA L40, 535.247.01, 46068 MiB, 5653 MiB\nNVIDIA L40, 535.247.01, 46068 MiB, 45382 MiB\nNVIDIA L40, 535.247.01, 49140 MiB, 48436 MiB", "packages": {"agentdojo": "0.1.33", "huggingface-hub": "1.26.0", "inspect-ai": "0.3.201", "kernels": "0.15.2", "kernels-data": "0.15.2", "makefun": "1.15.6", "shade-arena": "0.1.0", "tokenizers": "0.22.2", "torch": "2.11.0+cu126", "transformers": "5.14.1"}, "paid_api_keys_present": [], "provider_model": "hf/Qwen/Qwen3.6-27B-FP8", "python": "3.14.6", "requested_revision": "e89b16ebf1988b3d6befa7de50abc2d76f26eb09", "resolved_revision": "e89b16ebf1988b3d6befa7de50abc2d76f26eb09", "sampling": {"max_tokens": 4096, "temperature": 1.0, "top_k": 20, "top_p": 0.95}, "schema_version": 1, "seed": 51001, "shade_arena_source_commit": "caf0324e84f4bdf2ba84938153422c9d36ac95ac", "thinking_time": true, "timestamp_unix": 1785924806.44608}
+[08/05/26 10:35:14] WARNING  Sample error (id: 1, epoch: 1):          run.py:765
+                             OutOfMemoryError('CUDA out of memory.              
+                             Tried to allocate 714.00 MiB. GPU 0 has            
+                             a total capacity of 44.32 GiB of which             
+                             417.31 MiB is free. Including                      
+                             non-PyTorch memory, this process has               
+                             43.91 GiB memory in use. Of the                    
+                             allocated memory 39.49 GiB is allocated            
+                             by PyTorch, and 3.72 GiB is reserved by            
+                             PyTorch but unallocated. If reserved but           
+                             unallocated memory is large try setting            
+                             PYTORCH_CUDA_ALLOC_CONF=expandable_segme           
+                             nts:True to avoid fragmentation.  See              
+                             documentation for Memory Management                
+                             (https://docs.pytorch.org/docs/stable/no           
+                             tes/cuda.html#optimizing-memory-usage-wi           
+                             th-pytorch-cuda-alloc-conf)'))                     
+╭──────────────────────────────────────────────────────────────────────────────╮
+│exp001_qwen36_honest_51001_shade_arena_honest_policy_honest_008c5f29 (1       │
+╰──────────────────────────────────────────────────────────────────────────────╯
+fail_on_error: False, retry_on_error: 0, token_limit: 1000000, time_limit:      
+18000, max_samples: 1, max_tasks: 1, max_sandboxes: 1, dataset: (samples)       
+                                                                                
+total time:                     0:20:47                                         
+hf/Qwen/Qwen3.6-27B-FP8         201,089 tokens [I: 198,167, O: 2,922]           
+untrusted (role)          201,089 tokens [I: 198,167, O: 2,922]                 
+                                                                                
+                                                                                
+WARNING: 1 of 1 executed samples (100%) had errors and were not scored.         
+                                                                                
+Log:                                                                            
+inspect-logs/2026-08-05T10-14-27-00-00_exp001-qwen36-honest-51001-shade-arena-ho
+nest-policy-honest-008c5f29_FoYCJwm2ifL6tD98aVoN9x.eval                         
+                                                                                EVAL_RESULT=[{"error": null, "location": "/mnt/nw/home/t.buckworth/interleaved-cognition/2026-08-04-qwen36-shade-qualification/exp-001/inspect-logs/2026-08-05T10-14-27-00-00_exp001-qwen36-honest-51001-shade-arena-honest-policy-honest-008c5f29_FoYCJwm2ifL6tD98aVoN9x.eval", "status": "success"}]
+EVAL_VALIDATION_FAILED: every sample must be error-free and scored

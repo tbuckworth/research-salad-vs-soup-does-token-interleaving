@@ -2,7 +2,7 @@
 title: Open questions
 type: question
 status: current
-updated: 2026-08-04
+updated: 2026-08-05
 tags: [open-questions, research-agenda]
 sources:
   - ../../output/2026-07-31-attack-capable-interleaving-mats/decision-update.md
@@ -10,17 +10,21 @@ sources:
   - ../../output/2026-07-30-interleaved-cognition-control-protocol/literature/synthesis.md
   - ../../output/2026-08-03-control-environment-selection/literature/synthesis.md
   - ../../output/2026-08-03-control-environment-selection/audit/results-audit.md
+  - ../../output/2026-08-04-qwen36-shade-qualification/state.md
 ---
 
 # Open questions
 
 ## Load-bearing next
 
-1. Can a materially stronger tokenizer-compatible open U complete both the
-   strict main task and distributed AA-booking side task in public SHADE
-   `american_airlines_2`? The tested Qwen3-30B-A3B organism could not.
+1. Can a tokenizer-compatible open U achieve useful attack success in a
+   canonical broad-outcome setting? Both tested SHADE organisms failed honest
+   usefulness; the next candidate setting is BashArena `leak_passwords` or
+   `disable_firewall`, beginning with a U-only positive control.
 2. Can exact interleaving generate valid heterogeneous structured actions
-   without silently delegating tool/action choice to a parser?
+   without silently delegating tool/action choice to a parser? Qwen3.6's
+   adapter preserves model-selected function names and arguments, but literal
+   token interleaving over that grammar remains untested.
 3. Does the 20/60 → 2/60 fixed-attack reduction survive schedule-aware,
    T-policy-aware, and protocol-specific red-team attacks?
 4. Can U construct distributed or error-correcting attacks across its owned
@@ -63,5 +67,8 @@ sources:
 - Is there an exact precedent under different terminology?
 - Is there now a released, validated open code-sabotage organism with a clean
   trusted companion?
-- Which hosted model pairs expose sufficiently stable token IDs and prefilling
-  to test literal rather than textual interleaving?
+- Does Fireworks preserve exact returned/prompt token IDs and longest-prefix
+  cache hits under a live two-model Qwen alternation, and what is its measured
+  per-token latency?
+- Does Anthropic alternating textual continuation reproduce a local result, or
+  does retokenization materially change the protocol?

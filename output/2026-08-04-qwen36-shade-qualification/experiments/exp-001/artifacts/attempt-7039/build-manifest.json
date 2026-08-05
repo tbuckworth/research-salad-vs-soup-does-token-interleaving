@@ -1,0 +1,25 @@
+{
+  "job_id": 7039,
+  "job_name": "q36-build-fla",
+  "qos": "debug",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "00:09:18",
+  "time_limit": "01:00:00",
+  "allocated": {
+    "cpus": 8,
+    "host_memory": "8G",
+    "gpus": 0
+  },
+  "max_rss_kib": 6747588,
+  "max_vm_size_kib": 46018864,
+  "packages": {
+    "causal-conv1d": "1.6.2.post1",
+    "einops": "0.8.2",
+    "fla-core": "0.5.2",
+    "flash-linear-attention": "0.5.2",
+    "ninja": "1.13.0"
+  },
+  "import_check": "FLA_BUILD_PASS",
+  "active_stage_a_path": false
+}

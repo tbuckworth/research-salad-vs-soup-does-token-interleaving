@@ -1,0 +1,9 @@
+Using CPython 3.14.6 interpreter at: /mnt/nw/home/t.buckworth/propensity-prediction/.venv/bin/python
+Resolved 2 packages in 174ms
+Installed 1 package in 121ms
+   Building causal-conv1d==1.6.2.post1
+      Built causal-conv1d==1.6.2.post1
+Prepared 1 package without build isolation in 8m 52s
+Installed 1 package in 103ms
+ + causal-conv1d==1.6.2.post1
+ + ninja==1.13.0

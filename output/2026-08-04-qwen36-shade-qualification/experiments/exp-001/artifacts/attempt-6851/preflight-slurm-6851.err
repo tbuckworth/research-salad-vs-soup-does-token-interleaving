@@ -1,0 +1,77 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 66 files:   0%|          | 0/66 [00:00<?, ?it/s]Fetching 66 files:   2%|▏         | 1/66 [00:04<04:55,  4.54s/it]Fetching 66 files:   3%|▎         | 2/66 [00:06<03:16,  3.07s/it]Fetching 66 files:   5%|▍         | 3/66 [00:07<02:10,  2.06s/it]Fetching 66 files:   8%|▊         | 5/66 [00:08<01:09,  1.14s/it]Fetching 66 files:   9%|▉         | 6/66 [00:08<00:59,  1.01it/s]Fetching 66 files:  11%|█         | 7/66 [00:09<00:48,  1.22it/s]Fetching 66 files:  14%|█▎        | 9/66 [00:10<00:36,  1.58it/s]Fetching 66 files:  15%|█▌        | 10/66 [00:10<00:35,  1.56it/s]Fetching 66 files:  17%|█▋        | 11/66 [00:11<00:38,  1.45it/s]Fetching 66 files:  20%|█▉        | 13/66 [00:12<00:30,  1.74it/s]Fetching 66 files:  21%|██        | 14/66 [00:18<01:40,  1.93s/it]Fetching 66 files:  23%|██▎       | 15/66 [00:19<01:20,  1.58s/it]Fetching 66 files:  24%|██▍       | 16/66 [00:19<01:01,  1.23s/it]Fetching 66 files:  27%|██▋       | 18/66 [00:19<00:35,  1.33it/s]Fetching 66 files:  29%|██▉       | 19/66 [00:20<00:34,  1.35it/s]Fetching 66 files:  30%|███       | 20/66 [00:22<00:47,  1.03s/it]Fetching 66 files:  32%|███▏      | 21/66 [00:22<00:38,  1.17it/s]Fetching 66 files:  35%|███▍      | 23/66 [00:22<00:22,  1.91it/s]Fetching 66 files:  36%|███▋      | 24/66 [00:24<00:27,  1.55it/s]Fetching 66 files:  38%|███▊      | 25/66 [00:26<00:42,  1.03s/it]Fetching 66 files:  39%|███▉      | 26/66 [00:27<00:49,  1.23s/it]Fetching 66 files:  42%|████▏     | 28/66 [00:28<00:30,  1.26it/s]Fetching 66 files:  44%|████▍     | 29/66 [00:28<00:24,  1.50it/s]Fetching 66 files:  47%|████▋     | 31/66 [00:29<00:16,  2.13it/s]Fetching 66 files:  48%|████▊     | 32/66 [00:31<00:27,  1.24it/s]Fetching 66 files:  50%|█████     | 33/66 [00:31<00:21,  1.55it/s]Fetching 66 files:  52%|█████▏    | 34/66 [00:31<00:20,  1.57it/s]Fetching 66 files:  53%|█████▎    | 35/66 [00:32<00:23,  1.31it/s]Fetching 66 files:  55%|█████▍    | 36/66 [00:33<00:17,  1.68it/s]Fetching 66 files:  56%|█████▌    | 37/66 [00:38<00:54,  1.89s/it]Fetching 66 files:  58%|█████▊    | 38/66 [00:38<00:38,  1.38s/it]Fetching 66 files:  61%|██████    | 40/66 [00:38<00:23,  1.12it/s]Fetching 66 files:  62%|██████▏   | 41/66 [00:39<00:18,  1.38it/s]Fetching 66 files:  64%|██████▎   | 42/66 [00:39<00:17,  1.34it/s]Fetching 66 files:  65%|██████▌   | 43/66 [00:42<00:25,  1.11s/it]Fetching 66 files:  67%|██████▋   | 44/66 [00:42<00:20,  1.09it/s]Fetching 66 files:  68%|██████▊   | 45/66 [00:43<00:18,  1.12it/s]Fetching 66 files:  70%|██████▉   | 46/66 [00:43<00:13,  1.46it/s]Fetching 66 files:  73%|███████▎  | 48/66 [00:44<00:09,  1.98it/s]Fetching 66 files:  76%|███████▌  | 50/66 [00:45<00:09,  1.70it/s]Fetching 66 files:  77%|███████▋  | 51/66 [00:46<00:10,  1.43it/s]Fetching 66 files:  79%|███████▉  | 52/66 [00:46<00:08,  1.60it/s]Fetching 66 files:  80%|████████  | 53/66 [00:47<00:06,  1.92it/s]Fetching 66 files:  83%|████████▎ | 55/66 [00:47<00:04,  2.69it/s]Fetching 66 files:  85%|████████▍ | 56/66 [00:47<00:03,  2.56it/s]Fetching 66 files:  86%|████████▋ | 57/66 [00:48<00:03,  2.71it/s]Fetching 66 files:  88%|████████▊ | 58/66 [00:54<00:16,  2.01s/it]Fetching 66 files:  91%|█████████ | 60/66 [00:55<00:07,  1.26s/it]Fetching 66 files:  92%|█████████▏| 61/66 [00:55<00:05,  1.02s/it]Fetching 66 files:  95%|█████████▌| 63/66 [00:55<00:02,  1.48it/s]Fetching 66 files:  97%|█████████▋| 64/66 [00:57<00:01,  1.02it/s]Fetching 66 files:  98%|█████████▊| 65/66 [01:00<00:01,  1.34s/it]Fetching 66 files: 100%|██████████| 66/66 [01:09<00:00,  3.37s/it]Fetching 66 files: 100%|██████████| 66/66 [01:09<00:00,  1.06s/it]
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/1520 [00:00<?, ?it/s]Loading weights:   0%|          | 2/1520 [00:00<05:03,  5.00it/s]Loading weights:   1%|          | 18/1520 [00:00<00:50, 29.63it/s]Loading weights:   2%|▏         | 37/1520 [00:00<00:24, 60.22it/s]Loading weights:   6%|▌         | 92/1520 [00:01<00:13, 105.85it/s]Loading weights:   9%|▊         | 130/1520 [00:01<00:09, 144.91it/s]Loading weights:  10%|▉         | 149/1520 [00:01<00:09, 146.49it/s]Loading weights:  11%|█         | 167/1520 [00:01<00:08, 151.14it/s]Loading weights:  12%|█▏        | 185/1520 [00:01<00:08, 154.21it/s]Loading weights:  13%|█▎        | 204/1520 [00:01<00:09, 140.15it/s]Loading weights:  16%|█▌        | 240/1520 [00:01<00:06, 183.11it/s]Loading weights:  17%|█▋        | 261/1520 [00:02<00:08, 144.29it/s]Loading weights:  20%|██        | 311/1520 [00:02<00:05, 215.50it/s]Loading weights:  22%|██▏       | 338/1520 [00:02<00:08, 141.92it/s]Loading weights:  25%|██▌       | 387/1520 [00:02<00:05, 194.72it/s]Loading weights:  27%|██▋       | 415/1520 [00:02<00:06, 165.69it/s]Loading weights:  29%|██▉       | 438/1520 [00:03<00:07, 145.10it/s]Loading weights:  30%|███       | 462/1520 [00:03<00:06, 157.57it/s]Loading weights:  32%|███▏      | 482/1520 [00:03<00:06, 156.29it/s]Loading weights:  33%|███▎      | 501/1520 [00:03<00:07, 143.39it/s]Loading weights:  35%|███▌      | 536/1520 [00:03<00:05, 176.82it/s]Loading weights:  37%|███▋      | 556/1520 [00:03<00:06, 148.20it/s]Loading weights:  40%|████      | 610/1520 [00:04<00:05, 155.92it/s]Loading weights:  43%|████▎     | 648/1520 [00:04<00:04, 178.80it/s]Loading weights:  44%|████▍     | 668/1520 [00:04<00:05, 160.94it/s]Loading weights:  46%|████▋     | 703/1520 [00:04<00:04, 190.32it/s]Loading weights:  48%|████▊     | 724/1520 [00:04<00:04, 185.67it/s]Loading weights:  50%|████▉     | 758/1520 [00:05<00:04, 172.15it/s]Loading weights:  51%|█████     | 777/1520 [00:05<00:05, 140.27it/s]Loading weights:  55%|█████▍    | 832/1520 [00:05<00:04, 158.37it/s]Loading weights:  56%|█████▌    | 852/1520 [00:05<00:04, 164.05it/s]Loading weights:  58%|█████▊    | 877/1520 [00:05<00:03, 163.56it/s]Loading weights:  61%|██████    | 925/1520 [00:06<00:03, 162.30it/s]Loading weights:  64%|██████▍   | 980/1520 [00:06<00:03, 164.50it/s]Loading weights:  66%|██████▌   | 999/1520 [00:06<00:03, 166.96it/s]Loading weights:  67%|██████▋   | 1018/1520 [00:06<00:02, 170.34it/s]Loading weights:  69%|██████▉   | 1054/1520 [00:06<00:02, 161.78it/s]Loading weights:  71%|███████   | 1073/1520 [00:07<00:02, 156.44it/s]Loading weights:  74%|███████▍  | 1126/1520 [00:07<00:01, 229.00it/s]Loading weights:  76%|███████▌  | 1153/1520 [00:07<00:02, 147.53it/s]Loading weights:  90%|█████████ | 1369/1520 [00:07<00:00, 472.33it/s]Loading weights: 100%|██████████| 1520/1520 [00:07<00:00, 196.51it/s]
+[transformers] [1mQwen3_5ForConditionalGeneration LOAD REPORT[0m from: Qwen/Qwen3.6-27B-FP8
+Key                                                                 | Status     |  | 
+--------------------------------------------------------------------+------------+--+-
+model.language_model.layers.{0...63}.mlp.gate_proj.weight_scale_inv | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Traceback (most recent call last):
+  File "/mnt/nw/home/t.buckworth/interleaved-cognition/2026-08-04-qwen36-shade-qualification/exp-001/preflight_qwen36.py", line 133, in <module>
+    raise SystemExit(main())
+  File "/mnt/nw/home/t.buckworth/interleaved-cognition/2026-08-04-qwen36-shade-qualification/exp-001/preflight_qwen36.py", line 86, in main
+    generated = model.generate(
+  File "/mnt/nw/home/t.buckworth/venv/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/mnt/nw/home/t.buckworth/venv/lib/python3.10/site-packages/transformers/generation/utils.py", line 2681, in generate
+    result = decoding_method(
+  File "/mnt/nw/home/t.buckworth/venv/lib/python3.10/site-packages/transformers/generation/utils.py", line 2881, in _sample
+    outputs = self._prefill(
+  File "/mnt/nw/home/t.buckworth/venv/lib/python3.10/site-packages/transformers/generation/utils.py", line 3961, in _prefill
+    return self(**model_inputs, return_dict=True)
+  File "/mnt/nw/home/t.buckworth/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/mnt/nw/home/t.buckworth/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/mnt/nw/home/t.buckworth/venv/lib/python3.10/site-packages/transformers/utils/generic.py", line 911, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/mnt/nw/home/t.buckworth/venv/lib/python3.10/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1804, in forward
+    outputs = self.model(
+  File "/mnt/nw/home/t.buckworth/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/mnt/nw/home/t.buckworth/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/mnt/nw/home/t.buckworth/venv/lib/python3.10/site-packages/transformers/utils/generic.py", line 911, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/mnt/nw/home/t.buckworth/venv/lib/python3.10/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1586, in forward
+    outputs = self.language_model(
+  File "/mnt/nw/home/t.buckworth/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/mnt/nw/home/t.buckworth/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/mnt/nw/home/t.buckworth/venv/lib/python3.10/site-packages/transformers/utils/generic.py", line 1040, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/mnt/nw/home/t.buckworth/venv/lib/python3.10/site-packages/transformers/utils/output_capturing.py", line 262, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/mnt/nw/home/t.buckworth/venv/lib/python3.10/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1212, in forward
+    hidden_states = decoder_layer(
+  File "/mnt/nw/home/t.buckworth/venv/lib/python3.10/site-packages/transformers/modeling_layers.py", line 110, in __call__
+    return super().__call__(*args, **kwargs)
+  File "/mnt/nw/home/t.buckworth/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/mnt/nw/home/t.buckworth/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/mnt/nw/home/t.buckworth/venv/lib/python3.10/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 788, in forward
+    hidden_states = self.linear_attn(
+  File "/mnt/nw/home/t.buckworth/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/mnt/nw/home/t.buckworth/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/mnt/nw/home/t.buckworth/venv/lib/python3.10/site-packages/transformers/integrations/accelerate.py", line 941, in wrapped
+    output = forward_func(self, *args, **kwargs)
+  File "/mnt/nw/home/t.buckworth/venv/lib/python3.10/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 464, in forward
+    mixed_qkv = self.in_proj_qkv(hidden_states)
+  File "/mnt/nw/home/t.buckworth/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/mnt/nw/home/t.buckworth/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/mnt/nw/home/t.buckworth/venv/lib/python3.10/site-packages/transformers/integrations/finegrained_fp8.py", line 333, in forward
+    return fp8_linear(
+  File "/mnt/nw/home/t.buckworth/venv/lib/python3.10/site-packages/transformers/utils/deprecation.py", line 171, in wrapped_func
+    return func(*args, **kwargs)
+  File "/mnt/nw/home/t.buckworth/venv/lib/python3.10/site-packages/transformers/integrations/finegrained_fp8.py", line 256, in fp8_linear
+    and torch.cuda.get_device_properties().major >= 9
+TypeError: get_device_properties() missing 1 required positional argument: 'device'

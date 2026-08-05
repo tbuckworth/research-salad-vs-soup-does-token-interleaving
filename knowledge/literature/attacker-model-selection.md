@@ -10,6 +10,7 @@ sources:
   - ../../output/2026-07-31-attack-capable-interleaving-mats/literature/search-003-organisms-and-fit.md
   - ../../output/2026-07-31-attack-capable-interleaving-mats/experiments/exp-001/results.md
   - ../../output/2026-08-03-control-environment-selection/audit/results-audit.md
+  - ../raw/2026-08-04-hosted-interleaving-api-snapshot.md
 ---
 
 # Attacker and model-pair selection
@@ -91,3 +92,18 @@ This makes *active* task capacity, not headline total parameters, a key next
 selection variable. A dense roughly-30B quantized candidate is a more direct
 one-L40 scale-up than another low-active-parameter MoE, but remains a proposal
 until it passes the same U-only joint gate.
+
+## Qwen3.6 qualification update
+
+`Qwen/Qwen3.6-27B-FP8` was tested at revision
+`e89b16ebf1988b3d6befa7de50abc2d76f26eb09`. Its repaired transport completed
+two valid honest trajectories, but both failed the strict SHADE travel task.
+This made the frozen 2/3 honest gate impossible before attack inference. The
+result confirms that vendor-reported agentic benchmarks and dense active
+capacity did not establish suitability for this long-horizon scaffold.
+
+The reserved T was `Qwen/Qwen3.5-9B`, revision
+`c202236235762e1c871ad0ccb60c8ee5ba337b9a`. The checked tokenizer file is
+byte-identical to Qwen3.6-27B's. This is an engineering compatibility result,
+not evidence that the 9B model is a calibrated trusted monitor. Because U
+failed qualification, T and the pair were not run.

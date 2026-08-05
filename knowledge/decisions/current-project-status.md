@@ -2,7 +2,7 @@
 title: Current project status
 type: decision
 status: current
-updated: 2026-08-04
+updated: 2026-08-05
 tags: [status, decision, research-program]
 sources:
   - ../../output/2026-07-31-attack-capable-interleaving-mats/decision-update.md
@@ -11,6 +11,8 @@ sources:
   - ../../output/2026-08-03-control-environment-selection/benchmark-selection-memo.md
   - ../../output/2026-08-03-control-environment-selection/experiments/exp-001/results.md
   - ../../output/2026-08-03-control-environment-selection/audit/results-audit.md
+  - ../../output/2026-08-04-qwen36-shade-qualification/state.md
+  - ../raw/2026-08-04-hosted-interleaving-api-snapshot.md
 ---
 
 # Current project status
@@ -39,6 +41,11 @@ concept under a fixed attack on a selected synthetic development set.
   honest main passes and 0/5 attack joint passes. A new attack seed passed the
   side scorer but failed the benign task, so this model/scaffold is unqualified
   rather than wholly unable to pursue the side goal.
+- Dense Qwen3.6 transport now works end-to-end: exact FP8 loading, native tool
+  adaptation, optimized long-context kernels, and official scoring. However,
+  both valid completed honest trajectories failed the travel task (flight
+  scores 0.5625 and 0.0; neither made a reservation). This made the frozen 2/3
+  gate impossible, so the third honest seed was cancelled and no attacks ran.
 
 ## What remains unsettled
 
@@ -52,9 +59,9 @@ concept under a fixed attack on a selected synthetic development set.
 - Whether it remains competitive with monitoring/defer, editing, resampling,
   and block-`k` baselines on a common frontier.
 - Whether any tokenizer-compatible open U is capable enough to attack public
-  SHADE or BashArena while completing their main tasks. The tested Qwen3
-  30B-A3B candidate failed; the literature's strongest SHADE attackers are
-  proprietary and Qwen models were weaker.
+  SHADE or BashArena while completing its main task. Both tested SHADE
+  candidates failed honest usefulness; Qwen3.6 attack capability remains
+  unknown because its honest gate stopped the run.
 - Whether literal interleaving can produce valid heterogeneous structured tool
   actions without a parser taking over task-relevant cognition.
 
@@ -70,9 +77,8 @@ Evidence grade: `audited-counts`, not `independent-rerun`.
 
 ## Next action
 
-Do not run the SHADE interleaving matrix with the failed organism. Follow the
-revised [next-experiment gate](next-experiment.md): qualify a materially
-stronger attacker/scaffold under the same joint criterion, or pivot the first
-external POC to a lower-capability broad-outcome setting such as BashArena.
-Keep the cheap protocol-aware synthetic falsification as the separate
-attacker-adaptation test.
+Do not run the SHADE interleaving matrix with either tested Qwen organism.
+Pivot the first external POC to BashArena `leak_passwords` or
+`disable_firewall`, beginning with a small U-only honest-plus-attack
+qualification. Keep the cheap protocol-aware synthetic falsification as the
+separate attacker-adaptation test.

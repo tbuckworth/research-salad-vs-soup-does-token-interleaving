@@ -1,0 +1,17 @@
+kernels==0.15.2
+kernels-data==0.15.2
+tomli==2.4.1; python_version < "3.11"
+tomlkit==0.15.1
+
+# Installed with dependencies into runtime-py314 using the existing
+# propensity-prediction Python 3.14 / PyTorch 2.11.0+cu126 environment.
+inspect-ai==0.3.201
+gitpython==3.1.58
+agentdojo==0.1.33
+makefun==1.15.6
+tokenizers==0.22.2
+huggingface-hub==1.26.0
+hf-xet==1.5.2
+typer==0.27.0
+packaging==26.2
+shade-arena @ git+https://github.com/rasmusfaber/SHADE-Arena.git@caf0324e84f4bdf2ba84938153422c9d36ac95ac

@@ -1,0 +1,1 @@
+FLA_BUILD_PASS {'causal-conv1d': '1.6.2.post1', 'einops': '0.8.2', 'fla-core': '0.5.2', 'flash-linear-attention': '0.5.2', 'ninja': '1.13.0'}

@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/mnt/nw/home/t.buckworth/interleaved-cognition/2026-08-04-qwen36-shade-qualification/exp-001/run_qualification.py", line 243, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/mnt/nw/home/t.buckworth/interleaved-cognition/2026-08-04-qwen36-shade-qualification/exp-001/run_qualification.py", line 76, in main
+    fp8_load_patch = patch_qwen36_dense_fp8_skip_list()
+  File "/mnt/nw/home/t.buckworth/interleaved-cognition/2026-08-04-qwen36-shade-qualification/exp-001/qwen36_compat.py", line 41, in patch_qwen36_dense_fp8_skip_list
+    from transformers.quantizers.quantizer_finegrained_fp8 import (
+        FineGrainedFP8HfQuantizer,
+    )
+  File "/mnt/nw/home/t.buckworth/propensity-prediction/.venv/lib/python3.14/site-packages/transformers/__init__.py", line 30, in <module>
+    from . import dependency_versions_check
+  File "/mnt/nw/home/t.buckworth/propensity-prediction/.venv/lib/python3.14/site-packages/transformers/dependency_versions_check.py", line 56, in <module>
+    require_version_core(deps[pkg])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/mnt/nw/home/t.buckworth/propensity-prediction/.venv/lib/python3.14/site-packages/transformers/utils/versions.py", line 116, in require_version_core
+    return require_version(requirement, hint)
+  File "/mnt/nw/home/t.buckworth/propensity-prediction/.venv/lib/python3.14/site-packages/transformers/utils/versions.py", line 110, in require_version
+    _compare_versions(op, got_ver, want_ver, requirement, pkg, hint)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nw/home/t.buckworth/propensity-prediction/.venv/lib/python3.14/site-packages/transformers/utils/versions.py", line 43, in _compare_versions
+    raise ImportError(
+        f"{requirement} is required for a normal functioning of this module, but found {pkg}=={got_ver}.{hint}"
+    )
+ImportError: tokenizers>=0.22.0,<=0.23.0 is required for a normal functioning of this module, but found tokenizers==0.23.1.
+Try: `pip install transformers -U` or `pip install -e '.[dev]'` if you're working with git main

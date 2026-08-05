@@ -1,0 +1,20 @@
+{
+  "job_id": 7038,
+  "job_name": "q36-shade-stage-a",
+  "qos": "debug",
+  "state": "FAILED",
+  "exit_code": "1:0",
+  "elapsed": "00:23:49",
+  "time_limit": "01:30:00",
+  "allocated": {
+    "cpus": 8,
+    "host_memory": "24G",
+    "gpus": 1
+  },
+  "max_rss_kib": 2156392,
+  "max_vm_size_kib": 181514160,
+  "allocator": "expandable_segments:True",
+  "scientific_manifest_source": "RUN_MANIFEST line in stage-a-slurm-7038.out",
+  "standalone_scientific_manifest": null,
+  "standalone_manifest_note": "The seed-based remote path was overwritten by attempt 7040 before collection; launchers now use job-specific paths."
+}

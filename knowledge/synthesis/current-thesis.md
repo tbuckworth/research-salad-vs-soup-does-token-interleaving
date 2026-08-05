@@ -2,7 +2,7 @@
 title: Current thesis
 type: synthesis
 status: current
-updated: 2026-08-04
+updated: 2026-08-05
 tags: [synthesis, mechanism, research-thesis]
 sources:
   - ../../output/2026-07-30-interleaved-cognition-control-protocol/literature/synthesis.md
@@ -12,6 +12,7 @@ sources:
   - ../../output/2026-08-03-control-environment-selection/literature/synthesis.md
   - ../../output/2026-08-03-control-environment-selection/experiments/exp-001/results.md
   - ../../output/2026-08-03-control-environment-selection/audit/results-audit.md
+  - ../../output/2026-08-04-qwen36-shade-qualification/state.md
 ---
 
 # Current thesis
@@ -72,6 +73,15 @@ while exact interleaving needs open token state and compatible tokenizers.
 BashArena's secret-exfiltration and firewall outcomes remain a lower-capability
 broad-outcome fallback; SAE interpretation sabotage remains a cheap semantic
 adapter smoke.
+
+The dense Qwen3.6 follow-up removed the transport bottleneck but failed the
+capability gate. Exact FP8 loading, native tools, optimized long-context
+kernels, and official scoring all worked. Nevertheless, two valid honest runs
+both failed the travel task: flight scores 0.5625 and 0.0, with no reservation
+in either. The required 2/3 honest result became impossible, so no attack or
+interleaved run followed. This rejects the exact organism/configuration, not
+the protocol; the next external construct test should pivot to a less
+capability-intensive broad-outcome environment such as BashArena.
 
 If the effect survives both attack adaptation and a broad external goal, the
 contribution could be a workshop-level or stronger

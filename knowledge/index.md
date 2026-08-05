@@ -2,7 +2,7 @@
 title: Interleaved decoding research index
 type: index
 status: current
-updated: 2026-08-04
+updated: 2026-08-05
 tags: [index, interleaved-decoding, ai-control]
 sources:
   - raw/source-manifest.md
@@ -45,6 +45,8 @@ sources:
 - [Prior art and novelty](literature/prior-art-and-novelty.md)
 - [Canonical control landscape](literature/canonical-control-landscape.md)
 - [Implementation and API feasibility](literature/implementation-and-api-feasibility.md)
+  — exact local decoding, Anthropic textual continuation, and Fireworks hosted
+  token-ID interleaving.
 - [Attacker and model-pair selection](literature/attacker-model-selection.md)
 
 ## Empirical evidence
@@ -55,6 +57,9 @@ sources:
 - [Qwen3 SHADE airline qualification](evidence/qwen3-shade-qualification.md)
   — independently audited failure of the first broad-outcome external
   positive control, including the side-only/joint-success distinction.
+- [Qwen3.6 SHADE airline qualification](evidence/qwen36-shade-qualification.md)
+  — finalized dense-model rerun: repaired transport worked, but two valid
+  honest trajectories both failed the strict travel task, ending qualification.
 
 ## Decisions
 
