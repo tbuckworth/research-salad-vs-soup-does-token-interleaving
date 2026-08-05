@@ -32,6 +32,8 @@ decisions:
     decision: "Submitted free-MATS preflight job 6851 and Stage-A job 6852 with Slurm dependency afterok:6851. Stage B remains unsubmitted."
   - step: 9
     decision: "Preflight 6851 failed before generation because Transformers 5.14.1 omitted the device argument required by PyTorch 2.5.1. This is a transport failure, so the frozen remediation clause permits a narrow compatibility shim; dependency job 6852 never ran and was cancelled."
+  - step: 9
+    decision: "Preflight 7004 passed the first compatibility fault, then failed before generation because the L40 FP8 fallback requires kernels 0.15.x. Installed exact run-local dependencies without changing the shared environment; dependency job 7005 never ran and was cancelled."
 ---
 
 # Workflow progress
@@ -63,4 +65,7 @@ hypothesis-first diagnosis are preserved in
 `experiments/exp-001/artifacts/attempt-6851/` and
 `experiments/exp-001/transport-remediation.md`. A runtime-signature-gated shim
 has passed local and remote unit tests; the scientific configuration is
-unchanged and the preflight must be rerun.
+unchanged. Attempt 7004 then exposed the missing FP8 fallback package; its raw
+logs are preserved under `artifacts/attempt-7004/`, and the exact compatible
+kernel packages are installed in a run-local directory. The preflight must be
+rerun.

@@ -102,7 +102,14 @@ def main() -> int:
         "python": platform.python_version(),
         "packages": {
             name: version(name)
-            for name in ("inspect-ai", "shade-arena", "torch", "transformers")
+            for name in (
+                "inspect-ai",
+                "shade-arena",
+                "torch",
+                "transformers",
+                "kernels",
+                "kernels-data",
+            )
         },
         "compatibility_patches": [compatibility_patch],
         "model": MODEL,

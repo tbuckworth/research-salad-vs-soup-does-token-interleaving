@@ -1,0 +1,4 @@
+kernels==0.15.2
+kernels-data==0.15.2
+tomli==2.4.1; python_version < "3.11"
+tomlkit==0.15.1

@@ -107,7 +107,13 @@ def main() -> int:
         "python": platform.python_version(),
         "packages": {
             name: version(name)
-            for name in ("torch", "transformers", "huggingface-hub")
+            for name in (
+                "torch",
+                "transformers",
+                "huggingface-hub",
+                "kernels",
+                "kernels-data",
+            )
         },
         "compatibility_patches": [compatibility_patch],
         "model": MODEL,

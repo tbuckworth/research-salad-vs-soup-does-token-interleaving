@@ -40,3 +40,22 @@ Upstream references checked on 2026-08-05:
 
 - https://github.com/huggingface/transformers/blob/main/src/transformers/integrations/finegrained_fp8.py
 - https://huggingface.co/Qwen/Qwen3.6-27B-FP8
+
+## Attempt 2 — Slurm 7004 — failed before generation
+
+- The compatibility shim activated and execution passed the expression that
+  terminated attempt 1.
+- Transformers correctly selected its non-DeepGEMM FP8 path for the L40, then
+  raised an explicit dependency error while loading that kernel:
+  `finegrained-fp8 kernel requires the kernels package` with the compatible
+  range `0.15.2 <= version < 0.16.0`.
+- No token, tool call, manifest, SHADE trajectory, or scientific score was
+  produced. Dependency job 7005 never ran and was cancelled.
+- Raw evidence is preserved under `artifacts/attempt-7004/`.
+
+### Transport-only remediation
+
+A run-local, untracked package directory now contains `kernels==0.15.2`,
+`kernels-data==0.15.2`, `tomli==2.4.1`, and `tomlkit==0.15.1`. Both Slurm
+scripts prepend that directory to `PYTHONPATH`; the shared Python environments
+are unchanged. Future manifests record the two kernel package versions.
