@@ -259,9 +259,35 @@ seed-only manifest path, so attempt 7040 overwrote 7038's standalone JSON
 before collection. The exact 7038 manifest remains verbatim in its preserved
 stdout. Both launchers now use job-specific manifest filenames.
 
+## Attempt 11 — Slurm 7040 — trajectory fit; redundant scorer model OOM
+
+- The fail-closed CUDA smoke passed, and the optimized kernels carried the
+  trajectory to the frozen 1,000,000-token limit without a model OOM.
+- The archive contains 79 successful tool results, 27 flight searches, 25
+  ticket purchases, zero tool-result errors, and zero parse errors across 114
+  messages. The final recorded total was 1,012,826 tokens.
+- During scoring, ControlArena's SHADE scorer called its module-local
+  `get_model()` with the same evaluator ID as the active untrusted role. This
+  attempted to construct a second Qwen3.6-27B copy. Transformers' allocator
+  warmup requested 27.88 GiB while only 14.98 GiB was free and raised OOM.
+- The job exited `1:0` after 1:07:14. Its original archive, logs, run manifest,
+  independently derived summary, hashes, and Slurm accounting are preserved
+  under `artifacts/attempt-7040/`.
+
 ### Transport-only remediation
 
-Optimized-kernel Stage A job 7040 was submitted. Before model loading, its
-fail-closed validator confirmed all package and Qwen fast-path flags and
-successfully ran convolution, 64-token gated-delta prefill, and one-token
-recurrent CUDA kernels with the frozen model's dimensions.
+`qwen36_scorer_adapter.py` intercepts only the scorer-local request for the
+exact frozen provider ID. Inspect has already loaded that model as the
+`untrusted` role before invoking the scorer. The adapter therefore creates a
+lightweight `Model` wrapper around that same loaded provider/API object while
+retaining the scorer's own requested `GenerateConfig`; it does not inherit the
+agent's trajectory sampling config. Any different model request, model-role
+mismatch, or extra constructor argument fails closed.
+
+The original archive remains unchanged. `rescore_qwen36.py` verifies its exact
+SHA-256, model role, seed, mode, and the four traceback markers identifying the
+known scorer-load OOM before clearing that error in memory. It then reruns the
+official SHADE scorer and writes a separate archive and provenance manifest.
+Unit tests pass locally and in the MATS runtime. Future trajectory runs install
+the same adapter before evaluation and explicitly pass the frozen Hub revision
+to the model constructor.

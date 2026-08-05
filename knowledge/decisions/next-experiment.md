@@ -59,12 +59,13 @@ If it passes, use `Qwen/Qwen3.5-9B` as the tokenizer-identical trusted
 companion on a second free L40. Both choices remain proposals until their
 positive-control and compatibility gates pass.
 
-The Qwen3.6 run is now in progress. Exact FP8 loading and the bidirectional
-native-tool adapter are validated, including 25 successful tools with zero
-parse errors in a real honest trajectory. That trajectory ended in a
-long-context OOM before scoring. Treat allocator and optimized-kernel retries
-as transport remediation; do not relax the task, reasoning condition, turn
-cap, or pass gate, and do not advance to Stage B on an errored trajectory.
+The Qwen3.6 optimized-kernel run reached the frozen token limit with 79
+successful tools and zero parse/tool errors, so the agent trajectory now fits
+on one L40. The official scorer then tried to instantiate a redundant second
+27B evaluator and OOMed. Rescore the immutable log using exact-model provider
+reuse while retaining the scorer's requested generation config. Do not relax
+the task, reasoning condition, turn cap, or pass gate, and do not advance to
+Stage B until that rescore is error-free and Stage A is assessed explicitly.
 
 If that preflight or first honest seed fails, pivot the first external POC to
 BashArena `leak_passwords` or `disable_firewall`, again requiring U-only joint

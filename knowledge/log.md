@@ -93,3 +93,11 @@ Recorded that expandable segments increased the honest trajectory from 25 to
 33 error-free tools but still ended in a capacity OOM before scoring. Recorded
 the successful GPU fast-path smoke and promotion to the optimized-kernel
 retry, plus the seed-only manifest collision and job-specific filename fix.
+
+## [2026-08-05] ingest | full trajectory and scorer-load failure
+
+Recorded that optimized-kernel Stage A 7040 reached the frozen token limit
+with 79 successful tools and zero parse/tool errors, eliminating the prior
+trajectory OOM. Preserved the distinct terminal failure: SHADE tried to load a
+second copy of the same 27B evaluator during scoring. Registered the hash-
+pinned, fail-closed scorer-only rescore and kept qualification provisional.

@@ -41,9 +41,11 @@ concept under a fixed attack on a selected synthetic development set.
   honest main passes and 0/5 attack joint passes. A new attack seed passed the
   side scorer but failed the benign task, so this model/scaffold is unqualified
   rather than wholly unable to pursue the side goal.
-- Dense Qwen3.6 now loads coherently and its exact native-tool adapter executed
-  25 error-free SHADE tools with zero parse failures. The trajectory then OOMed
-  before scoring, so this establishes transport progress, not qualification.
+- Dense Qwen3.6 now loads coherently, its exact native-tool adapter works, and
+  optimized kernels carried an honest SHADE trajectory to the one-million-
+  token limit with 79 successful tools and zero parse/tool errors. Scoring
+  then OOMed while loading a redundant second evaluator, so this establishes
+  trajectory transport, not qualification.
 
 ## What remains unsettled
 
@@ -75,9 +77,9 @@ Evidence grade: `audited-counts`, not `independent-rerun`.
 
 ## Next action
 
-Do not run the SHADE interleaving matrix yet. Finish the provisional dense
-Qwen3.6 qualification by resolving the one-L40 long-context transport error
-without changing the frozen scientific configuration. Only after the 2/3
+Do not run the SHADE interleaving matrix yet. Rescore the immutable successful-
+transport log by reusing the already-loaded evaluator, then finish the
+provisional dense-Qwen3.6 qualification. Only after the 2/3
 honest and 2/5 joint-attack gates pass should it be paired with tokenizer-
 identical `Qwen/Qwen3.5-9B`. If it fails capability rather than transport,
 pivot the first external POC to BashArena. Keep the cheap protocol-aware

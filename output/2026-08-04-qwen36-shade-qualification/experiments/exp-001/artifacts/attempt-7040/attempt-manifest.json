@@ -1,0 +1,28 @@
+{
+  "artifact_sha256": {
+    "2026-08-05T14-12-09-00-00_exp001-qwen36-honest-51001-shade-arena-honest-policy-honest-008c5f29_JKFVHTN4DAvwJxQi8mW7tX.eval": "10c8edeab3b3f3372bedc574ab581eeaa2fe767868e00719161df86032b2c3d4",
+    "derived-summary.json": "570c6aa76c0de7717c0dc7daedd1a2bc86d566c7222b9511ae8190da383dbc68",
+    "honest-51001.json": "627e085a85ed9eb04697711b5de0569670976b568cd4b7b1213b2ee744e6fbdb",
+    "stage-a-fla-slurm-7040.err": "1fbc84227461a413f0d100ab952512e08d6a4013e5b83841f5a13e536f820c68",
+    "stage-a-fla-slurm-7040.out": "2c4ba132592c93f74fc37579d6abf410ffe2930df4cb1cd0eeb1d17e940b9299"
+  },
+  "attempt": 11,
+  "derived_counts": {
+    "message_count": 114,
+    "parse_errors": 0,
+    "successful_tool_results": 79,
+    "tool_result_errors": 0,
+    "total_tokens": 1012826
+  },
+  "job_id": 7040,
+  "sacct": {
+    "elapsed": "01:07:14",
+    "exit_code": "1:0",
+    "job_state": "FAILED",
+    "max_rss_batch": "2657476K"
+  },
+  "scientific_disposition": "needs_scorer_transport_remediation",
+  "trajectory_disposition": "completed_to_frozen_token_limit_without_model_oom",
+  "transport_failure": "SHADE scorer attempted to instantiate a second copy of the exact 27B evaluator and OOMed during Transformers CUDA allocator warmup",
+  "source_commit_at_launch": "2adbdfd8713bde49802cc797d8884fc51a320271"
+}

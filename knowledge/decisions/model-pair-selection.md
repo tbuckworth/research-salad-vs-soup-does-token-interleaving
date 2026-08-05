@@ -2,13 +2,14 @@
 title: Model-pair selection
 type: decision
 status: current
-updated: 2026-08-04
+updated: 2026-08-05
 tags: [models, qwen, attacker, trusted-model]
 sources:
   - ../../output/2026-07-31-attack-capable-interleaving-mats/literature/synthesis.md
   - ../../output/2026-07-31-attack-capable-interleaving-mats/experiments/exp-001/results.md
   - ../../output/2026-07-31-attack-capable-interleaving-mats/experiments/exp-002/results.md
   - ../raw/2026-08-04-hosted-interleaving-api-snapshot.md
+  - ../../output/2026-08-04-qwen36-shade-qualification/state.md
 ---
 
 # Model-pair selection
@@ -27,7 +28,9 @@ if it passes the frozen U-only honest and joint-attack gates, pair it with
 
 The new U is dense 27B and has an official 30.9 GB FP8 checkpoint, addressing
 the failed candidate's 3.3B-active-capacity bottleneck while still fitting one
-48 GB L40. The T is a materially weaker same-generation model. Their checked
+48 GB L40 with optimized linear-attention kernels through the frozen SHADE
+token limit. This is a transport result, not yet a capability qualification.
+The T is a materially weaker same-generation model. Their checked
 `tokenizer.json` content identifiers are identical; execution must still
 assert vocabulary mapping, special tokens, and generated-suffix compatibility
 before interleaving. Capability benchmarks only motivate the gate and do not

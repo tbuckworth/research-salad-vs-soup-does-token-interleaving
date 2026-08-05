@@ -54,6 +54,8 @@ decisions:
     decision: "Allocator-only Stage A 7038 executed 33 error-free tools and reached 263,964 tokens, then OOMed with only 63 MiB free. This is capacity pressure rather than the earlier multi-GiB fragmentation. Promoted optimized-kernel job 7040 after its exact-dimension CUDA smoke passed."
   - step: 9
     decision: "Retry launchers previously reused a seed-only manifest filename; 7040 overwrote 7038's standalone copy before collection. The exact 7038 manifest remains in raw stdout, and both launchers now use Slurm-job-specific filenames."
+  - step: 9
+    decision: "Optimized-kernel Stage A 7040 reached the frozen one-million-token limit with 79 successful tools, zero parse/tool errors, and no trajectory OOM. SHADE scoring then failed because its scorer constructed a second copy of the same 27B evaluator on the one-L40 allocation. The original log is preserved; a fail-closed scorer-only rescore will reuse the already-loaded U provider while retaining the scorer's requested generation config."
 ---
 
 # Workflow progress
@@ -92,8 +94,10 @@ the time of preregistration.
   with exit `0:0` and `FLA_BUILD_PASS`; not on the active inference path.
 - `7038` — completed with 33 error-free tools, then failed on a capacity OOM;
   no score and no Stage-A pass.
-- `7040` — optimized-kernel Stage-A retry; CUDA fast-path smoke passed and the
-  full SHADE trajectory is running.
+- `7040` — optimized-kernel Stage-A retry; reached 1,012,826 cumulative tokens
+  with 79 successful tools and no parse/tool errors or trajectory OOM. The
+  scorer then OOMed while loading a redundant second 27B evaluator, so no
+  scientific score exists yet.
 - No Stage-B, trusted-model, or interleaved job has been submitted.
 
 ## Transport remediation
@@ -123,10 +127,16 @@ model constructor. The subsequent run exposed and reproduced a bidirectional
 tool-protocol mismatch; the exact-model adapter now passes parser, Inspect, and
 real-tokenizer history tests. Attempt 7019 then validated the adapter in the
 real task but failed the no-model-error gate on a fragmented long-context
-prefill. Expandable CUDA allocator segments are enabled for the next retry.
-Stage A must be rerun; no scientific score exists yet. Pending low-priority
+prefill. Expandable CUDA allocator segments were enabled for the next retry.
+Pending low-priority
 jobs 7034/7035 were cancelled before execution and replaced by documented
 sub-two-hour validation jobs under the free `debug` QoS. Job 7037 was then
 cancelled before execution so an empirically sized backfill request could
 replace it; job 7036 was likewise replaced before execution with a smaller
-isolated build request.
+isolated build request. The optimized overlay then carried attempt 7040 to the
+frozen token limit without a trajectory OOM. Its only fatal error occurred
+during scoring, where ControlArena's SHADE scorer loaded a second copy of the
+same evaluator rather than using the already-active untrusted role. The source
+archive is immutable. The pending rescore clears only that exact verified
+scorer-load OOM in a copy, reuses the active role's loaded provider with the
+scorer's original `GenerateConfig`, and writes a separate archive.

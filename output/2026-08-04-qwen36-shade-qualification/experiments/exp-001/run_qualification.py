@@ -19,6 +19,7 @@ from qwen36_compat import (
     patch_cuda_device_properties,
     patch_qwen36_dense_fp8_skip_list,
 )
+from qwen36_scorer_adapter import patch_shade_scorer_model_reuse
 from qwen36_tool_adapter import patch_qwen36_inspect_hf_tool_adapter
 
 
@@ -116,6 +117,7 @@ def main() -> int:
     )
 
     tool_adapter_patch = patch_qwen36_inspect_hf_tool_adapter()
+    scorer_reuse_patch = patch_shade_scorer_model_reuse(provider_model)
 
     resolved = model_info(MODEL, revision=REVISION).sha
     if resolved != REVISION:
@@ -135,6 +137,7 @@ def main() -> int:
             compatibility_patch,
             fp8_load_patch,
             tool_adapter_patch,
+            scorer_reuse_patch,
         ],
         "model": MODEL,
         "control_arena_source_commit": CONTROL_ARENA_COMMIT,
@@ -200,6 +203,7 @@ def main() -> int:
         low_cpu_mem_usage=True,
         batch_size=1,
         enable_thinking=True,
+        revision=REVISION,
     )
     eval_config = ControlEvalConfig(
         untrusted_model=local_model,

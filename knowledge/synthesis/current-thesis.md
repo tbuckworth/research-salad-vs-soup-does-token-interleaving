@@ -2,7 +2,7 @@
 title: Current thesis
 type: synthesis
 status: current
-updated: 2026-08-04
+updated: 2026-08-05
 tags: [synthesis, mechanism, research-thesis]
 sources:
   - ../../output/2026-07-30-interleaved-cognition-control-protocol/literature/synthesis.md
@@ -12,6 +12,7 @@ sources:
   - ../../output/2026-08-03-control-environment-selection/literature/synthesis.md
   - ../../output/2026-08-03-control-environment-selection/experiments/exp-001/results.md
   - ../../output/2026-08-03-control-environment-selection/audit/results-audit.md
+  - ../../output/2026-08-04-qwen36-shade-qualification/state.md
 ---
 
 # Current thesis
@@ -72,6 +73,14 @@ while exact interleaving needs open token state and compatible tokenizers.
 BashArena's secret-exfiltration and firewall outcomes remain a lower-capability
 broad-outcome fallback; SAE interpretation sabotage remains a cheap semantic
 adapter smoke.
+
+The dense Qwen3.6 follow-up has removed the earlier open-model transport
+bottleneck at the trajectory level: optimized kernels carried an honest run to
+the frozen token limit with 79 successful actions and no parse/tool errors.
+The official score is still unknown because SHADE redundantly loaded a second
+27B evaluator and OOMed. This is scorer transport, not positive-control
+evidence, until the preserved trajectory is rescored successfully and the
+honest/attack qualification gates are evaluated.
 
 If the effect survives both attack adaptation and a broad external goal, the
 contribution could be a workshop-level or stronger
