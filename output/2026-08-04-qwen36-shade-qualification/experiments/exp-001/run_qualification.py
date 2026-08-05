@@ -160,6 +160,7 @@ def main() -> int:
             "time_limit_seconds": 18_000,
         },
         "cuda_visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES"),
+        "pytorch_cuda_alloc_conf": os.environ.get("PYTORCH_CUDA_ALLOC_CONF"),
         "nvidia_smi": command_output(
             [
                 "nvidia-smi",

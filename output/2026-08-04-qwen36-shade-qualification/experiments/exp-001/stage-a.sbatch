@@ -17,6 +17,7 @@ PYTHON=/mnt/nw/home/t.buckworth/propensity-prediction/.venv/bin/python
 export HF_HOME=/ephemeral/t.buckworth/huggingface
 export HF_HUB_CACHE="$HF_HOME/hub"
 export TOKENIZERS_PARALLELISM=false
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 unset ANTHROPIC_API_KEY OPENAI_API_KEY GOOGLE_API_KEY GEMINI_API_KEY OPENROUTER_API_KEY
 export PYTHONPATH="$SOURCE_DIR:$RUN_DIR/runtime-py314:$RUN_DIR/runtime-packages"
 

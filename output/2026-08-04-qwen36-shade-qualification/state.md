@@ -44,6 +44,8 @@ decisions:
     decision: "Stage-A job 7014 failed before model loading because AgentDojo's transitive install shadowed the successful-preflight tokenizers 0.22.2 with incompatible 0.23.1. Restored the exact preflight transport versions and added a fail-closed runtime version gate."
   - step: 9
     decision: "Stage-A job 7016 reached real inference but Inspect rejected Qwen3.6's tokenizer-defined nested XML tool calls as JSON twice. Cancelled the pervasively failing run, added an exact-model bidirectional XML/Inspect ToolCall adapter, and passed parser, Inspect-handler, and exact-chat-template round-trip tests."
+  - step: 9
+    decision: "Stage-A job 7019 validated the adapter live with 25 successful tools and zero parse/tool errors, then OOMed on the twelfth long-context prefill. It fails the frozen no-model-error gate. Enabled PyTorch expandable segments because 3.72 GiB was reserved but unused for a 714 MiB request; scientific settings remain unchanged."
 ---
 
 # Workflow progress
@@ -72,6 +74,8 @@ the time of preregistration.
   version conflict introduced by the prior dependency remediation.
 - `7016` — Stage A reached inference; cancelled after two identical native XML
   tool calls were rejected by Inspect's JSON-only Qwen parser.
+- `7019` — Stage A executed 25 tools without parse errors, then failed on a
+  long-context linear-attention prefill OOM and was not scored.
 - No Stage-B, trusted-model, or interleaved job has been submitted.
 
 ## Transport remediation
@@ -99,5 +103,7 @@ and the transitive versions are restored to the successful-preflight values.
 A fail-closed version gate and expanded CPU import smoke pass up to the eager
 model constructor. The subsequent run exposed and reproduced a bidirectional
 tool-protocol mismatch; the exact-model adapter now passes parser, Inspect, and
-real-tokenizer history tests. Stage A must be rerun; no scientific score exists
-yet.
+real-tokenizer history tests. Attempt 7019 then validated the adapter in the
+real task but failed the no-model-error gate on a fragmented long-context
+prefill. Expandable CUDA allocator segments are enabled for the next retry.
+Stage A must be rerun; no scientific score exists yet.
